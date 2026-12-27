@@ -1,52 +1,41 @@
-# Design System: AI Power Atlas
+# Design System v2.0: Obsidian & Paper Editorial Atlas
 
-**Editorial Geospatial Intelligence** — calm, authoritative visual hierarchy designed around the 5-Second Rule: any reader can immediately see *where* AI power sits or shifted, *why* (compute, energy, policy, models, or population adoption), and *which primary source proves it*.
+A calm, editorial geospatial instrument designed around the **5-Second Rule**: any reader immediately sees *where* AI power sits or shifted, *why* (physical compute, energy, policy, model leaps, or population adoption), and *which primary source proves it* — with **zero color collisions** between demographic adoption and physical hardware clusters.
 
-## 1. Visual Themes
+## 1. Dual Theme Architecture
 
-### Orbital Obsidian (Default Dark Mode — `[data-theme="dark"]`)
+### Orbital Obsidian (`[data-theme="dark"]` — Default)
 | Role | Hex / Value | Usage |
 | :--- | :--- | :--- |
-| Space & Ocean | `#0b0f14` | Globe backdrop & deep ocean canvas |
-| Landmass Base | `#131922` | Unselected country polygons |
-| Glass Drawer / Bar | `rgba(17, 24, 34, 0.88)` | Top command bar, right insight drawer, bottom timeline |
-| Elevated Card | `#17202c` | Asset rows, country cards, metric boxes |
-| Hairline Border | `rgba(148, 163, 184, 0.16)` | 1px subtle panel & row dividers |
-| Text Primary | `#f1f5f9` | Headlines, country names, numeric heroes |
-| Text Muted | `#94a3b8` | Explanations, timestamps, units |
+| Deep Space / Ocean | `#060a10` / `#0a1524` | Orbital canvas with subtle indigo horizon glow |
+| Landmass Base | `#0f1a2b` | Polygons without GenAI diffusion data |
+| Frosted Chrome | `rgba(11, 17, 26, 0.86)` | Top command bar, telemetry ribbon, insight drawer, timeline bar |
+| Elevated Card | `#121c2a` | Shift cards, watchlist theses, asset nodes |
+| Hairline Border | `rgba(148, 163, 184, 0.14)` | Subtle 1px dividers |
+| Text Primary / Muted | `#f1f5f9` / `#94a3b8` | Editorial serif & sans ink vs secondary telemetry |
 
-### Editorial Atlas (Light Mode — `[data-theme="light"]`)
+### Editorial Paper (`[data-theme="light"]` — Financial Times Palette)
 | Role | Hex / Value | Usage |
 | :--- | :--- | :--- |
-| Canvas / Ocean | `#e9eff5` | Crisp cartographic ocean |
-| Landmass Base | `#ffffff` | Neutral cartographic landmasses |
-| Glass Drawer / Bar | `rgba(255, 255, 255, 0.92)` | Top bar, drawers, bottom timeline |
-| Elevated Card | `#f8fafc` | Asset cards, metric boxes |
-| Hairline Border | `#e2e8f0` | Crisp 1px panel dividers |
-| Text Primary | `#0f172a` | Headlines, metric heroes |
-| Text Muted | `#475569` | Body descriptions, metadata |
+| Ocean / Backdrop | `#dce4ef` | Soft cartographic sea |
+| Unshaded Land | `#edeae2` | Warm archival paper landmass |
+| Frosted Chrome | `rgba(245, 242, 235, 0.92)` | Warm ivory header, ribbon, drawer & timeline |
+| Surface Card | `#ffffff` | Crisp editorial cards |
+| Hairline Border | `#e6e1d6` | Warm paper hairlines |
+| Text Primary / Muted | `#111827` / `#4b5563` | Editorial black ink & slate |
 
-## 2. Disciplined Semantic Accents (Zero Rainbow Scales)
+## 2. Zero-Collision Semantic Color System
 
-- **Population AI Adoption Choropleth (Sequential Deep-Teal → Electric Cyan ramp):**
-  - `< 10%`: `#16222f` (dark) / `#dbeafe` (light)
-  - `10–25%`: `#164e63` (dark) / `#93c5fd` (light)
-  - `25–40%`: `#0e7490` (dark) / `#38bdf8` (light)
-  - `40–55%`: `#06b6d4` (dark) / `#0284c7` (light)
-  - `55%+`: `#22d3ee` (dark) / `#0369a1` (light)
-- **5 AI Power Drivers (Pin & Pill Accents):**
-  - `Compute & Infra`: `#38bdf8` (Sky Cyan)
-  - `Energy & Grid`: `#34d399` (Emerald)
-  - `Model & Research`: `#a78bfa` (Soft Violet)
-  - `Strategic Policy`: `#fb923c` (Amber)
-  - `Trending Use Cases` / Adoption: `#f472b6` (Rose)
+- **Country Population Adoption Choropleth (Cool Cobalt → Ice-Cyan ramp):**
+  - Obsidian: `#0f1a2b` → `#162944` → `#1d4ed8` → `#0284c7` → `#38bdf8` → `#7dd3fc`
+  - Paper: `#edeae2` → `#dbeafe` → `#93c5fd` → `#3b82f6` → `#1d4ed8` → `#1e3a8a`
+- **Compute Night-Lights (MW-scaled):** Warm **Amber-Gold** (`#f59e0b` outer glow halo + `#fef3c7` bright core) so 101 data centers shine unmistakably over blue country fills.
+- **Nuclear & Grid Anchors:** Emerald (`#10b981`).
+- **Foundries, EUV & Sovereign Chokepoints:** Soft Violet (`#c084fc`).
+- **Supply-Chain Corridors:** Curved great-circle arcs (`rgba(251, 191, 36, 0.45)` dark / `rgba(14, 116, 144, 0.42)` light).
+- **Live 7d Shifts:** Coral-Rose pulse rings (`#fb7185`).
 
-## 3. Typography & Hierarchy
-- **UI Sans:** `Inter, system-ui, -apple-system, sans-serif` (`font-variant-numeric: tabular-nums` on every metric, percentage, MW figure, and date).
-- **Mono Telemetry:** `'JetBrains Mono', ui-monospace, monospace` for ISO codes, coordinates, H100e counts, and timestamps.
-
-## 4. Spatial 4-Zone Instrument Layout (`100vh` Zero-Scroll Viewport)
-1. **Top Command Bar (`56px`):** Brand mark, 5 Power Driver filter pills + Choropleth mode toggle (`AI Adoption %` vs `Tracked Compute`), `/` quick-jump search (`Ctrl/Cmd+K` or `/`), Light/Dark theme switch, and live sync timestamp.
-2. **Full-Viewport 3D MapLibre Globe:** Smooth projection (`globe` view), `map.addLayer(..., beforeId)` strictly inserting choropleths and pins *below* cartographic city/country labels, floating bottom-left compact legend.
-3. **Right Collapsible Insight Drawer (`410px` desktop):** Three clean views — `Brief` (cited daily shifts + adoption vs compute leaderboard), `Profile` (selected Country or Asset deep-dive with 4-quarter SVG adoption sparkline + 5-pillar power bars + local assets), and `Assets` (searchable strategic assets + structural market watchlist).
-4. **Bottom-Docked NASA Worldview Timeline Bar (`64px`):** Isolated bottom row playing across quarterly AI Adoption snapshots (`H1 2025` → `H2 2025` → `Q1 2026` → `Q2 2026`) with Play/Pause and live globe choropleth transitions.
+## 3. Typography & Telemetry Rules
+- **Display Serif (`Instrument Serif`):** Editorial headlines, Divergence thesis, and selected Country/Asset titles.
+- **UI Sans (`Inter`):** Navigation, descriptions, controls (`tabular-nums` everywhere).
+- **Telemetry Mono (`JetBrains Mono`):** Horizon-culled globe hub callouts, `%`, `GW`, `H100e`, stock tickers, ISO codes, and PIT timestamps.
