@@ -1,0 +1,608 @@
+{
+  "AWS Berwick": {
+    "city": "Berwick, PA",
+    "lat": 41.019,
+    "lon": -76.2862,
+    "precision": "city"
+  },
+  "AWS New Albany": {
+    "city": "New Albany, OH",
+    "lat": 40.0565,
+    "lon": -82.7629,
+    "precision": "city"
+  },
+  "Alibaba Zhangbei": {
+    "city": "Zhangbei / Zhangjiakou, CN",
+    "lat": 41.1564,
+    "lon": 114.7481,
+    "precision": "city"
+  },
+  "Amazon Madison Mega Site": {
+    "city": "Canton, MS",
+    "lat": 32.6312,
+    "lon": -90.0088,
+    "precision": "city"
+  },
+  "Amazon Ridgeland": {
+    "city": "Ridgeland, MS",
+    "lat": 32.488,
+    "lon": -90.1302,
+    "precision": "city"
+  },
+  "Anthropic Abernathy": {
+    "city": "Abernathy, TX",
+    "lat": 33.7928,
+    "lon": -101.8825,
+    "precision": "city"
+  },
+  "Anthropic Barber Lake": {
+    "city": "United States",
+    "lat": 38.6441,
+    "lon": -95.6771,
+    "precision": "country"
+  },
+  "Anthropic Lake Mariner": {
+    "city": "Barker, NY",
+    "lat": 43.4203,
+    "lon": -78.5558,
+    "precision": "city"
+  },
+  "Anthropic River Bend": {
+    "city": "St. Francisville, LA",
+    "lat": 30.7321,
+    "lon": -91.3448,
+    "precision": "city"
+  },
+  "Anthropic-Amazon New Carlisle": {
+    "city": "New Carlisle, IN",
+    "lat": 41.7618,
+    "lon": -86.5664,
+    "precision": "city"
+  },
+  "Bridge Data Centres MY06": {
+    "city": "Johor, MY",
+    "lat": 1.6111,
+    "lon": 103.6028,
+    "precision": "city"
+  },
+  "China Mobile Horinger": {
+    "city": "Horinger / Hohhot, CN",
+    "lat": 40.4252,
+    "lon": 111.8664,
+    "precision": "city"
+  },
+  "China Unicom Hohhot": {
+    "city": "Hohhot, Inner Mongolia, CN",
+    "lat": 40.8371,
+    "lon": 111.7549,
+    "precision": "city"
+  },
+  "Colossus 1": {
+    "city": "Memphis, TN",
+    "lat": 35.1078,
+    "lon": -90.1771,
+    "precision": "city"
+  },
+  "Colossus 2": {
+    "city": "Memphis, TN",
+    "lat": 35.0998,
+    "lon": -90.1211,
+    "precision": "city"
+  },
+  "Core42 Lake Mariner": {
+    "city": "Barker, NY",
+    "lat": 43.376,
+    "lon": -78.5897,
+    "precision": "city"
+  },
+  "CoreWeave Chester VA": {
+    "city": "Chester, VA",
+    "lat": 37.3635,
+    "lon": -77.4074,
+    "precision": "city"
+  },
+  "CoreWeave Dalton 1 & 2": {
+    "city": "Dalton, GA",
+    "lat": 34.7663,
+    "lon": -84.921,
+    "precision": "city"
+  },
+  "CoreWeave Denton TX": {
+    "city": "Denton, TX",
+    "lat": 33.1661,
+    "lon": -97.1678,
+    "precision": "city"
+  },
+  "CoreWeave Ellendale ND": {
+    "city": "Ellendale, ND",
+    "lat": 46.0421,
+    "lon": -98.5266,
+    "precision": "city"
+  },
+  "CoreWeave Lancaster Greenfield site": {
+    "city": "Lancaster, PA",
+    "lat": 40.0494,
+    "lon": -76.3276,
+    "precision": "city"
+  },
+  "CoreWeave Marble NC": {
+    "city": "Marble, NC",
+    "lat": 35.1496,
+    "lon": -83.8757,
+    "precision": "city"
+  },
+  "CoreWeave Muskogee OK": {
+    "city": "Muskogee, OK",
+    "lat": 35.735,
+    "lon": -95.4222,
+    "precision": "city"
+  },
+  "CoreWeave Norway": {
+    "city": "\u00d8vreb\u00f8 / Kristiansand, NO",
+    "lat": 58.3092,
+    "lon": 7.797,
+    "precision": "city"
+  },
+  "Coreweave Helios": {
+    "city": "Afton / Dickens County, TX",
+    "lat": 33.7934,
+    "lon": -100.8001,
+    "precision": "city"
+  },
+  "Crusoe Abilene Expansion": {
+    "city": "Abilene, TX",
+    "lat": 32.4198,
+    "lon": -99.7187,
+    "precision": "city"
+  },
+  "DayOne Kempas": {
+    "city": "Johor Bahru, MY",
+    "lat": 1.5872,
+    "lon": 103.7141,
+    "precision": "city"
+  },
+  "DayOne Nusajaya": {
+    "city": "Johor (Nusajaya), MY",
+    "lat": 1.3952,
+    "lon": 103.5811,
+    "precision": "city"
+  },
+  "EcoDataCenter 2": {
+    "city": "Borl\u00e4nge, SE",
+    "lat": 60.5034,
+    "lon": 15.3973,
+    "precision": "city"
+  },
+  "Envision Galaxy Ulanqab": {
+    "city": "Ulanqab, Inner Mongolia, CN",
+    "lat": 40.9472,
+    "lon": 113.1695,
+    "precision": "city"
+  },
+  "Goodnight": {
+    "city": "Claude / Panhandle, TX",
+    "lat": 35.1554,
+    "lon": -101.4163,
+    "precision": "city"
+  },
+  "Google Arcola": {
+    "city": "United States",
+    "lat": 38.6194,
+    "lon": -95.7371,
+    "precision": "country"
+  },
+  "Google Bristow": {
+    "city": "Bristow (Northern VA), VA",
+    "lat": 38.7144,
+    "lon": -77.5354,
+    "precision": "city"
+  },
+  "Google Cedar Rapids": {
+    "city": "Cedar Rapids, IA",
+    "lat": 41.8968,
+    "lon": -91.7459,
+    "precision": "city"
+  },
+  "Google Columbus": {
+    "city": "Columbus, OH",
+    "lat": 39.8724,
+    "lon": -82.9842,
+    "precision": "city"
+  },
+  "Google Council Bluffs (East)": {
+    "city": "Council Bluffs, IA",
+    "lat": 41.1462,
+    "lon": -95.8216,
+    "precision": "city"
+  },
+  "Google Fort Wayne": {
+    "city": "Fort Wayne, IN",
+    "lat": 41.0279,
+    "lon": -85.0724,
+    "precision": "city"
+  },
+  "Google Kansas City East": {
+    "city": "Kansas City, MO",
+    "lat": 39.2295,
+    "lon": -94.5012,
+    "precision": "city"
+  },
+  "Google Lancaster": {
+    "city": "Lancaster, PA",
+    "lat": 40.0776,
+    "lon": -76.2349,
+    "precision": "city"
+  },
+  "Google Lincoln": {
+    "city": "Lincoln, NE",
+    "lat": 40.8681,
+    "lon": -96.6715,
+    "precision": "city"
+  },
+  "Google Mesa": {
+    "city": "Mesa / Phoenix Metro, AZ",
+    "lat": 33.3144,
+    "lon": -111.5847,
+    "precision": "city"
+  },
+  "Google Midlothian": {
+    "city": "Midlothian / Dallas South, TX",
+    "lat": 32.4445,
+    "lon": -97.0131,
+    "precision": "city"
+  },
+  "Google New Albany": {
+    "city": "New Albany, OH",
+    "lat": 40.0523,
+    "lon": -82.8208,
+    "precision": "city"
+  },
+  "Google Omaha": {
+    "city": "Omaha Metro, NE",
+    "lat": 41.2986,
+    "lon": -96.097,
+    "precision": "city"
+  },
+  "Google Papillion": {
+    "city": "Papillion, NE",
+    "lat": 41.2144,
+    "lon": -96.0071,
+    "precision": "city"
+  },
+  "Google Pryor (North)": {
+    "city": "Pryor, OK",
+    "lat": 36.1909,
+    "lon": -95.3042,
+    "precision": "city"
+  },
+  "Google Red Oak": {
+    "city": "Red Oak / Dallas South, TX",
+    "lat": 32.5195,
+    "lon": -96.7449,
+    "precision": "city"
+  },
+  "Google Storey County": {
+    "city": "Storey County / Reno Metro, NV",
+    "lat": 39.5331,
+    "lon": -119.5012,
+    "precision": "city"
+  },
+  "Google The Dalles": {
+    "city": "The Dalles, OR",
+    "lat": 45.565,
+    "lon": -121.2336,
+    "precision": "city"
+  },
+  "Google Waltham Cross": {
+    "city": "United Kingdom",
+    "lat": 52.4229,
+    "lon": -1.6288,
+    "precision": "country"
+  },
+  "Huawei Horinger": {
+    "city": "Horinger / Hohhot, CN",
+    "lat": 40.4238,
+    "lon": 111.7868,
+    "precision": "city"
+  },
+  "Huawei Wuhu": {
+    "city": "Wuhu, Anhui, CN",
+    "lat": 31.3913,
+    "lon": 118.4585,
+    "precision": "city"
+  },
+  "Meta Aiken": {
+    "city": "Aiken / Trenton, SC",
+    "lat": 33.7566,
+    "lon": -81.8105,
+    "precision": "city"
+  },
+  "Meta Bowling Green": {
+    "city": "Bowling Green, OH",
+    "lat": 41.3412,
+    "lon": -83.6511,
+    "precision": "city"
+  },
+  "Meta Cheyenne": {
+    "city": "Cheyenne, WY",
+    "lat": 41.1238,
+    "lon": -104.875,
+    "precision": "city"
+  },
+  "Meta Eagle Mountain": {
+    "city": "Eagle Mountain, UT",
+    "lat": 40.3534,
+    "lon": -112.0424,
+    "precision": "city"
+  },
+  "Meta Gallatin": {
+    "city": "Gallatin, TN",
+    "lat": 36.4075,
+    "lon": -86.4427,
+    "precision": "city"
+  },
+  "Meta Huntsville": {
+    "city": "Huntsville / Toney, AL",
+    "lat": 34.9401,
+    "lon": -86.7088,
+    "precision": "city"
+  },
+  "Meta Hyperion": {
+    "city": "Richland Parish / Holly Ridge, LA",
+    "lat": 32.4313,
+    "lon": -91.6345,
+    "precision": "city"
+  },
+  "Meta Jeffersonville": {
+    "city": "Jeffersonville, IN",
+    "lat": 38.2383,
+    "lon": -85.6979,
+    "precision": "city"
+  },
+  "Meta Kuna": {
+    "city": "Kuna / Boise Metro, ID",
+    "lat": 43.5136,
+    "lon": -116.3669,
+    "precision": "city"
+  },
+  "Meta Los Lunas": {
+    "city": "Los Lunas, NM",
+    "lat": 34.7984,
+    "lon": -106.7233,
+    "precision": "city"
+  },
+  "Meta Montgomery": {
+    "city": "Montgomery, AL",
+    "lat": 32.3406,
+    "lon": -86.3233,
+    "precision": "city"
+  },
+  "Meta Prometheus": {
+    "city": "New Albany, OH",
+    "lat": 40.0617,
+    "lon": -82.7827,
+    "precision": "city"
+  },
+  "Meta Rosemount": {
+    "city": "Rosemount, MN",
+    "lat": 44.7942,
+    "lon": -93.1331,
+    "precision": "city"
+  },
+  "Meta Sarpy": {
+    "city": "Sarpy / Springfield, NE",
+    "lat": 41.1212,
+    "lon": -96.0769,
+    "precision": "city"
+  },
+  "Meta Temple": {
+    "city": "Temple, TX",
+    "lat": 31.0265,
+    "lon": -97.394,
+    "precision": "city"
+  },
+  "Meta-QTS Hillsboro 2": {
+    "city": "United States",
+    "lat": 38.6159,
+    "lon": -95.5076,
+    "precision": "country"
+  },
+  "Microsoft Fairwater Atlanta": {
+    "city": "Atlanta Metro (Fayetteville), GA",
+    "lat": 33.4781,
+    "lon": -84.4358,
+    "precision": "city"
+  },
+  "Microsoft Fairwater Wisconsin": {
+    "city": "Mount Pleasant, WI",
+    "lat": 42.7123,
+    "lon": -87.8916,
+    "precision": "city"
+  },
+  "Microsoft Goodyear": {
+    "city": "Goodyear / Phoenix Metro, AZ",
+    "lat": 33.3641,
+    "lon": -112.341,
+    "precision": "city"
+  },
+  "Microsoft Narvik Norway": {
+    "city": "Narvik, NO",
+    "lat": 68.4279,
+    "lon": 17.4609,
+    "precision": "city"
+  },
+  "Microsoft Project Osmium": {
+    "city": "Cumming / Des Moines Metro, IA",
+    "lat": 41.4672,
+    "lon": -93.7647,
+    "precision": "city"
+  },
+  "Microsoft SAT14": {
+    "city": "San Antonio, TX",
+    "lat": 29.3853,
+    "lon": -98.6627,
+    "precision": "city"
+  },
+  "Microsoft SAT40": {
+    "city": "San Antonio, TX",
+    "lat": 29.4625,
+    "lon": -98.5902,
+    "precision": "city"
+  },
+  "Microsoft-Nebius New Jersey": {
+    "city": "Lincoln, NE",
+    "lat": 40.8403,
+    "lon": -96.7026,
+    "precision": "city"
+  },
+  "Mistral Bruy\u00e8res-le-Ch\u00e2tel": {
+    "city": "Bruy\u00e8res-le-Ch\u00e2tel (Paris South), FR",
+    "lat": 48.5745,
+    "lon": 2.2281,
+    "precision": "city"
+  },
+  "Nebius Mantsala": {
+    "city": "M\u00e4nts\u00e4l\u00e4, FI",
+    "lat": 60.6479,
+    "lon": 25.3362,
+    "precision": "city"
+  },
+  "Nscale Keflavik": {
+    "city": "Keflavik / Reykjanesb\u00e6r, IS",
+    "lat": 63.9255,
+    "lon": -22.5423,
+    "precision": "city"
+  },
+  "OpenAI Stargate Abilene": {
+    "city": "Abilene, TX",
+    "lat": 32.3896,
+    "lon": -99.7395,
+    "precision": "city"
+  },
+  "OpenAI Stargate Lordstown": {
+    "city": "Lordstown / Warren, OH",
+    "lat": 41.1141,
+    "lon": -80.9037,
+    "precision": "city"
+  },
+  "OpenAI Stargate Michigan": {
+    "city": "Saline / Washtenaw, MI",
+    "lat": 42.1586,
+    "lon": -83.8216,
+    "precision": "city"
+  },
+  "OpenAI Stargate Milam": {
+    "city": "Milam County, TX",
+    "lat": 30.6967,
+    "lon": -96.9958,
+    "precision": "city"
+  },
+  "OpenAI Stargate New Mexico": {
+    "city": "Dona Ana / Las Cruces, NM",
+    "lat": 32.3461,
+    "lon": -106.7901,
+    "precision": "city"
+  },
+  "OpenAI Stargate Shackelford": {
+    "city": "Abilene, TX",
+    "lat": 32.4348,
+    "lon": -99.7663,
+    "precision": "city"
+  },
+  "OpenAI Stargate UAE": {
+    "city": "Abu Dhabi, UAE",
+    "lat": 24.0775,
+    "lon": 53.7375,
+    "precision": "city"
+  },
+  "OpenAI Stargate Wisconsin": {
+    "city": "Mount Pleasant, WI",
+    "lat": 42.7164,
+    "lon": -87.9147,
+    "precision": "city"
+  },
+  "Oracle Batam": {
+    "city": "Batam, IDN",
+    "lat": 1.1362,
+    "lon": 104.1331,
+    "precision": "city"
+  },
+  "QTS Cedar Rapids": {
+    "city": "Cedar Rapids, IA",
+    "lat": 41.8902,
+    "lon": -91.7261,
+    "precision": "city"
+  },
+  "QTS Eagle Mountain": {
+    "city": "Eagle Mountain, UT",
+    "lat": 40.2579,
+    "lon": -112.0038,
+    "precision": "city"
+  },
+  "QTS Richmond 1": {
+    "city": "Richmond Metro (Sandston), VA",
+    "lat": 37.4861,
+    "lon": -77.2518,
+    "precision": "city"
+  },
+  "QTS Richmond 2": {
+    "city": "Richmond Metro (Sandston), VA",
+    "lat": 37.5647,
+    "lon": -77.2339,
+    "precision": "city"
+  },
+  "QTS Richmond 3": {
+    "city": "Richmond Metro (Sandston), VA",
+    "lat": 37.512,
+    "lon": -77.2434,
+    "precision": "city"
+  },
+  "STACK Infrastructure NVA02": {
+    "city": "Manassas (Northern VA), VA",
+    "lat": 38.7149,
+    "lon": -77.5325,
+    "precision": "city"
+  },
+  "Southgate Melbourne": {
+    "city": "Melbourne, AU",
+    "lat": -37.8327,
+    "lon": 144.96,
+    "precision": "city"
+  },
+  "Start Campus Sines Data Campus": {
+    "city": "Sines, PT",
+    "lat": 37.9294,
+    "lon": -8.7914,
+    "precision": "city"
+  },
+  "Stream Phoenix": {
+    "city": "Phoenix, AZ",
+    "lat": 33.3694,
+    "lon": -112.3229,
+    "precision": "city"
+  },
+  "VNET Bayin Ulanqab": {
+    "city": "Ulanqab, Inner Mongolia, CN",
+    "lat": 41.0526,
+    "lon": 113.0942,
+    "precision": "city"
+  },
+  "Vantage TX1": {
+    "city": "San Antonio, TX",
+    "lat": 29.4135,
+    "lon": -98.618,
+    "precision": "city"
+  },
+  "YTL Johor": {
+    "city": "Johor (Kulai), MY",
+    "lat": 1.6897,
+    "lon": 103.5752,
+    "precision": "city"
+  },
+  "xAI QTS Atlanta": {
+    "city": "Atlanta, GA",
+    "lat": 33.8334,
+    "lon": -84.4649,
+    "precision": "city"
+  }
+}

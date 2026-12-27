@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Power Atlas — Global Compute, Adoption & Infrastructure Observatory</title>
+    <meta
+      name="description"
+      content="Interactive 3D Earth observatory tracking country AI adoption %, hyperscale compute campuses, nuclear & energy infrastructure, model research, and sovereign policy."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">AI Power Atlas</h1>
+          <p id="sync-status" class="brand-sub">Loading telemetry…</p>
+        </div>
+      </div>
+
+      <div class="driver-pills" role="group" aria-label="Filter power drivers">
+        <button class="driver-pill is-active" data-driver="ALL" type="button">All Drivers</button>
+        <button class="driver-pill" data-driver="COMPUTE_INFRA" type="button">
+          <span class="dot dot--compute"></span>Compute &amp; Infra
+        </button>
+        <button class="driver-pill" data-driver="ENERGY_GRID" type="button">
+          <span class="dot dot--energy"></span>Energy &amp; Grid
+        </button>
+        <button class="driver-pill" data-driver="MODEL_RESEARCH" type="button">
+          <span class="dot dot--model"></span>Models
+        </button>
+        <button class="driver-pill" data-driver="STRATEGIC_POLICY" type="button">
+          <span class="dot dot--policy"></span>Policy
+        </button>
+        <button class="driver-pill" data-driver="TRENDING_USE_CASES" type="button">
+          <span class="dot dot--usecase"></span>Use Cases
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <input
+            id="jump-search"
+            class="jump-search"
+            type="search"
+            placeholder="Jump to country or asset… (/)"
+            aria-label="Jump to country or strategic asset"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+
+        <button id="theme-toggle" class="icon-pill" type="button" title="Toggle light / dark atlas theme">
+          <span id="theme-label">Light</span>
+        </button>
+
+        <a class="icon-pill" href="./feed.xml" target="_blank" rel="noopener noreferrer" title="Subscribe to RSS 2.0 feed">
+          RSS
+        </a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="map-stage">
+        <div id="globe-map" class="globe-map" aria-label="Interactive 3D Earth AI Power Globe"></div>
+
+        <div class="kpi-strip" id="kpi-strip"></div>
+
+        <div class="map-legend">
+          <div class="legend-title">
+            <span id="legend-quarter-title">GenAI Population Adoption (Q2 2026)</span>
+            <span class="legend-sub">Microsoft AI Economy Institute · Epoch AI</span>
+          </div>
+          <div class="legend-scale">
+            <span>0%</span>
+            <div class="scale-bar" aria-hidden="true">
+              <i class="sw sw-1"></i>
+              <i class="sw sw-2"></i>
+              <i class="sw sw-3"></i>
+              <i class="sw sw-4"></i>
+              <i class="sw sw-5"></i>
+            </div>
+            <span>75%+</span>
+          </div>
+          <div class="legend-pins">
+            <span><i class="dot dot--compute"></i>Data Center (MW)</span>
+            <span><i class="dot dot--energy"></i>Nuclear / Grid</span>
+            <span><i class="dot dot--policy"></i>Fab / Sovereign</span>
+            <span><i class="dot dot--pulse"></i>Live Shift</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="drawer" aria-label="Insight drawer">
+        <div class="drawer-tabs" role="tablist">
+          <button id="tab-brief" class="drawer-tab is-active" type="button" role="tab" aria-selected="true">
+            Daily Brief &amp; Ranks
+          </button>
+          <button id="tab-profile" class="drawer-tab" type="button" role="tab" aria-selected="false">
+            Profile
+          </button>
+          <button id="tab-assets" class="drawer-tab" type="button" role="tab" aria-selected="false">
+            Assets &amp; Watchlist
+          </button>
+        </div>
+
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </main>
+
+    <footer class="timeline-bar" aria-label="Quarterly adoption timeline playback">
+      <button id="play-btn" class="play-btn" type="button" aria-label="Play adoption timeline">Play</button>
+      <div class="timeline-meta">
+        <span class="tl-label">AI Diffusion Timeline</span>
+        <strong id="active-quarter-label">Q2 2026</strong>
+      </div>
+      <div id="quarter-steps" class="quarter-steps" role="group" aria-label="Select quarter"></div>
+      <div class="timeline-note" id="timeline-note">146 economies · Ages 15–64 GenAI share</div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

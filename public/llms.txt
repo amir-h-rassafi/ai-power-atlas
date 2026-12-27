@@ -1,0 +1,14 @@
+# AI Power Atlas
+
+> Interactive 3D Earth observatory tracking global AI adoption (%), compute campuses, energy infrastructure, model research, and sovereign policy.
+
+Snapshot as_of_ts: 2026-12-27T17:02:12.745940+00:00
+Countries with GenAI adoption telemetry: 147
+Epoch AI tracked campuses: 101 (16488.5 MW)
+Recent cited events: 85
+
+## Public Machine-Readable Endpoints
+- `./data/atlas.json`: Summary KPIs, adoption vs. compute rankings, cited daily shifts, watchlist.
+- `./data/countries.geojson`: 147+ countries joined with quarterly AI adoption (%) & power profiles.
+- `./data/assets.geojson`: Tracked hyperscale campuses, nuclear PPAs, semiconductor fabs & sovereign hubs.
+- `./feed.xml`: Valid RSS 2.0 stream of recent cited AI power shifts.
