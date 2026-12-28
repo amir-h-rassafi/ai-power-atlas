@@ -43,4 +43,6 @@ npm run dev
 npm run build
 ```
 
+AI agents: start with [AGENTS.md](AGENTS.md), which lists what each source leaves out and the rules for changing numbers.
+
 See [DESIGN.md](DESIGN.md) for visual tokens & UX rules and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the bitemporal PIT schema and automation workflows.

@@ -336,7 +336,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
              + ([chart("adoption", "Median country, share of adults using AI", "%", "microsoft", [{"name": "Median", "points": adoption}])] if adoption else [])},
         {"id": "compute", "name": "Chips", "value": flt["total"][-1][1] / 1e6, "unit": "million", "label": "H100-equivalents sold to date",
          "asOf": flt["end"], "growth": g["compute"],
-         "headline": f"{leader} designed {leader_share:.0f}% of the AI compute sold so far",
+         "headline": f"{leader} designed {leader_share:.0f}% of the AI compute sold so far, among six designers with estimates",
          "body": f"The best 16-bit efficiency on record is {efficiency[-1][1]:.1f} trillion operations per watt, {eff_gain:.0f}% above late 2022, while the hottest chip draws {watts[-1][1]:,.0f} W."
                  + (" Growth has come from volume, power and lower-precision maths." if eff_gain < 30 else "") + " AMD, Amazon and Huawei are counted from 2024.",
          "charts": [
@@ -400,7 +400,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         "url": status[source]["url"], "shares": [[k, round(v, 1)] for k, v in shares[:5]]}
     control = [
         *curated["control"],
-        computed("gpu", "compute", "AI chips", "Compute sold to date, H100-equivalents", flt["end"],
+        computed("gpu", "compute", "AI chips", "Compute sold to date by the six designers with public estimates, H100-equivalents", flt["end"],
                  [(m, flt["by_maker"][m][-1][1] / flt["total"][-1][1] * 100) for m in flt["makers"]], "epoch_chips"),
         computed("campus", "campuses", "AI campuses, by country", "Running facility power of tracked campuses", today,
                  [(k, v / campus_total * 100) for k, v in sorted(by_country.items(), key=lambda x: -x[1]) if v > 0], "epoch_dc"),
@@ -422,7 +422,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         {"q": "What is blocking growth?", "href": "#blockers", "pace": "behind",
          "a": f"Memory: four chip designers take {tight['hbm']:.0f}% of the fastest kind. Electricity grows just {grid['text']}"},
         {"q": "Who has the leverage?", "href": "#chips", "pace": None,
-         "a": f"{leader}, with {leader_share:.0f}% of AI compute sold; ASML and TSMC beneath it"},
+         "a": f"{leader}, with {leader_share:.0f}% of tracked AI compute sold; ASML and TSMC beneath it"},
         {"q": "Where is there room to build?", "href": "#build", "pace": "ahead", "a": f"{mk['niche']['name']} tools: spending is up {mk['niche']['growth']}× and startups lead"},
     ]
     return {
@@ -440,6 +440,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
                         "history": {y: {r["code"]: sig(num(r["value"]), 4) for r in energy["by_country"] if r["year"] == y} for y in sorted({r["year"] for r in energy["by_country"]})}},
         "campusSteps": campus_steps(data["epoch_dc"]["timeline"]),
         "clusters": clusters(data["epoch_clusters"]),
+        "designers": {**{k: v for k, v in curated["designers"].items() if k != "_readme"}, "reviewDue": curated["designers"]["reviewBy"] < today},
         "robots": robots(curated["robots"], data["hf_robots"], today),
         "divergence": divergence,
         "layers": layers,
@@ -542,7 +543,7 @@ def main() -> int:
     out.write_text(json.dumps(bundle, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 
     cached = [s["id"] for s in bundle["sources"] if s["status"] == "cached"]
-    due = [c["id"] for c in bundle["control"] if c["reviewDue"]] + [k for k in ("market", "robots") if (bundle["market"] if k == "market" else bundle["robots"])["reviewDue"]]
+    due = [c["id"] for c in bundle["control"] if c["reviewDue"]] + [k for k in ("market", "robots", "designers") if bundle[k]["reviewDue"]]
     print(f"OK: {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB) | cached: {cached or 'none'} | curated due for review: {due or 'none'}")
     print("   " + bundle["headline"])
     return 0

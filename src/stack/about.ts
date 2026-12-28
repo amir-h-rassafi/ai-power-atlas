@@ -20,6 +20,7 @@ function feeds(b: Bundle): Feed[] {
     hand('counterpoint', 'Counterpoint Research', control('hbm').url, 'Shares of high-bandwidth memory', control('hbm').asOf, ['overview', 'powers', 'chips']),
     hand('delloro', "Dell'Oro Group and ASML", control('aiswitch').url, 'Shares of AI switches and chipmaking machines', control('aiswitch').asOf, ['overview', 'powers', 'chips']),
     hand('menlo', 'Menlo Ventures, Crunchbase and company statements', b.market.modelShare.url, 'Spending on AI, funding and company revenue', b.market.modelShare.asOf, ['overview', 'use', 'build']),
+    hand('designers', 'Company and press reports on in-house chips', b.designers.rows[0].url, 'Which other companies design AI chips, and how far they are', b.designers.asOf, ['chips']),
     hand('ifr', 'International Federation of Robotics', b.robots.url, 'Factory robots by country', `${b.robots.year}-12-31`, ['robots'])
   ];
 }
@@ -92,7 +93,7 @@ function sourceTable(all: Feed[]): void {
 const TERMS: [string, [string, string, string, string?][]][] = [
   ['Compute and chips', [
     ['h100e', 'H100-equivalent (H100e)', "A way to add up different AI chips. One H100e is the computing power of one Nvidia H100, a chip from 2022. A newer chip can count as several.", 'chips'],
-    ['accelerator', 'AI chip, or accelerator', 'A chip built for the maths behind AI. Nvidia, Google, AMD, Amazon and Huawei design the most used ones.', 'chips'],
+    ['accelerator', 'AI chip, or accelerator', 'A chip built for the maths behind AI. Nvidia, Google, AMD, Amazon and Huawei design the most used ones. Microsoft, Meta and others also design their own, but nobody publishes how many are in use.', 'chips'],
     ['foundry', 'Contract chipmaking, or foundry', 'Making chips that other companies design. TSMC makes most of the advanced ones.', 'chips'],
     ['euv', 'EUV lithography', 'Printing the smallest chip patterns with extreme ultraviolet light. Only ASML, in the Netherlands, makes the machines.', 'chips'],
     ['wafer', 'Leading-edge wafer', 'A disc of silicon processed with the newest methods, then cut into chips.', 'blockers'],

@@ -47,7 +47,7 @@ export interface Market {
   vc: Cited & { period: string; totalBn: number; aiBn: number; aiShare: number; physicalUrl: string; physicalBn: number; physicalPreviousBn: number };
   companies: Company[];
   startups: { now: string; before: string; companies: number; rows: Move[] };
-  developers: { asOf: string; rows: Move[] };
+  developers: { asOf: string; models: Tool[]; rows: Tool[] };
 }
 export interface Gap { name: string; demand: number; before: number; now: number; founders: number }
 interface Finding { headline: string; body: string }
@@ -65,9 +65,18 @@ export interface Robots {
 }
 export interface Cluster { name: string; iso3: string; country: string; h100e: number; owner: string; since: string; likely: boolean; lat: number | null; lon: number | null }
 export interface Bundle {
-  robots: Robots; clusters: Cluster[]; campusSteps: Record<string, Point[]>;
+  designers: Designers; robots: Robots; clusters: Cluster[]; campusSteps: Record<string, Point[]>;
   story: Story;
   market: Market;
   generatedAt: string; base: string; headline: string; answers: Answer[]; electricity: { year: string; twh: Record<string, number>; asOf: Record<string, string>; world: Record<string, number>; history: Record<string, Record<string, number>> }; divergence: Lane[]; layers: Layer[]; control: Control[];
   simulator: Simulator; sources: Source[]; changes: Change[];
+}
+
+/** Installs in 28 days from npm (js) and PyPI (py). */
+export interface Tool { name: string; js: number; py: number }
+
+/** In-house and other AI chips that no public estimate sizes. */
+export interface Designers {
+  asOf: string; reviewDue: boolean; counted: [string, string][]; leftOut: string;
+  rows: { who: string; chip: string; stage: 'running' | 'planned' | 'design'; text: string; asOf: string; source: string; url: string }[];
 }

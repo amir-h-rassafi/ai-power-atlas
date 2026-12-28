@@ -1,6 +1,6 @@
 import { drawChart, el, fmt, month, shareBar, svg, withUnit, part } from './chart';
 import { createTime } from './time';
-import type { Bundle, Flows, Market, Move, Region } from './types';
+import type { Bundle, Flows, Market, Move, Region, Tool } from './types';
 
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 const REGIONS: [Region, string][] = [['us', 'United States'], ['china', 'China'], ['rest', 'Everyone else']];
@@ -260,12 +260,20 @@ export function renderMarket(b: Bundle): void {
       const china = f.links.reduce((t, l) => t + (l[1] === 'China' ? l[2] : 0), 0);
       const nvidia = f.links.reduce((t, l) => t + (l[0] === 'Nvidia' ? l[2] : 0), 0);
       time.set({ periods: past.map((p) => ({ label: quarter(p.asOf) })), latest: past.length - 1, at,
-        note: `${fmt(f.total)} H100-equivalents in place. Nvidia designed ${Math.round((nvidia / f.total) * 100)}%; China owned ${Math.round((china / f.total) * 100)}%. Starts in 2024, the first year with figures for every designer.` });
+        note: `${fmt(f.total)} H100-equivalents in place. Of these, Nvidia designed ${Math.round((nvidia / f.total) * 100)}%; China owned ${Math.round((china / f.total) * 100)}%. Starts in 2024, the first year with figures for all six designers.` });
     };
     const time = createTime(bar, 'Quarter', (i) => { at = i; show(); redraw(); });
     show();
     $('flows').append(table('Compute in place (H100-equivalents)', ['Designer to owner', 'Compute'], [...m.flows.links].sort((x, y) => y[2] - x[2]).map(([a, c, v]) => [`${a} to ${m.flows.owners.find((o) => o.id === c)!.name}`, v.toLocaleString('en-US')])),
-      by('epoch_owners', `Estimates to ${month(m.flows.asOf)}. China includes smuggled chips. Everyone else includes buyers whose country is not known.`));
+      by('epoch_owners', `Estimates to ${month(m.flows.asOf)}. China includes smuggled chips. Everyone else includes buyers whose country is not known. Chips from Microsoft, Meta, Alibaba, Baidu and others are not in these totals, so every share here is of the six designers, not of all AI chips.`));
+  });
+  part('designers', () => {
+    const d = b.designers;
+    const stages = [['running', 'In use, size not published'], ['planned', 'Announced, not confirmed in use'], ['design', 'Being designed']] as const;
+    $('designers').append(title('More companies now design their own AI chips', 'These are missing from the chart above because nobody publishes how many are in use.'),
+      el('div', { class: 'stages' }, ...stages.map(([id, name]) => el('div', {}, el('h3', {}, name), el('dl', { class: 'hubs' }, ...d.rows.filter((r) => r.stage === id).map((r) => el('div', {},
+        el('dt', {}, r.chip ? `${r.who}, ${r.chip}` : r.who), el('dd', {}, `${r.text} `, el('a', { href: r.url }, `${r.source}, ${month(r.asOf)}`)))))))),
+      el('p', { class: 'src' }, `Already in the chart above: ${d.counted.map(([w, c]) => `${w} (${c})`).join(', ')}, plus Nvidia and AMD. ${d.leftOut} Checked by hand ${d.asOf}.${d.reviewDue ? ' Due for review.' : ''}`));
   });
   part('labs', () => {
     $('labs').append(title('Compute each lab can use', `H100-equivalents, end of ${m.labs.before.slice(0, 4)} to end of ${m.labs.asOf.slice(0, 4)}`));
@@ -318,9 +326,21 @@ export function renderMarket(b: Bundle): void {
       by('hf_open', `${fmt(m.openModels.downloads)} downloads of open text models from ${m.openModels.labs} leading labs. Counts include automated downloads, and downloads are not spending.`));
   });
   part('developers', () => {
-    $('developers').append(title('What developers build with', 'npm downloads in 28 days, a year ago to now'));
-    dots($('developers'), m.developers.rows, { show: fmt, log: true, tail: (r) => `up ${fmt(r.to / r.from!)}×` });
-    $('developers').append(by('npm', 'Log scale. Counts include automated installs.'));
+    const d = m.developers;
+    const list = (rows: Tool[]): HTMLElement => {
+      const top = Math.max(...rows.map((r) => r.js + r.py));
+      return el('div', { class: 'installs' }, ...rows.map((r) => {
+        const bar = el('div', { class: 'tool-bar', 'aria-hidden': 'true' });
+        for (const [v, cls] of [[r.py, 'py'], [r.js, 'js']] as const) if (v) { const i = el('i', { class: cls }); i.style.width = `${(v / top) * 100}%`; bar.append(i); }
+        return el('div', { class: 'tool' }, el('span', {}, r.name), bar,
+          el('span', { class: 'num' }, el('b', {}, fmt(r.js + r.py)), el('small', {}, !r.js ? 'Python only' : !r.py ? 'JavaScript only' : `${Math.round((r.py / (r.js + r.py)) * 100)}% Python`)));
+      }));
+    };
+    $('developers').append(title('What developers install', `Downloads in the 28 days to ${d.asOf}`),
+      el('p', { class: 'tool-key' }, el('i', { class: 'py' }), 'Python', el('i', { class: 'js' }), 'JavaScript'),
+      el('h3', {}, 'To call a model'), list(d.models), el('h3', {}, 'To build apps and agents'), list(d.rows),
+      el('p', { class: 'src' }, ...['npm', 'pypi'].flatMap((id) => { const s = b.sources.find((x) => x.id === id)!; return [el('a', { href: s.url }, s.name), ' ']; }),
+        "Downloads are not users: automated builds count, and one tool can install another. No growth is shown because Python counts for nearly every package fell together in autumn 2026, which looks like automated traffic, not people leaving. OpenAI's kit is also used to call other companies' models. Go, Java, direct web calls and cloud kits such as AWS Bedrock are not counted."));
   });
   part('startups', () => {
     $('startups').append(title('Where new startups are heading', `Share of Y Combinator companies, ${m.startups.before} to ${m.startups.now}`));
@@ -346,7 +366,8 @@ export function marketRows(b: Bundle): (string | number | null)[][] {
   for (const [a, c, v] of m.flows.links) out.push(['Chip flows', a, `owned by ${c}`, v, 'H100e', m.flows.asOf, name('epoch_owners')]);
   const pairs: [string, Move[], string, string, string, string][] = [
     ['Lab compute', m.labs.rows, m.labs.before, m.labs.asOf, 'H100e', 'epoch_users'], ['Claude use', m.usage.rows, 'chat app', 'API', '%', 'aei'],
-    ['Startup fields', m.startups.rows, m.startups.before, m.startups.now, '%', 'yc'], ['Developer downloads', m.developers.rows, 'a year earlier', '28 days', 'downloads', 'npm']];
+    ['Startup fields', m.startups.rows, m.startups.before, m.startups.now, '%', 'yc'], ];
+  for (const r of [...m.developers.models, ...m.developers.rows]) out.push(['Developer downloads', r.name, 'JavaScript, 28 days', r.js, 'downloads', m.developers.asOf, name('npm')], ['Developer downloads', r.name, 'Python, 28 days', r.py, 'downloads', m.developers.asOf, name('pypi')]);
   for (const [section, rows, a, c, unit, id] of pairs) for (const r of rows) out.push([section, r.name, a, r.from ?? null, unit, '', name(id)], [section, r.name, c, r.to, unit, '', name(id)]);
   for (const [n, spend, growth] of m.domains.domains) out.push(['AI product spending', n, 'spending', spend, '$bn', m.domains.asOf, m.domains.source], ['AI product spending', n, 'growth', growth, '×', m.domains.asOf, m.domains.source]);
   for (const [n, a, c] of m.modelShare.shares) out.push(['Enterprise model spending', n, '2025', a, '%', '2025', m.modelShare.source], ['Enterprise model spending', n, '2026', c, '%', m.modelShare.asOf, m.modelShare.source]);

@@ -72,7 +72,28 @@ class Fallback(unittest.TestCase):
             src.FETCHERS.update(original)
 
 
+class Designers(unittest.TestCase):
+    def test_uncounted_designers_are_cited_and_not_counted_twice(self):
+        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
+        counted = {m for q in bundle["market"]["flows"]["history"] for m in q["makers"]}
+        for r in bundle["designers"]["rows"]:
+            self.assertIn(r["stage"], ("running", "planned", "design"))
+            self.assertTrue(r["url"].startswith("https://") and r["asOf"], r["who"])
+            self.assertNotIn(r["who"], counted, "Epoch now covers this designer: remove it from curated.json")
+
+
 class Sources(unittest.TestCase):
+    def test_developer_tools_count_both_languages(self):
+        js = {p: [["d", 10]] * 6 for a, _ in src.TOOLS.values() for p in a}
+        py = {p: [["d", 5]] * 6 for _, b in src.TOOLS.values() for p in b}
+        got = {r["name"]: r for r in mk.developers(js, py)["models"]}
+        self.assertEqual((got["OpenAI"]["js"], got["OpenAI"]["py"]), (10, 5))
+        self.assertEqual((got["Google"]["js"], got["Google"]["py"]), (20, 10))
+
+    def test_missing_download_days_are_refused(self):
+        with self.assertRaises(ValueError):
+            src.blocks({"2026-12-01": 5}, src.date(2026, 12, 1), 1)
+
     def test_every_source_is_explained(self):
         self.assertEqual(set(src.SOURCES), set(src.FETCHERS))
         self.assertEqual(set(src.SOURCES) - set(src.ABOUT), set())

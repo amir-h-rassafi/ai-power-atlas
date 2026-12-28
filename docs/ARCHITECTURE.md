@@ -14,7 +14,7 @@ flowchart LR
       MS["Microsoft AI use CSV"]
       EP["Epoch AI data centres"]
       RSS["News feeds + Federal Register"]
-      OPEN["21 open sources: Epoch, OWID, BLS, npm, YC, Hugging Face, PeeringDB..."]
+      OPEN["22 open sources: Epoch, OWID, BLS, npm, PyPI, YC, Hugging Face, PeeringDB..."]
       CUR["data/stack/curated.json, edited by hand"]
     end
     P1["scripts/run_pipeline.py"]
@@ -84,7 +84,7 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 | :--- | :--- | :--- | :--- |
 | `.github/workflows/scrape-daily.yml` | Every 6 hours (`0 */6 * * *`) | `python3 scripts/run_pipeline.py --mode daily` | Curated AI/Infra/Energy RSS feeds, Federal Register policy docs, `public/data/atlas.json`, `public/feed.xml`, `data/history/YYYY-MM-DD.json` |
 | `.github/workflows/scrape-weekly.yml` | Sundays `03:00 UTC` (`0 3 * * 0`) | `python3 scripts/run_pipeline.py --mode full` | Full re-sync of Microsoft AI Diffusion CSV, Epoch AI `data_centers.zip`, baseline assets, GeoJSON join, and events |
-| `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | The 21 stack sources, `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
+| `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | The 22 stack sources, `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
 | `.github/workflows/deploy-pages.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
 | `.github/workflows/deploy-worker.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build && wrangler deploy` | Builds `dist/` and deploys Cloudflare Worker + bundled static assets when `CLOUDFLARE_API_TOKEN` is configured |
 
@@ -100,7 +100,7 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 
 ## The Stack Page
 
-`scripts/build_stack.py` turns 21 open sources into `public/data/stack.json`, which `index.html` renders.
+`scripts/build_stack.py` turns 22 open sources into `public/data/stack.json`, which `index.html` renders.
 
 1. **Fetch** (`scripts/stack_sources.py`). Each source is independent and reduced to the columns used. A good response is saved to `data/stack/cache/`. If a source fails or renames a column, the last good copy is used and the page marks it "Last good copy".
 2. **Derive**. Every layer's figures and headline are computed here, so the text cannot drift from the data. Growth is the average annual multiple since 31 March 2024, the first quarter in which chip estimates cover every tracked designer.
@@ -128,9 +128,9 @@ The map is shared as follows. `src/stack/stage.ts` turns the data into a scene f
 | :--- | :--- | :--- |
 | `#powers` | Where do the US, China and the rest stand? | Epoch (campuses, models, chip imports), OWID (investment, electricity), curated HBM and EUV shares, Microsoft (AI use) |
 | `#blockers` | What limits growth? | Epoch chip components, BLS prices, Epoch hardware, Ember |
-| `#chips` | Who designs, owns and uses the chips? | Epoch chip owners, users and components |
+| `#chips` | Who designs, owns and uses the chips? | Epoch chip owners (six designers only), users and components; in-house chips without a published size (curated `designers`) |
 | `#use` | What are frontier models used for? | Anthropic Economic Index (Claude only) |
-| `#build` | Which products and fields are growing? | Menlo Ventures and Crunchbase (curated), company statements (curated), Epoch AI companies, Hugging Face downloads, Y Combinator directory, npm |
+| `#build` | Which products and fields are growing? | Menlo Ventures and Crunchbase (curated), company statements (curated), Epoch AI companies, Hugging Face downloads, Y Combinator directory, npm, PyPI |
 | `#robots` | Who installs and makes robots? | International Federation of Robotics (curated), Hugging Face LeRobot models |
 
 ### Facts that need a person

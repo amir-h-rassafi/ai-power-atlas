@@ -1,0 +1,54 @@
+# Notes for AI maintainers
+
+Read this first. It holds what the code cannot tell you: what the numbers mean, where they mislead, and the rules for changing them. Then read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (data flow, sources, pages) and [DESIGN.md](DESIGN.md) (visual rules).
+
+## Commands
+
+```bash
+python3 scripts/build_stack.py            # rebuild public/data/stack.json from live sources (--offline uses the cache)
+python3 scripts/run_pipeline.py --mode full   # rebuild the map, campuses and news
+python3 -m unittest discover tests        # must pass before any commit
+npm run build                             # type check and build
+python3 scripts/export_html.py            # self-contained copies in local/ (after the build)
+```
+
+A push to `main` deploys the public site. Ask the owner before pushing. Commit messages and files carry no AI attribution lines.
+
+## Rules for numbers
+
+1. **Never fill a gap with a guess.** Show "Not in the source", or list the item in words with its status.
+2. **Name what a share is a share of.** "66% of AI compute" is wrong if only six designers are counted.
+3. **Every hand-entered fact** lives in `data/stack/curated.json` with `asOf`, `reviewBy`, `source` and `url`. Open the page and check it before adding it; search summaries are not a source.
+4. **Separate running, planned and in design.** A press release is not a deployment.
+5. **Headlines are computed** in `scripts/market.py` and `scripts/build_stack.py`. Change the rule there, never the text in the page.
+6. **Do not mix units:** IT power with facility power, revenue with run rate, downloads with users, shares by units with shares by compute.
+7. When a source starts or stops covering something, update the chart note, the glossary and this file together.
+
+## What each source leaves out
+
+| Chart | What it counts | What it misses |
+| :--- | :--- | :--- |
+| Designer to owner (`#chips`) | Nvidia, Google, AMD, Amazon, Huawei, Cambricon (Epoch AI) | Microsoft Maia, Meta MTIA, OpenAI, Alibaba, Baidu, Hygon and others. They are in the `designers` section of `curated.json`, by status and without a size. A test fails if one is also counted by Epoch: then remove it from `designers`. |
+| Compute each lab can use | Five labs (Epoch AI) | Every other lab |
+| Chips by country | One running total since 2022 | History, Taiwan, and a split of the European Union |
+| What developers install (`#build`) | npm and PyPI installs, listed in `TOOLS` in `scripts/stack_sources.py` | Go, Java, direct web calls, cloud kits. OpenAI's kit also calls other companies' models. Installs include automated builds. |
+| AI use by country | Microsoft's estimate from its own usage data | Weak in China, Russia and Iran. It is not a survey. |
+| What a frontier model is used for (`#use`) | Claude only | Every other model |
+| Enterprise model spending | A survey by Menlo Ventures | Menlo invests in Anthropic; the page says so |
+| AI campuses | The largest sites Epoch tracks | Smaller sites. Plans beyond two years are incomplete, so later years look flat. |
+| Startup fields | Y Combinator only | The wider market |
+
+## Mistakes already made here
+
+- **One language stood for all developers.** The tools chart counted only npm, which put Anthropic ahead. With PyPI added, OpenAI leads. Always ask who a source cannot see.
+- **Growth from noisy counts.** PyPI installs of nearly every package fell together in autumn 2026. That is automated traffic, so the chart shows size only.
+- **A partial list looked complete.** The flow chart did not say it covered six designers.
+- **An estimate read like a count.** Say "Microsoft estimates" for AI use.
+- **IT and facility power were mixed.** The map uses IT power; the layers and share charts use facility power.
+- **News carried the time of the scrape.** Feed tags are lowercased, so look up `pubdate`.
+- **Bursts get refused.** npm answered 429 when asked for many packages at once, and the build quietly used its cached copy. Use `get_paced` for per-item calls, and read the `cached:` list the build prints.
+- **Scores had no source.** Country scores were removed. Do not bring them back.
+
+## Review by hand
+
+The build prints `curated due for review`. In-house chips change fastest: check `designers` every quarter. Next check: has OpenAI's Jalapeño chip been confirmed in use, and does Epoch AI now estimate Microsoft or Meta chips?

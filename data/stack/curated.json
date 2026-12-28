@@ -551,5 +551,94 @@
     "url": "https://www.kuka.com/"
    }
   ]
+ },
+ "designers": {
+  "asOf": "2026-12-28",
+  "reviewBy": "2027-03-31",
+  "_readme": "AI chips that companies design for themselves or sell, but that the flow chart cannot size because Epoch AI publishes no estimate. stage: running | planned | design. Never give a size unless the source states one. When Epoch starts covering a designer, remove it here.",
+  "counted": [
+   [
+    "Google",
+    "TPU"
+   ],
+   [
+    "Amazon",
+    "Trainium"
+   ],
+   [
+    "Huawei",
+    "Ascend"
+   ],
+   [
+    "Cambricon",
+    "MLU"
+   ]
+  ],
+  "rows": [
+   {
+    "who": "Microsoft",
+    "chip": "Maia 200",
+    "stage": "running",
+    "text": "Runs Microsoft services, including Copilot. Maia 300 follows in 2027.",
+    "asOf": "2026-10-12",
+    "source": "Microsoft",
+    "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
+   },
+   {
+    "who": "Meta",
+    "chip": "MTIA",
+    "stage": "running",
+    "text": "Used inside Meta. It has committed to a first 1 GW, built with Broadcom.",
+    "asOf": "2026-04-14",
+    "source": "CNBC",
+    "url": "https://www.cnbc.com/2026/04/14/meta-commits-to-one-gigawatt-of-custom-chips-with-broadcom-as-hock-tan-agrees-to-leave-board.html"
+   },
+   {
+    "who": "Alibaba",
+    "chip": "T-Head",
+    "stage": "running",
+    "text": "7% of data-centre AI chips shipped in China, first half of 2026 (IDC, via Reuters).",
+    "asOf": "2026-10-13",
+    "source": "Reuters",
+    "url": "https://theedgemalaysia.com/node/821602"
+   },
+   {
+    "who": "Baidu",
+    "chip": "Kunlunxin",
+    "stage": "running",
+    "text": "4% on the same measure.",
+    "asOf": "2026-10-13",
+    "source": "Reuters",
+    "url": "https://theedgemalaysia.com/node/821602"
+   },
+   {
+    "who": "Hygon",
+    "chip": "",
+    "stage": "running",
+    "text": "3% on the same measure.",
+    "asOf": "2026-10-13",
+    "source": "Reuters",
+    "url": "https://theedgemalaysia.com/node/821602"
+   },
+   {
+    "who": "OpenAI",
+    "chip": "Jalapeño",
+    "stage": "planned",
+    "text": "Built with Broadcom. First use was planned for the end of 2026; we found no confirmation that it has started.",
+    "asOf": "2026-06-25",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/"
+   },
+   {
+    "who": "Anthropic",
+    "chip": "",
+    "stage": "design",
+    "text": "Hiring a team to design its own chips. No chip announced.",
+    "asOf": "2026-08-05",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/08/05/anthropic-is-hiring-an-ai-chip-design-team/"
+   }
+  ],
+  "leftOut": "Tesla, xAI and ByteDance are left out: we found no reliable source for the current state of their chips."
  }
 }

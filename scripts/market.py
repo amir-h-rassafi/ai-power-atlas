@@ -9,7 +9,7 @@ import math
 from collections import defaultdict
 from datetime import date, timedelta
 
-from stack_sources import num
+from stack_sources import FRAMEWORKS, MODEL_SDKS, num
 
 US_OWNERS = {"Google", "Microsoft", "Amazon", "Meta", "Oracle", "CoreWeave", "xAI"}
 PARTS = (("hbm", "High-bandwidth memory"), ("packaging", "Advanced packaging"), ("logic", "Leading-edge wafers"))
@@ -167,9 +167,16 @@ def startups(counts: dict[str, dict[str, int]]) -> dict:
     return {"now": now, "before": before, "companies": total[now], "rows": moves[:6] + moves[-4:]}
 
 
-def developers(npm: dict[str, list]) -> dict:
-    rows = [{"name": k, "from": p[-14][1], "to": p[-1][1]} for k, p in npm.items()]
-    return {"asOf": max(p[-1][0] for p in npm.values()), "rows": sorted(rows, key=lambda r: -r["to"] / max(1, r["from"]))}
+def developers(npm: dict[str, list], pypi: dict[str, list]) -> dict:
+    """Installs of each tool in 28 days, JavaScript and Python together.
+
+    No growth: PyPI counts for nearly every package fell together in autumn 2026, so a trend would show automated traffic, not use."""
+    def group(tools: dict) -> list[dict]:
+        rows = []
+        for name, (js, py) in tools.items():
+            rows.append({"name": name, "js": sum(npm[p][-1][1] for p in js), "py": sum(pypi[p][-1][1] for p in py)})
+        return sorted(rows, key=lambda r: -(r["js"] + r["py"]))
+    return {"asOf": min(p[-1][0] for p in [*npm.values(), *pypi.values()]), "models": group(MODEL_SDKS), "rows": group(FRAMEWORKS)}
 
 
 def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dict, countries: list[dict], today: str) -> dict:
@@ -177,7 +184,7 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
     desk = curated["market"]
     lead = powers(data, campuses, eci, fixed)
     flow, tight, labs, topics, yc, dev = (flows(data["epoch_owners"]), squeeze(data["epoch_components"]), lab_compute(data["epoch_users"]),
-                                          usage(data["aei"]), startups(data["yc"]), developers(data["npm"]))
+                                          usage(data["aei"]), startups(data["yc"]), developers(data["npm"], data["pypi"]))
     now = {s["id"]: s["points"][-1][1] for s in tight["series"]}
     contest = [p for p in lead if p["us"] or p["china"]]
     wins = [p["name"] for p in contest if p["us"] > p["china"]]
@@ -207,7 +214,7 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
         "squeeze": {**tight, "headline": f"Four chip designers take {now['hbm']:.0f}% of the world's fastest memory",
                     "body": f"Nvidia, Google, Amazon and AMD took {first[1]:.0f}% in early 2024. Advanced packaging peaked at {peak[1]:.0f}% and is now {now['packaging']:.0f}%. Leading-edge wafers are not the limit: AI uses {now['logic']:.0f}%."},
         "flows": {**flow, "history": [flows(data["epoch_owners"], q) for q in sorted({r["end"] for r in data["epoch_owners"]}) if FLOWS_SINCE <= q <= flow["asOf"]], "usShare": round(held / flow["total"] * 100, 1), "chinaShare": round(china / flow["total"] * 100, 1),
-                  "headline": f"{len({o for _, o, _ in flow['links']} & US_OWNERS)} US companies own {held / flow['total'] * 100:.0f}% of AI compute. China owns {china / flow['total'] * 100:.0f}%."},
+                  "headline": f"{len({o for _, o, _ in flow['links']} & US_OWNERS)} US companies own {held / flow['total'] * 100:.0f}% of tracked AI compute. China owns {china / flow['total'] * 100:.0f}%."},
         "labs": labs, "usage": {**topics, "headline": "People ask AI to write. Software asks it to work." if max(topics["rows"], key=lambda r: r["from"])["name"].startswith("Content")
                   else "What people ask AI for is not what software asks for."},
         "domains": {**apps, "headline": f"Coding is the biggest market. {fastest[0]} grows fastest outside it."},

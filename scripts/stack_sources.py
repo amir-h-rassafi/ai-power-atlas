@@ -10,7 +10,9 @@ from __future__ import annotations
 import csv
 import io
 import json
+import time
 import re
+import urllib.error
 import urllib.request
 import zipfile
 from collections.abc import Callable
@@ -42,6 +44,7 @@ SOURCES: dict[str, dict[str, str]] = {
     "aei": {"name": "Anthropic Economic Index", "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex", "license": "CC BY"},
     "yc": {"name": "Y Combinator directory, via yc-oss", "url": "https://github.com/yc-oss/api", "license": "see source"},
     "npm": {"name": "npm download counts", "url": "https://github.com/npm/registry/blob/main/docs/download-counts.md", "license": "npm open data"},
+    "pypi": {"name": "PyPI Stats download counts", "url": "https://pypistats.org/", "license": "PyPI public data"},
     "hf_open": {"name": "Hugging Face Hub, model downloads", "url": "https://huggingface.co/models?sort=downloads", "license": "Hugging Face public API"},
     "hf_robots": {"name": "Hugging Face Hub, LeRobot models", "url": "https://huggingface.co/models?library=lerobot", "license": "Hugging Face public API"},
     "owid_invest": {"name": "Our World in Data (Quid, AI Index)", "url": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence", "license": "CC BY 4.0"},
@@ -68,7 +71,8 @@ ABOUT: dict[str, tuple[str, str, str, list[str]]] = {
     "epoch_imports": ("AI chips received by each country", "ZIP of CSV files", DAILY, ["overview", "powers", "chips"]),
     "aei": ("What people and software use Claude for", "Open dataset", DAILY, ["use"]),
     "yc": ("Fields that new startups choose", "JSON files", DAILY, ["build"]),
-    "npm": ("Downloads of AI developer tools", "Public API", DAILY, ["build"]),
+    "npm": ("Downloads of JavaScript AI tools", "Public API", DAILY, ["build"]),
+    "pypi": ("Downloads of Python AI tools", "Public API", DAILY, ["build"]),
     "hf_open": ("Downloads of open AI models by lab", "Public API", DAILY, ["build"]),
     "hf_robots": ("Robot-learning models published each month", "Public API", DAILY, ["robots"]),
     "owid_invest": ("Private investment in AI", "CSV file", DAILY, ["powers"]),
@@ -93,6 +97,18 @@ def get(url: str, data: bytes | None = None, timeout: int = 90) -> bytes:
         headers["Content-Type"] = "application/json"
     with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=timeout) as resp:
         return resp.read()
+
+
+def get_paced(url: str) -> bytes:
+    """For services that refuse bursts: one request a second, and one more try after a pause when told to slow down."""
+    time.sleep(1)
+    try:
+        return get(url)
+    except urllib.error.HTTPError as err:
+        if err.code != 429:
+            raise
+        time.sleep(20)
+        return get(url)
 
 
 def rows(raw: bytes) -> list[dict[str, str]]:
@@ -330,18 +346,50 @@ def fetch_yc(_: object) -> object:
     return counts
 
 
-NPM = {"OpenAI SDK": "openai", "Anthropic SDK": "@anthropic-ai/sdk", "Google Gen AI SDK": "@google/genai",
-       "Model Context Protocol": "@modelcontextprotocol/sdk", "Vercel AI SDK": "ai", "LangGraph": "@langchain/langgraph"}
+# Tool: (JavaScript packages on npm, Python packages on PyPI). Old and new package names of one tool are added up.
+MODEL_SDKS: dict[str, tuple[list[str], list[str]]] = {
+    "OpenAI": (["openai"], ["openai"]), "Anthropic": (["@anthropic-ai/sdk"], ["anthropic"]),
+    "Google": (["@google/genai", "@google/generative-ai"], ["google-genai", "google-generativeai"]),
+    "Mistral": (["@mistralai/mistralai"], ["mistralai"]), "Groq": (["groq-sdk"], ["groq"]),
+    "Cohere": (["cohere-ai"], ["cohere"]), "Ollama": (["ollama"], ["ollama"])}
+FRAMEWORKS: dict[str, tuple[list[str], list[str]]] = {
+    "Model Context Protocol": (["@modelcontextprotocol/sdk"], ["mcp"]), "Vercel AI SDK": (["ai"], []),
+    "LangChain": (["langchain"], ["langchain"]), "LangGraph": (["@langchain/langgraph"], ["langgraph"]),
+    "Claude Agent SDK": (["@anthropic-ai/claude-agent-sdk"], ["claude-agent-sdk"]), "OpenAI Agents SDK": (["@openai/agents"], ["openai-agents"]),
+    "LiteLLM": ([], ["litellm"]), "Transformers": ([], ["transformers"]), "Mastra": (["@mastra/core"], []),
+    "Pydantic AI": ([], ["pydantic-ai"]), "CrewAI": ([], ["crewai"]), "LlamaIndex": (["llamaindex"], ["llama-index"])}
+TOOLS = {**MODEL_SDKS, **FRAMEWORKS}
+
+
+def blocks(days: dict[str, int], end: date, count: int) -> list[list]:
+    """Downloads in 28-day blocks ending on `end`, newest last. A block with missing days raises, so a gap never looks like a fall."""
+    out = []
+    for back in range(count - 1, -1, -1):
+        last = end - timedelta(days=28 * back)
+        got = [days[d] for d in ((last - timedelta(days=i)).isoformat() for i in range(28)) if d in days]
+        if len(got) < 27:
+            raise ValueError(f"downloads: {28 - len(got)} days missing before {last}")
+        out.append([last.isoformat(), sum(got)])
+    return out
 
 
 def fetch_npm(_: object) -> object:
-    """Downloads in 28-day blocks, newest last, covering 14 blocks so a year-on-year pair always exists."""
     end = date.today() - timedelta(days=2)
-    start = end - timedelta(days=28 * 14 - 1)
+    start = end - timedelta(days=28 * 6 - 1)
     out = {}
-    for name, package in NPM.items():
-        days = json.loads(get(f"https://api.npmjs.org/downloads/range/{start}:{end}/{package}"))["downloads"]
-        out[name] = [[days[i + 27]["day"], sum(d["downloads"] for d in days[i:i + 28])] for i in range(0, len(days) - 27, 28)]
+    for package in (p for js, _py in TOOLS.values() for p in js):
+        found = json.loads(get_paced(f"https://api.npmjs.org/downloads/range/{start}:{end}/{package}"))["downloads"]
+        out[package] = blocks({d["day"]: d["downloads"] for d in found}, end, 6)
+    return out
+
+
+def fetch_pypi(_: object) -> object:
+    """PyPI installs without mirrors. The service keeps 180 days, so both registries use six 28-day blocks."""
+    end = date.today() - timedelta(days=2)
+    out = {}
+    for package in (p for _js, py in TOOLS.values() for p in py):
+        found = json.loads(get_paced(f"https://pypistats.org/api/packages/{package}/overall?mirrors=false"))["data"]
+        out[package] = blocks({d["date"]: d["downloads"] for d in found}, end, 6)
     return out
 
 
@@ -353,7 +401,7 @@ FETCHERS: dict[str, Callable[[object], object]] = {
     "epoch_dc": fetch_epoch_dc, "epoch_chips": fetch_epoch_chips, "epoch_hardware": fetch_epoch_hardware,
     "epoch_models": fetch_epoch_models, "epoch_bench": fetch_epoch_bench, "epoch_companies": fetch_epoch_companies,
     "epoch_owners": fetch_epoch_owners, "epoch_users": fetch_epoch_users, "epoch_components": fetch_epoch_components,
-    "epoch_imports": fetch_epoch_imports, "epoch_clusters": fetch_epoch_clusters, "hf_open": fetch_hf_open, "hf_robots": fetch_hf_robots, "aei": fetch_aei, "yc": fetch_yc, "npm": fetch_npm, "owid_invest": fetch_owid_invest,
+    "epoch_imports": fetch_epoch_imports, "epoch_clusters": fetch_epoch_clusters, "hf_open": fetch_hf_open, "hf_robots": fetch_hf_robots, "aei": fetch_aei, "yc": fetch_yc, "npm": fetch_npm, "pypi": fetch_pypi, "owid_invest": fetch_owid_invest,
     "owid_energy": fetch_owid_energy, "owid_storage": fetch_owid_storage, "bls_ppi": fetch_bls_ppi, "peeringdb": fetch_peeringdb,
 }
 
