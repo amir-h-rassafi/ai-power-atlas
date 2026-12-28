@@ -42,7 +42,7 @@ Daily runs append immutable snapshots under `data/history/YYYY-MM-DD.json` rathe
 | :--- | :--- | :--- | :--- |
 | `.github/workflows/scrape-daily.yml` | Every 6 hours (`0 */6 * * *`) | `python3 scripts/run_pipeline.py --mode daily` | Curated AI/Infra/Energy RSS feeds, Federal Register policy docs, `public/data/atlas.json`, `public/feed.xml`, `data/history/YYYY-MM-DD.json` |
 | `.github/workflows/scrape-weekly.yml` | Sundays `03:00 UTC` (`0 3 * * 0`) | `python3 scripts/run_pipeline.py --mode full` | Full re-sync of Microsoft AI Diffusion CSV, Epoch AI `data_centers.zip`, baseline assets, GeoJSON join, and events |
-| `.github/workflows/deploy-pages.yml` | On push to `main` | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
+| `.github/workflows/deploy-pages.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
 
 ## Data Sources & Licensing Attribution
 
@@ -52,4 +52,4 @@ Daily runs append immutable snapshots under `data/history/YYYY-MM-DD.json` rathe
 | **Epoch AI — Frontier Data Centers** | CC BY 4.0 | 101 global AI training campuses, MW/GW power, H100 equivalents, capex & construction timelines |
 | **Federal Register API** | US Public Domain | Federal AI, semiconductor, energy, and export-control notices |
 | **Curated AI, DC & Energy RSS Feeds** | Public RSS / Atom | Cited recent shifts (`MODEL_RESEARCH`, `COMPUTE_INFRA`, `ENERGY_GRID`, `TRENDING_USE_CASES`) |
-| **Natural Earth (`geo-countries`) & CARTO Basemaps** | Public Domain / CARTO Open Basemap | 110m simplified country geometries + dark/light globe vector tiles |
+| **Natural Earth (`ne_110m_admin_0_countries`)** | Public Domain | 110m simplified country geometries rendered via pure inline MapLibre style + projected DOM hub callouts (zero external tile API keys) |

@@ -2,6 +2,11 @@
 
 Interactive 3D Earth observatory tracking **where global AI power is shifting right now and why** — combining **country-level population AI adoption (%)** across 147 economies, **hyperscale compute campuses (MW & H100e)**, **energy & nuclear baseload nodes**, **sovereign policy**, and **cited daily events**.
 
+## Live Observatory
+
+- **Interactive Globe:** <https://amir-h-rassafi.github.io/ai-power-atlas/>
+- **RSS 2.0 Feed:** <https://amir-h-rassafi.github.io/ai-power-atlas/feed.xml>
+
 ## Features
 
 - **Population AI Adoption Choropleth (`H1 2025` → `Q2 2026`):** Quarterly GenAI adoption rates across 147 countries powered by the Microsoft AI Economy Institute dataset, with an interactive timeline player watching global adoption spread over time.
