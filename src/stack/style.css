@@ -356,14 +356,13 @@ body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 
 
 .phone { display: none; }
-@media (max-width: 899px) { .phone { display: inline; } }
+@media (max-width: 1199px) { .phone { display: inline; } }
 /* While the guide is open its own buttons lead, so the matching ones step aside. */
 .stage[data-tour] #tour-open, .stage[data-tour='on'] .calls { visibility: hidden; }
 @media (max-width: 899px) {
   /* Phones: the map comes first and the card sits under it, both on one screen. */
   /* The invitation is the button that is there from the start; a card arriving late would push the map down. */
-  .stage[data-tour='offer'] #tour-open { visibility: visible; }
-  .stage[data-tour='offer'] .tour { display: none; }
+  .stage[data-tour='offer'] #tour-open { display: block; }
   .stage[data-tour='on'] :is(.stage-tools, .calls, .zoom, .lede) { display: none; }
   .stage[data-tour='on'] { display: flex; flex-direction: column; }
   .stage[data-tour='on'] .tour { order: 1; margin-top: 12px; }
@@ -371,3 +370,7 @@ body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 }
 
 .failed { padding: 48px clamp(16px, 4vw, 48px); font-size: 26px; }
+
+/* The welcome card must not cover the map's labels: shorter on laptops, and just the button on narrow windows. */
+@media (max-width: 1439px) { .stage[data-tour='offer'] .tour { padding: 16px 20px; } .stage[data-tour='offer'] .tour p { display: none; } }
+@media (max-width: 1199px) { .stage[data-tour='offer'] #tour-open { visibility: visible; } .stage[data-tour='offer'] .tour { display: none; } }

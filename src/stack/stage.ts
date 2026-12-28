@@ -81,9 +81,9 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
       const [hynix, hbm] = grip('High-bandwidth memory');
       return {
         scene: { ...by('chips'), marks: campuses.map((s) => mark(s)), calls: [
-          { at: [-98, 39], box: [-164, 22], big: split('AI campus power', 'us'), text: 'of AI campus power is in the US', href: '#powers', tone: '--us' },
+          { at: [-98, 39], box: [-164, 33], big: split('AI campus power', 'us'), text: 'of AI campus power is in the US', href: '#powers', tone: '--us' },
           { at: [5.4, 51.4], box: [-60, 44], big: euv, text: `of the machines that print advanced chips: ${asml}`, href: '#chips', tone: '--europe' },
-          { at: [104, 35], box: [66, -8], big: split('Electricity', 'china'), text: 'of world electricity is made in China', href: '#powers', tone: '--china' },
+          { at: [104, 35], box: [56, -8], big: split('Electricity', 'china'), text: 'of world electricity is made in China', href: '#powers', tone: '--china' },
           { at: [127.4, 36.6], box: MEM, big: hbm, text: `of the fastest memory: ${hynix}`, href: '#blockers', tone: '--asia' },
           { at: TAIWAN, box: CHIP, big: fab, text: `of contract chipmaking: ${tsmc}`, href: '#chips', tone: '--asia' }] },
         label: 'World map of AI chips received, with AI campuses and the places that hold the most leverage', low: METRICS.chips.low, marks: ['disc'], note: METRICS.chips.note
