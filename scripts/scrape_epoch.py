@@ -99,7 +99,9 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                 dc_name = (row.get("Data center") or "").strip()
                 if not dc_name:
                     continue
-                mw = _float_or_none(row.get("Power (MW)", "")) or _float_or_none(row.get("IT power (MW)", ""))
+                # IT power, like the current figure below, so a campus reads the same everywhere.
+                it = _float_or_none(row.get("IT power (MW)", ""))
+                mw = it if it is not None else _float_or_none(row.get("Power (MW)", ""))
                 h100 = _float_or_none(row.get("H100 equivalents", ""))
                 date = (row.get("Date") or "").strip()
                 status = (row.get("Construction status") or "").strip()
@@ -154,7 +156,7 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                         "powerSource": "Grid / Dedicated PPA",
                         "cooling": "Liquid / Cooling Towers",
                         "sourceUrl": "https://epoch.ai/data/data-centers",
-                        "timeline": tl[-8:],
+                        "timeline": tl,
                     }
                 )
 

@@ -722,7 +722,7 @@ const QUARTERS = ([['h1_2025', 'H1 2025'], ['h2_2025', 'H2 2025'], ['q1_2026', '
 
 /** Fill gaps in the daily summary from the country file, which carries the same figures. */
 function complete(part: Partial<AtlasSummary>, geo: GeoJSON.FeatureCollection): AtlasSummary {
-  const countries = part.countries ?? geo.features.map((f) => ({ bottleneck: '', programs: '', caveat: '', tickers: '', scores: {}, tracked_mw: 0, campus_count: 0, recent_events: 0, ...f.properties }) as unknown as CountryProfileProps);
+  const countries = part.countries ?? geo.features.map((f) => ({ bottleneck: '', programs: '', caveat: '', tickers: '', tracked_mw: 0, campus_count: 0, recent_events: 0, ...f.properties }) as unknown as CountryProfileProps);
   const top = (value: (c: CountryProfileProps) => number): CountryProfileProps[] => [...countries].filter((c) => value(c) > 0).sort((a, b) => value(b) - value(a)).slice(0, 12);
   const sum = (value: (c: CountryProfileProps) => number): number => countries.reduce((t, c) => t + (value(c) || 0), 0);
   const events = part.events ?? [];

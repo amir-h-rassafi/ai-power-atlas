@@ -18,6 +18,8 @@ Two views of the AI build-out, rebuilt from open data:
 
 - **Population AI Adoption Choropleth (`H1 2025` → `Q2 2026`):** Quarterly GenAI adoption rates across 147 countries powered by the Microsoft AI Economy Institute dataset, with an interactive timeline player watching global adoption spread over time.
 - **Physical Compute & Energy Infrastructure:** 101 real tracked AI data centers from Epoch AI (`CC BY 4.0`) + curated nuclear, foundry, HBM/EUV lithography, and sovereign mega-cluster anchors sized by power capacity.
+- **Time on the map:** On Countries, play AI use, electricity and AI campuses through the dates their sources really have, including announced campuses to 2030.
+- **How it works and Glossary:** Follow each source to the pages it feeds, and look up any term in plain words.
 - **5 Power Drivers × Cited Briefings:** Filter the globe across `Compute & Infra`, `Energy & Grid`, `Model & Research`, `Strategic Policy`, and `Trending Use Cases` with primary-source links.
 - **Machine-Readable Outputs (`~/feed.xml`, `~/llms.txt`, GeoJSON/JSON):** Publishes `public/feed.xml` (RSS 2.0) for downstream readers like *Frontier AI Feed Reader*, alongside `public/data/atlas.json`, `countries.geojson`, and `assets.geojson`.
 - **Automated Updates:** Scheduled GitHub Actions pipelines scrape RSS + Federal Register every 6 hours, rebuild the stack bundle daily, and re-sync Microsoft Diffusion + Epoch AI datasets weekly into immutable point-in-time (`data/history/YYYY-MM-DD.json`) snapshots.

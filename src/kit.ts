@@ -32,8 +32,9 @@ export function setTheme(next: Theme): void {
 /** The side menu, shared by every page. Every entry is a hash on index.html. */
 const MENU: [string, [string, string][]][] = [
   ['', [['overview', 'Overview']]],
-  ['Findings', [['powers', 'Countries'], ['blockers', 'Bottlenecks'], ['chips', 'Chips'], ['use', 'Demand'], ['build', 'Where to build']]],
-  ['Go deeper', [['layers', 'Eight layers'], ['gigawatt', 'Simulator'], ['news', 'News'], ['data', 'All data']]]
+  ['Findings', [['powers', 'Countries'], ['blockers', 'Bottlenecks'], ['chips', 'Chips'], ['use', 'Demand'], ['build', 'Where to build'], ['robots', 'Robots']]],
+  ['Go deeper', [['layers', 'Eight layers'], ['gigawatt', 'Simulator'], ['news', 'News'], ['data', 'All data']]],
+  ['About', [['how', 'How it works'], ['glossary', 'Glossary']]]
 ];
 
 /** Fill the side menu. index.html marks its own tab with markTab(); the other pages say which page they are. */

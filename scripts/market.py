@@ -32,6 +32,25 @@ def split(items: list[tuple[str, float]], total: float | None = None) -> dict[st
     return {k: round(v / whole * 100, 1) for k, v in out.items()}
 
 
+def latest_power(table: list[dict], since: str = "2023") -> dict[str, dict]:
+    """Each country's newest electricity figure. Countries report at different speeds, so the years differ."""
+    out: dict[str, dict] = {}
+    for r in table:
+        if r["year"] >= since and r["year"] > out.get(r["code"], {"year": ""})["year"]:
+            out[r["code"]] = r
+    return out
+
+
+def abroad(items: list[tuple[str, float]], total: float | None = None) -> list[list]:
+    """The three largest places outside the US and China, as percent of the whole."""
+    sums: dict[str, float] = defaultdict(float)
+    for country, value in items:
+        sums[country] += value
+    whole = total or sum(sums.values())
+    rest = sorted(((c, v) for c, v in sums.items() if region(c) == "rest" and v > 0), key=lambda x: -x[1])
+    return [[c, round(v / whole * 100, 1)] for c, v in rest[:3]]
+
+
 def powers(data: dict, campuses: dict[str, float], eci: list[dict], control: dict[str, dict]) -> list[dict]:
     invest = data["owid_invest"]
     year = max(r["year"] for r in invest)
@@ -40,27 +59,36 @@ def powers(data: dict, campuses: dict[str, float], eci: list[dict], control: dic
     imports = data["epoch_imports"]
     cn = next(r for r in imports if r["country"] == "China")
     top = sorted(eci, key=lambda r: -num(r["eci"]))[:50]
-    grid = [(r["entity"], num(r["value"]) or 0) for r in data["owid_energy"]["by_country"]]
+    grid = [(r["entity"], num(r["value"]) or 0) for r in latest_power(data["owid_energy"]["by_country"]).values()]
+    world = num(data["owid_energy"]["generation"][-1]["value"])
+    models = [(r["country"].split(",")[0], 1) for r in top]
+    chips = [(r["country"], num(r["h100e"])) for r in imports]
     hbm = dict(control["hbm"]["shares"])
     return [
         {"name": "Private AI investment", "note": f"{year}, ${usd['World'] / 1e9:.0f}bn worldwide", "source": "owid_invest",
-         "us": round(us, 1), "china": round(china, 1), "rest": round(100 - us - china, 1)},
-        {"name": "AI campus power", "note": "Running at tracked campuses", "source": "epoch_dc", **split(list(campuses.items()))},
-        {"name": "Top 50 AI models", "note": "By score on Epoch's index", "source": "epoch_bench", **split([(r["country"].split(",")[0], 1) for r in top])},
-        {"name": "AI chips received", "source": "epoch_imports", **split([(r["country"], num(r["h100e"])) for r in imports]),
+         "us": round(us, 1), "china": round(china, 1), "rest": round(100 - us - china, 1),
+         "others": [["Europe", round(usd["Europe"] / usd["World"] * 100, 1)]] if usd.get("Europe") else []},
+        {"name": "AI campus power", "note": "Facility power running at tracked campuses", "source": "epoch_dc", **split(list(campuses.items())), "others": abroad(list(campuses.items()))},
+        {"name": "Top 50 AI models", "note": "By score on Epoch's index", "source": "epoch_bench", **split(models), "others": abroad(models)},
+        {"name": "AI chips received", "source": "epoch_imports", **split(chips), "others": abroad(chips),
          "note": f"By compute, to {imports[0]['quarter']}. China's estimate runs from {num(cn['low']) / 1e6:.1f}M to {num(cn['high']) / 1e6:.1f}M H100e"},
         {"name": "AI memory makers", "note": "HBM revenue, by maker's home country", "source": None, "url": control["hbm"]["url"],
-         "us": hbm["Micron"], "china": 0.0, "rest": round(hbm["SK hynix"] + hbm["Samsung"], 1)},
-        {"name": "Electricity", "note": "Generated in a year", "source": "owid_energy", **split(grid, num(data["owid_energy"]["generation"][-1]["value"]))},
+         "us": hbm["Micron"], "china": 0.0, "rest": round(hbm["SK hynix"] + hbm["Samsung"], 1), "others": [["South Korea", round(hbm["SK hynix"] + hbm["Samsung"], 1)]]},
+        {"name": "Electricity", "note": "Generated in a year", "source": "owid_energy", **split(grid, world), "others": abroad(grid, world)},
         {"name": "EUV chipmaking machines", "note": "ASML, in the Netherlands, is the only maker", "source": None, "url": control["euv"]["url"],
-         "us": 0.0, "china": 0.0, "rest": 100.0},
+         "us": 0.0, "china": 0.0, "rest": 100.0, "others": [["Netherlands", 100.0]]},
     ]
 
 
-def flows(rows: list[dict]) -> dict:
-    """Compute by designer and owner at the last quarter with no incomplete rows."""
+# Epoch follows its source and calls the lab SpaceXAI; readers know it as xAI.
+LABS = {"SpaceXAI": "xAI (SpaceXAI)", "xAI": "xAI (SpaceXAI)"}
+FLOWS_SINCE = "2024-03-31"  # before this, Epoch covers only Nvidia and Google chips
+
+
+def flows(rows: list[dict], end: str | None = None) -> dict:
+    """Compute by designer and owner at one quarter; by default the last with no incomplete rows."""
     partial = {r["end"] for r in rows if r["notes"].startswith("Incomplete")}
-    end = max(r["end"] for r in rows if r["end"] not in partial)
+    end = end or max(r["end"] for r in rows if r["end"] not in partial)
     links: dict[tuple[str, str], float] = defaultdict(float)
     for r in rows:
         if r["end"] == end and num(r["h100e"]):
@@ -69,15 +97,46 @@ def flows(rows: list[dict]) -> dict:
     side = lambda i: sorted({k[i] for k in links}, key=lambda n: (n == "Other", -sum(v for k, v in links.items() if k[i] == n)))  # noqa: E731
     owners = side(1)
     return {"asOf": end, "total": round(sum(links.values())), "makers": side(0), "links": [[a, b, round(v)] for (a, b), v in links.items()],
-            "owners": [{"name": {"Other": "Everyone else", "xAI": "SpaceXAI"}.get(o, o), "id": o, "region": "us" if o in US_OWNERS else "china" if o == "China" else "rest"} for o in owners]}
+            "owners": [{"name": {"Other": "Everyone else", **LABS}.get(o, o), "id": o, "region": "us" if o in US_OWNERS else "china" if o == "China" else "rest"} for o in owners]}
 
 
 def lab_compute(rows: list[dict]) -> dict:
     years = sorted({r["date"] for r in rows})
     now, before = years[-1], years[-2]
     old = {r["lab"]: num(r["mid"]) for r in rows if r["date"] == before}
-    out = [{"name": r["lab"].replace(" Superintelligence Labs", ""), "from": old.get(r["lab"]), "to": num(r["mid"])} for r in rows if r["date"] == now]
+    out = [{"name": LABS.get(r["lab"], r["lab"].replace(" Superintelligence Labs", "")), "from": old.get(r["lab"]), "to": num(r["mid"])} for r in rows if r["date"] == now]
     return {"asOf": now, "before": before, "rows": sorted(out, key=lambda r: -r["to"])}
+
+
+def lab_revenue(rows: list[dict], today: str) -> list[dict]:
+    """Each lab's latest annualised revenue, with an earlier figure at least ten months older when there is one."""
+    out = []
+    for lab in sorted({r["company"] for r in rows}):
+        pts = sorted((r["date"], num(r["revenue"]) / 1e9) for r in rows if r["company"] == lab and r["scope"] == "Full company" and num(r["revenue"]) and r["date"] <= today)
+        if not pts:
+            continue
+        when, now = pts[-1]
+        cut = (date.fromisoformat(when) - timedelta(days=300)).isoformat()
+        old = next((p for p in reversed(pts) if p[0] <= cut), None)
+        out.append({"name": LABS.get(lab, lab), "from": round(old[1], 3) if old else None, "fromDate": old[0] if old else None, "to": round(now, 3), "asOf": when})
+    return sorted(out, key=lambda r: -r["to"])
+
+
+def open_models(hub: dict, keep: int = 6) -> dict:
+    """Share of downloads among the labs we follow. This is use of open models by anyone, not spending."""
+    total = sum(r["downloads"] for r in hub["labs"])
+    ranked = sorted(hub["labs"], key=lambda r: -r["downloads"])
+    return {"asOf": hub["date"], "downloads": total, "labs": len(ranked), "shares": [[r["lab"], round(r["downloads"] / total * 100, 1)] for r in ranked[:keep]]}
+
+
+def robots(desk: dict, months: dict[str, int], today: str) -> dict:
+    """IFR's yearly count of factory robots, and robot models published in the open each month."""
+    done = [[f"{m}-01", n] for m, n in sorted(months.items()) if m < today[:7]]
+    china = next(n for iso, _, n in desk["installs"] if iso == "CHN") / desk["world"] * 100
+    first = desk["density"][0]
+    return {**{k: v for k, v in desk.items() if k != "reviewBy"}, "models": done, "modelsTotal": sum(months.values()), "chinaShare": round(china, 1), "reviewDue": desk["reviewBy"] < today,
+            "headline": f"China installs {china:.0f}% of the world's new factory robots",
+            "body": f"{first[0]} has the most per worker: {first[1]:,} for every 10,000 people in manufacturing."}
 
 
 def squeeze(rows: list[dict]) -> dict:
@@ -147,7 +206,7 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
                    "use": [{"name": c["name"], "value": c["adoption_q2_2026"]} for c in users]},
         "squeeze": {**tight, "headline": f"Four chip designers take {now['hbm']:.0f}% of the world's fastest memory",
                     "body": f"Nvidia, Google, Amazon and AMD took {first[1]:.0f}% in early 2024. Advanced packaging peaked at {peak[1]:.0f}% and is now {now['packaging']:.0f}%. Leading-edge wafers are not the limit: AI uses {now['logic']:.0f}%."},
-        "flows": {**flow, "usShare": round(held / flow["total"] * 100, 1), "chinaShare": round(china / flow["total"] * 100, 1),
+        "flows": {**flow, "history": [flows(data["epoch_owners"], q) for q in sorted({r["end"] for r in data["epoch_owners"]}) if FLOWS_SINCE <= q <= flow["asOf"]], "usShare": round(held / flow["total"] * 100, 1), "chinaShare": round(china / flow["total"] * 100, 1),
                   "headline": f"{len({o for _, o, _ in flow['links']} & US_OWNERS)} US companies own {held / flow['total'] * 100:.0f}% of AI compute. China owns {china / flow['total'] * 100:.0f}%."},
         "labs": labs, "usage": {**topics, "headline": "People ask AI to write. Software asks it to work." if max(topics["rows"], key=lambda r: r["from"])["name"].startswith("Content")
                   else "What people ask AI for is not what software asks for."},
@@ -157,7 +216,7 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
             *([{"title": f"Contested: {fastest[0].lower()}", "text": f"${fastest[1]}bn and up {fastest[2]}×, the fastest outside coding. Established software firms still lead it."}] if fastest != niche else []),
             {"title": f"Open: {niche[0].lower()}", "text": f"${niche[1]}bn and up {niche[2]}×, the fastest category where startups lead." + crowd},
             {"title": f"Early: {rise['name'].lower()}", "text": f"{rise['to']:g}% of {yc['now']} Y Combinator companies, up from {rise['from']:g}% in {yc['before']}."}],
-        "niche": {"name": niche[0], "growth": niche[2]}, "modelShare": desk["modelShare"], "vc": desk["vc"], "companies": desk["companies"], "startups": yc, "developers": dev,
+        "niche": {"name": niche[0], "growth": niche[2]}, "modelShare": desk["modelShare"], "vc": desk["vc"], "companies": desk["companies"], "companiesLeftOut": desk["companiesLeftOut"], "labRevenue": lab_revenue(data["epoch_companies"], today), "openModels": open_models(data["hf_open"]), "startups": yc, "developers": dev,
         "reviewDue": desk["reviewBy"] < today,
     }
 

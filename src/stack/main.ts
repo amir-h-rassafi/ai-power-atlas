@@ -1,7 +1,9 @@
 import '../kit.css';
 import './style.css';
 import { markTab, setupShell } from '../kit';
-import { drawBars, drawChart, el, fmt, month, svg, withUnit, part } from './chart';
+import { drawBars, drawChart, el, fmt, month, shareBar, svg, withUnit, part } from './chart';
+import { renderAbout } from './about';
+import { renderRobots } from './robots';
 import { renderField, renderMatrix } from './overview';
 import { renderStory } from './story';
 import { marketRows, renderMarket } from './market';
@@ -107,7 +109,8 @@ function renderLayers(b: Bundle): void {
 const TITLE = document.title;
 let stage: Stage | null = null;
 
-/** The page's heading sits on the map. Data tables have no map, so there it stays on the page. */
+const NO_MAP = new Set(['data', 'how', 'glossary']);
+/** The page's heading sits on the map. Reference pages have no map, so there it stays on the page. */
 function seatHeading(id: string): void {
   const slot = $('stage-head');
   const seated = slot.firstElementChild as HTMLElement | null;
@@ -115,8 +118,8 @@ function seatHeading(id: string): void {
   if (seated) $(seated.dataset.page!).prepend(seated);
   const head = $(id).querySelector<HTMLElement>('.page-head')!;
   head.dataset.page = id;
-  $('stage').hidden = id === 'data';
-  if (id !== 'data') slot.append(head);
+  $('stage').hidden = NO_MAP.has(id);
+  if (!NO_MAP.has(id)) slot.append(head);
 }
 
 /** Show one page at a time; charts inside draw themselves once they have a width. */
@@ -181,26 +184,17 @@ function renderData(b: Bundle): void {
 
 function offerCountries(places: Place[], year: string): void {
   $('dl-countries').addEventListener('click', () => saveCsv('ai-power-atlas-countries.csv',
-    [['iso3', 'country', 'ai_use_pct_q2_2026', 'ai_use_pct_h1_2025', 'campus_it_mw', 'campuses', `electricity_twh_${year}`],
-      ...places.map((p) => [p.iso3, p.name, p.adoption, p.before, p.mw, p.sites, p.twh])]));
+    [['iso3', 'country', 'ai_use_pct_q2_2026', 'ai_use_pct_h1_2025', 'campus_it_mw', 'campuses', 'electricity_twh', 'electricity_year'],
+      ...places.map((p) => [p.iso3, p.name, p.adoption, p.before, p.mw, p.sites, p.twh, p.twh === null ? null : p.twhYear || year])]));
 }
 
 function renderControl(b: Bundle): void {
   const layerName = new Map(b.layers.map((l) => [l.id, l.name]));
   for (const c of b.control) {
-    const bar = el('div', { class: 'share' });
-    const legend = el('p', { class: 'share-names' });
-    c.shares.forEach(([name, v], i) => {
-      const seg = el('i');
-      seg.style.width = `${v}%`;
-      seg.style.background = i === 0 ? 'var(--lead)' : `var(--n${i + 1})`;
-      bar.append(seg);
-      legend.append(el(i === 0 ? 'b' : 'span', {}, `${name} ${fmt(v)}%`));
-    });
     $('control-list').append(el('div', { class: 'control-row' },
       el('div', {}, el('h3', {}, c.name), el('p', { class: 'src' }, layerName.get(c.layer) ?? '')),
-      el('div', {}, bar, legend),
-      el('p', { class: 'src' }, `${c.basis}. `, el('a', { href: c.url }, c.source), c.reviewDue ? ' Due for review.' : '')));
+      shareBar(c.shares),
+      el('p', { class: 'src' }, `${c.basis}. ${c.note ? `${c.note}. ` : ''}`, el('a', { href: c.url }, c.source), c.reviewDue ? ' Due for review.' : '')));
   }
 }
 
@@ -279,12 +273,6 @@ function renderSimulator(sim: Simulator): void {
 }
 
 function renderSources(b: Bundle): void {
-  const table = $('source-table');
-  table.append(el('tr', {}, ...['Source', 'Fetched', 'State', 'Licence'].map((h) => el('th', { scope: 'col' }, h))));
-  for (const s of b.sources) {
-    table.append(el('tr', {}, el('td', {}, el('a', { href: s.url }, s.name)), el('td', { class: 'num' }, s.fetchedAt.slice(0, 10)),
-      el('td', {}, el('span', { class: `state ${s.status}` }, s.status === 'live' ? 'Live' : 'Last good copy')), el('td', {}, s.license)));
-  }
   const age = (Date.now() - Date.parse(b.generatedAt)) / 86_400_000;
   $('built').textContent = !b.generatedAt ? '' : `Built ${new Date(b.generatedAt ?? 0).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' })} UTC.${age > 3 ? ' The daily rebuild has not run for several days.' : ''}`;
 }
@@ -319,10 +307,12 @@ async function start(): Promise<void> {
   part('matrix', () => renderMatrix(b));
   renderStory(b);
   renderMarket(b);
+  renderRobots(b);
   part('layer-list', () => renderLayers(b));
   part('control-list', () => renderControl(b));
   part('sim-out', () => renderSimulator(b.simulator));
-  part('source-table', () => renderSources(b));
+  part('built', () => renderSources(b));
+  renderAbout(b);
   part('data-table', () => renderData(b));
   addEventListener('hashchange', () => {
     route();

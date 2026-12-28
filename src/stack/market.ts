@@ -1,5 +1,6 @@
-import { drawChart, el, fmt, month, svg, withUnit, part } from './chart';
-import type { Bundle, Market, Move, Region } from './types';
+import { drawChart, el, fmt, month, shareBar, svg, withUnit, part } from './chart';
+import { createTime } from './time';
+import type { Bundle, Flows, Market, Move, Region } from './types';
 
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 const REGIONS: [Region, string][] = [['us', 'United States'], ['china', 'China'], ['rest', 'Everyone else']];
@@ -25,7 +26,9 @@ function tug(host: HTMLElement, m: Market): void {
     }
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', REGIONS.map(([id, n]) => `${n} ${fmt(r[id])}%`).join(', '));
-    host.append(el('div', { class: 'tug-row' }, el('div', {}, el('b', {}, r.name), el('span', {}, r.note)), bar));
+    host.append(el('div', { class: 'tug-row' }, el('div', {}, el('b', {}, r.name), el('span', {}, r.note)), el('div', {}, bar, el('p', { class: 'tug-more' },
+      ...REGIONS.filter(([id]) => id !== 'rest' && r[id] > 0 && r[id] < 5).map(([id, n]) => `${n} ${fmt(r[id])}%. `),
+      r.others?.length ? `Everyone else: ${r.others.map(([n, v]) => `${n} ${fmt(v)}%`).join(', ')}` : ''))));
   }
 }
 
@@ -39,7 +42,7 @@ function ranks(host: HTMLElement, caption: HTMLElement, rows: { name: string; va
   host.append(caption, list, foot);
 }
 
-interface DotOptions { show: (v: number) => string; log?: boolean; tail?: (r: Move) => string; href?: (r: Move) => string; tone?: (r: Move) => string }
+interface DotOptions { show: (v: number) => string; log?: boolean; words?: [string, string]; tail?: (r: Move) => string; href?: (r: Move) => string; tone?: (r: Move) => string }
 
 /** One line per row: a ring where it was (or the first group), a dot where it is now. */
 function dots(host: HTMLElement, rows: Move[], o: DotOptions): void {
@@ -62,14 +65,16 @@ function dots(host: HTMLElement, rows: Move[], o: DotOptions): void {
     }
     rail.append(to);
     const name = o.href ? el('a', { href: o.href(r) }, r.name) : r.name;
-    const value = el('span', { class: 'num' }, r.from ? el('span', {}, `${o.show(r.from)} to `) : '', el('b', {}, o.show(r.to)));
+    const value = o.words
+      ? el('span', { class: 'num' }, `${o.show(r.from!)} ${o.words[0]}, `, el('b', {}, `${o.show(r.to)} ${o.words[1]}`))
+      : el('span', { class: 'num' }, r.from ? el('span', {}, `${o.show(r.from)} to `) : '', el('b', {}, o.show(r.to)));
     list.append(el('div', { class: 'dot-row' }, el('span', { class: 'dot-name' }, name, ...(o.tail ? [el('small', {}, o.tail(r))] : [])), rail, value));
   }
   host.append(list);
 }
 
 /** Redraw an SVG whenever its box changes width. */
-export function responsive(host: HTMLElement, draw: (width: number, tip: HTMLElement) => SVGElement): void {
+export function responsive(host: HTMLElement, draw: (width: number, tip: HTMLElement) => SVGElement): () => void {
   const plot = el('div', { class: 'plot' });
   const tip = el('div', { class: 'tip', hidden: '' });
   host.append(plot);
@@ -81,6 +86,7 @@ export function responsive(host: HTMLElement, draw: (width: number, tip: HTMLEle
     plot.replaceChildren(draw(width, tip), tip);
   };
   new ResizeObserver(run).observe(plot);
+  return () => { width = 0; run(); };
 }
 
 export function place(tip: HTMLElement, e: PointerEvent, name: string, lines: [string, string][]): void {
@@ -91,15 +97,18 @@ export function place(tip: HTMLElement, e: PointerEvent, name: string, lines: [s
   tip.style.top = `${e.clientY - box.top + 14}px`;
 }
 
-function sankey(host: HTMLElement, m: Market): void {
-  const f = m.flows;
+/** Draws one quarter at a time. Names keep their order and the scale stays that of the latest quarter, so bars can be compared. */
+function sankey(host: HTMLElement, m: Market, quarter: () => Flows): () => void {
+  const order = m.flows;
+  let f = quarter();
   const share = (v: number): string => `${fmt((v / f.total) * 100)}%`;
-  responsive(host, (W, tip) => {
+  return responsive(host, (W, tip) => {
+    f = { ...quarter(), makers: order.makers, owners: order.owners };
     const narrow = W < 640;
     const [H, gap, bar] = [narrow ? 460 : 540, 12, narrow ? 8 : 12];
     const [left, right] = narrow ? [92, 140] : [170, 190];
     const sum = (i: 0 | 1, id: string): number => f.links.reduce((t, l) => t + (l[i] === id ? l[2] : 0), 0);
-    const scale = (H - gap * (Math.max(f.makers.length, f.owners.length) - 1)) / f.total;
+    const scale = (H - gap * (Math.max(f.makers.length, f.owners.length) - 1)) / order.total;
     const stack = (i: 0 | 1, ids: string[]): Map<string, { y: number; h: number; used: number }> => {
       const free = H - f.total * scale - gap * (ids.length - 1);
       let y = free / 2;
@@ -240,14 +249,28 @@ export function renderMarket(b: Bundle): void {
     $('chips-head').textContent = m.flows.headline;
   });
   part('flows', () => {
-    sankey($('flows'), m);
+    const past = m.flows.history;
+    let at = past.length - 1;
+    const quarter = (d: string): string => `${d.slice(0, 4)} Q${Math.ceil(+d.slice(5, 7) / 3)}`;
+    const bar = el('div');
+    $('flows').append(bar);
+    const redraw = sankey($('flows'), m, () => past[at]);
+    const show = (): void => {
+      const f = past[at];
+      const china = f.links.reduce((t, l) => t + (l[1] === 'China' ? l[2] : 0), 0);
+      const nvidia = f.links.reduce((t, l) => t + (l[0] === 'Nvidia' ? l[2] : 0), 0);
+      time.set({ periods: past.map((p) => ({ label: quarter(p.asOf) })), latest: past.length - 1, at,
+        note: `${fmt(f.total)} H100-equivalents in place. Nvidia designed ${Math.round((nvidia / f.total) * 100)}%; China owned ${Math.round((china / f.total) * 100)}%. Starts in 2024, the first year with figures for every designer.` });
+    };
+    const time = createTime(bar, 'Quarter', (i) => { at = i; show(); redraw(); });
+    show();
     $('flows').append(table('Compute in place (H100-equivalents)', ['Designer to owner', 'Compute'], [...m.flows.links].sort((x, y) => y[2] - x[2]).map(([a, c, v]) => [`${a} to ${m.flows.owners.find((o) => o.id === c)!.name}`, v.toLocaleString('en-US')])),
       by('epoch_owners', `Estimates to ${month(m.flows.asOf)}. China includes smuggled chips. Everyone else includes buyers whose country is not known.`));
   });
   part('labs', () => {
     $('labs').append(title('Compute each lab can use', `H100-equivalents, end of ${m.labs.before.slice(0, 4)} to end of ${m.labs.asOf.slice(0, 4)}`));
     dots($('labs'), m.labs.rows, { show: fmt });
-    $('labs').append(by('epoch_users'));
+    $('labs').append(by('epoch_users', 'These five are the only labs in this source. Nothing comparable is published for DeepSeek, Alibaba, ByteDance or Mistral. Epoch lists xAI as SpaceXAI.'));
   });
   part('nvidia', () => {
     ranks($('nvidia'), title("Nvidia's share of the scarce parts", `World supply, quarter to ${month(m.squeeze.asOf)}`),
@@ -257,8 +280,9 @@ export function renderMarket(b: Bundle): void {
     $('use-head').textContent = m.usage.headline;
   });
   part('usage', () => {
-    dots($('usage'), m.usage.rows, { show: (v) => `${fmt(v)}%`, tone: (r) => (r.to >= r.from! ? '' : 'down') });
-    $('usage').append(by('aei', `Share of use, ${month(m.usage.month)}. One provider only; other models will differ. Claude Code is not included in the API figures.`));
+    $('usage').append(el('p', { class: 'legend' }, el('span', { class: 'k ring' }, 'Chat app: share of Claude chats'), el('span', { class: 'k ahead' }, 'API: share of Claude API traffic')));
+    dots($('usage'), m.usage.rows, { words: ['chat', 'API'], show: (v) => `${fmt(v)}%`, tone: (r) => (r.to >= r.from! ? '' : 'down') });
+    $('usage').append(by('aei', `Share of use in ${month(m.usage.month)}, two groups at the same time rather than a change over time. One provider only; other models will differ. Claude Code is not included in the API figures.`));
   });
   part('build-head', () => {
     $('build-head').textContent = m.domains.headline;
@@ -273,11 +297,25 @@ export function renderMarket(b: Bundle): void {
   });
   part('companies', () => {
     const firms = new Map(m.companies.map((c) => [c.name, c]));
-    $('companies').append(title('Companies getting traction', 'Annualised revenue, earlier figure to latest'));
+    $('companies').append(title('AI products, infrastructure and machines', 'Annualised revenue, earlier figure to latest'));
     dots($('companies'), m.companies.map((c) => ({ name: c.name, from: c.fromBn, to: c.usdBn })), {
       show: bn, href: (r) => firms.get(r.name)!.url,
-      tail: (r) => { const c = firms.get(r.name)!; return `${c.domain}, ${when(c.asOf)}${c.basis === 'reported' ? ', unconfirmed' : ''}`; } });
-    $('companies').append(el('p', { class: 'src' }, 'Company statements to the press unless marked. Definitions of revenue vary, dates differ, and the list is not complete.'));
+      tail: (r) => { const c = firms.get(r.name)!; return `${c.domain}, ${when(c.asOf)}${c.how ? `, ${c.how}` : ''}${c.basis === 'reported' ? ', unconfirmed' : c.basis === 'estimate' ? ', outside estimate' : ''}`; }, log: true });
+    $('companies').append(el('p', { class: 'src' }, 'Company statements to the press unless marked. Log scale. Definitions of revenue vary, dates differ, and the list is not complete. ' + m.companiesLeftOut));
+  });
+  part('labrevenue', () => {
+    const info = new Map(m.labRevenue.map((r) => [r.name, r]));
+    $('labrevenue').append(title('AI labs', 'Annualised revenue, about a year earlier to latest'));
+    dots($('labrevenue'), m.labRevenue, { show: bn, log: true, tail: (r) => { const l = info.get(r.name)!; return l.fromDate ? `${when(l.fromDate)} to ${when(l.asOf)}` : when(l.asOf); } });
+    $('labrevenue').append(by('epoch_companies', 'Company statements and press reports, not audited accounts. Log scale. Labs without a published figure are missing.'));
+  });
+  part('modelshare', () => {
+    const s = m.modelShare;
+    $('modelshare').append(title('Who companies pay, and what developers download'),
+      el('h3', {}, `Paid: enterprise spending on model APIs, ${s.now}, from a US survey`), shareBar(s.shares.map(([n, , v]) => [n, v]), s.othersNote),
+      el('p', { class: 'src' }, `In ${s.previous}: ${s.shares.map(([n, v]) => `${n} ${v}%`).join(', ')}, others ${100 - s.shares.reduce((t, r) => t + r[1], 0)}%. ${s.basis}, by `, el('a', { href: s.url }, 'Menlo Ventures'), ', an Anthropic investor.'),
+      el('h3', {}, `Open: downloads worldwide in 30 days, to ${month(m.openModels.asOf)}`), shareBar(m.openModels.shares, `${m.openModels.labs - m.openModels.shares.length} other labs`),
+      by('hf_open', `${fmt(m.openModels.downloads)} downloads of open text models from ${m.openModels.labs} leading labs. Counts include automated downloads, and downloads are not spending.`));
   });
   part('developers', () => {
     $('developers').append(title('What developers build with', 'npm downloads in 28 days, a year ago to now'));
@@ -293,9 +331,8 @@ export function renderMarket(b: Bundle): void {
     const stat = (v: string, text: string): HTMLElement => el('div', {}, el('b', {}, v), el('span', {}, text));
     $('money').append(title('Where the money goes'), el('div', { class: 'stats' },
       stat(`${m.vc.aiShare}%`, `of global venture funding went to AI in ${m.vc.period}: $${m.vc.aiBn}bn of $${m.vc.totalBn}bn`),
-      stat(`$${m.vc.physicalBn}bn`, `for robots, vehicles and aerospace in the first half of 2026, up from $${m.vc.physicalPreviousBn}bn a year earlier`),
-      stat(`${m.modelShare.shares[0][2]}%`, `of enterprise model spending goes to ${m.modelShare.shares[0][0]}, up from ${m.modelShare.shares[0][1]}%. ${m.modelShare.shares.slice(1).map(([n, , v]) => `${n} has ${v}%`).join(', ')}`)),
-    el('p', { class: 'src' }, el('a', { href: m.vc.url }, 'Crunchbase News'), ', ', el('a', { href: m.vc.physicalUrl }, 'its physical AI report'), ' and ', el('a', { href: m.modelShare.url }, 'Menlo Ventures'), ', an Anthropic investor.'));
+      stat(`$${m.vc.physicalBn}bn`, `for robots, vehicles and aerospace in the first half of 2026, up from $${m.vc.physicalPreviousBn}bn a year earlier`)),
+    el('p', { class: 'src' }, el('a', { href: m.vc.url }, 'Crunchbase News'), ', ', el('a', { href: m.vc.physicalUrl }, 'its physical AI report'), '.'));
   });
 }
 
@@ -314,5 +351,9 @@ export function marketRows(b: Bundle): (string | number | null)[][] {
   for (const [n, spend, growth] of m.domains.domains) out.push(['AI product spending', n, 'spending', spend, '$bn', m.domains.asOf, m.domains.source], ['AI product spending', n, 'growth', growth, '×', m.domains.asOf, m.domains.source]);
   for (const [n, a, c] of m.modelShare.shares) out.push(['Enterprise model spending', n, '2025', a, '%', '2025', m.modelShare.source], ['Enterprise model spending', n, '2026', c, '%', m.modelShare.asOf, m.modelShare.source]);
   for (const c of m.companies) out.push(['Company revenue', c.name, 'annualised', c.usdBn, '$bn', c.asOf, c.url]);
+  for (const [n, v] of m.openModels.shares) out.push(['Open model downloads', n, 'share, 30 days', v, '%', m.openModels.asOf, name('hf_open')]);
+  for (const r of m.labRevenue) out.push(['Lab revenue', r.name, 'annualised', r.to, '$bn', r.asOf, name('epoch_companies')]);
+  for (const [, n, v] of b.robots.installs) out.push(['Factory robots', n, 'installed in the year', v, 'units', b.robots.year, b.robots.url]);
+  for (const [n, v] of b.robots.density) out.push(['Factory robots', n, 'per 10,000 manufacturing workers', v, 'robots', b.robots.year, b.robots.densityUrl]);
   return out;
 }

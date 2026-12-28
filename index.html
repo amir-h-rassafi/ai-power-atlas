@@ -31,8 +31,9 @@
       </div>
       <section id="tour" class="tour" aria-label="Guided tour" hidden></section>
       <div id="world" class="map-slot"></div>
+      <div id="time" hidden></div>
       <aside id="place" class="place" aria-live="polite" hidden></aside>
-      <div class="stage-foot" id="stage-foot" hidden><div id="key" class="key"></div><p id="map-note" class="note"></p></div>
+      <div class="stage-foot" id="stage-foot" hidden><div id="key" class="key"></div><p class="note"><span id="map-note"></span> <a href="#glossary">What do these terms mean?</a></p></div>
     </section>
     <div id="page" class="page" hidden>
       <article id="overview" class="panel" hidden>
@@ -57,7 +58,7 @@
         <nav class="next" aria-label="Related pages"><a class="more" href="#powers">Countries</a><a class="more" href="#blockers">Bottlenecks</a><a class="more" href="#build">Where to build</a></nav>
       </article>
       <article id="powers" class="panel" hidden>
-        <header class="page-head"><h1 id="powers-head"></h1><p class="lede">Choose what the map shows, or pick a country to read its figures.</p></header>
+        <header class="page-head"><h1 id="powers-head"></h1><p class="lede">Choose what the map shows and play it through time, or pick a country to read its figures.</p></header>
         <div class="cards">
         <section class="card s12"><div class="card-head"><h2>Seven parts of the race</h2><p class="lead">Each bar splits the world total between <span class="k us">the US</span>, <span class="k china">China</span> and everyone else, shown as engraved lines.</p></div><div id="powers-chart" class="tug"></div><p class="note" id="powers-note"></p></section>
         <section id="field" class="card s12">
@@ -121,12 +122,24 @@
           <div class="scene-foot"></div>
         </section>
         <figure id="domains" class="card s6"></figure>
+        <figure id="modelshare" class="card s12"></figure>
+        <figure id="labrevenue" class="card s6"></figure>
         <figure id="companies" class="card s6"></figure>
         <figure id="developers" class="card s6"></figure>
         <figure id="startups" class="card s6"></figure>
         <figure id="money" class="card s6"></figure>
         </div>
         <nav class="next" aria-label="Related pages"><a class="more" href="#use">What people use AI for</a><a class="more" href="#data">Download the data</a></nav>
+      </article>
+      <article id="robots" class="panel" hidden>
+        <header class="page-head"><h1 id="robots-head"></h1><p class="lede" id="robots-body"></p></header>
+        <div class="cards">
+        <figure id="robot-installs" class="card s6"></figure>
+        <figure id="robot-density" class="card s6"></figure>
+        <figure id="robot-models" class="card s8"></figure>
+        <section id="robot-hubs" class="card s4"></section>
+        </div>
+        <nav class="next" aria-label="Related pages"><a class="more" href="#build">Where to build</a><a class="more" href="#news">News on the map</a></nav>
       </article>
       <article id="layers" class="panel" hidden>
         <header class="page-head"><h1>The eight layers</h1><p class="lede">The physical layers on the map, and all eight in detail below.</p></header>
@@ -178,9 +191,26 @@
         <div class="scroll"><table id="data-table"></table></div>
         <p id="data-none" class="note" hidden>No series match. Try a layer name such as chips or energy.</p>
         </section>
-        <section class="card s12"><h2>Source freshness</h2><div class="scroll"><table id="source-table"></table></div></section>
         </div>
-        <nav class="next" aria-label="Related pages"><a class="more" href="#overview">Back to the overview</a></nav>
+        <nav class="next" aria-label="Related pages"><a class="more" href="#how">Where the data comes from</a><a class="more" href="#glossary">Glossary</a></nav>
+      </article>
+      <article id="how" class="panel" hidden>
+        <header class="page-head"><h1>How the data gets here</h1><p class="lede">From public sources to this page, with no numbers typed in along the way except the ones marked as checked by hand.</p></header>
+        <div class="cards">
+        <section class="card s12"><ol id="line-up" class="line-up"></ol></section>
+        <section id="follow-card" class="card s12"><div class="card-head"><h2>Follow a source</h2><p class="lead">Pick a source to see the pages it feeds. Pick a page to open it.</p></div><div id="follow" class="follow"></div></section>
+        <section class="card s12"><div class="card-head"><h2>Every source</h2><p class="lead">What it gives, how it arrives, and whether the last fetch worked.</p></div><div class="scroll"><table id="source-table"></table></div></section>
+        </div>
+        <nav class="next" aria-label="Related pages"><a class="more" href="#data">Download the data</a><a class="more" href="#glossary">Glossary</a></nav>
+      </article>
+      <article id="glossary" class="panel" hidden>
+        <header class="page-head"><h1>Glossary</h1><p class="lede">The terms on this site in plain words.</p></header>
+        <div class="cards"><section class="card s12 terms">
+          <label class="terms-find"><span class="vh">Search the glossary</span><input id="terms-find" type="search" placeholder="Search, for example HBM or gigawatt" autocomplete="off" /></label>
+          <div id="terms"></div>
+          <p id="terms-none" class="note" hidden>No term matches.</p>
+        </section></div>
+        <nav class="next" aria-label="Related pages"><a class="more" href="#how">How the data gets here</a><a class="more" href="#overview">Back to the overview</a></nav>
       </article>
     <footer class="foot"><p id="built"></p><a href="./kit.html">Design kit</a></footer>
     </div>

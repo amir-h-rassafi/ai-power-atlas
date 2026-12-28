@@ -380,29 +380,11 @@ export function renderCountryProfileTab(
     body.appendChild(el('div', 'caveat-box', country.caveat));
   }
 
-  // Color-coded 5-Pillar Scores
-  const scores = country.scores || {};
-  if (Object.keys(scores).length > 0) {
+  if (country.programs || country.tickers) {
     const scoreCard = el('div', 'card');
-    scoreCard.appendChild(el('h3', 'section-heading', 'AI power score'));
-    for (const [k, label] of [
-      ['compute', 'Compute'],
-      ['energy', 'Energy'],
-      ['models', 'Models'],
-      ['policy', 'Policy'],
-      ['adoption', 'Adoption'],
-    ]) {
-      const val = Number(scores[k] ?? 0);
-      const row = el('div', 'pillar-row');
-      const track = el('div', 'bar-track');
-      const fill = el('div', `bar-fill bar-fill--${k}`);
-      fill.style.width = `${Math.min(100, Math.max(0, val))}%`;
-      track.appendChild(fill);
-      row.append(el('span', undefined, label), track, el('span', 'rank-val', `${val}`));
-      scoreCard.appendChild(row);
-    }
+    scoreCard.appendChild(el('h3', 'section-heading', 'Programmes and companies'));
     if (country.programs) {
-      scoreCard.appendChild(el('p', 'card-desc', `Programs: ${country.programs}`));
+      scoreCard.appendChild(el('p', 'card-desc', country.programs));
     }
     if (country.tickers) {
       scoreCard.appendChild(buildTickerChips(country.tickers));
@@ -471,7 +453,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   const specs = el('div', 'card');
   specs.appendChild(el('h3', 'section-heading', 'Site details'));
   const rows: Array<[string, string]> = [
-    ['Power Capacity', asset.powerMw ? `${asset.powerMw} MW` : 'Strategic Fab / Policy'],
+    [asset.assetClass === 'COMPUTE_INFRA' && asset.id.startsWith('dc-') ? 'IT power' : 'Power capacity', asset.powerMw ? `${asset.powerMw} MW` : 'Strategic Fab / Policy'],
     ['H100 Equivalents', asset.h100e ? `${asset.h100e.toLocaleString()}` : '—'],
     ['Capex Est.', asset.capexUsdB ? `$${asset.capexUsdB}B USD` : '—'],
     ['Operator', asset.operator || '—'],
@@ -492,7 +474,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
 
   if (asset.timeline && asset.timeline.length > 0) {
     const tl = el('div', 'card');
-    tl.appendChild(el('h3', 'section-heading', 'Build history, Epoch AI'));
+    tl.appendChild(el('h3', 'section-heading', 'Build history, IT power, Epoch AI'));
     for (const step of asset.timeline) {
       const r = el('div', 'tag-row');
       r.append(

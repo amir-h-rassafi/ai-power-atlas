@@ -240,3 +240,19 @@ export function drawBars(host: HTMLElement, chart: Chart, color: string): void {
   }
   host.append(list);
 }
+
+/** A bar that always adds up to 100%: named shares are solid, whatever is left is engraved and labelled. */
+export function shareBar(shares: [string, number][], others = 'Others'): HTMLElement {
+  const bar = el('div', { class: 'share', 'aria-hidden': 'true' });
+  const names = el('p', { class: 'share-names' });
+  shares.forEach(([name, v], i) => {
+    const seg = el('i');
+    seg.style.width = `${v}%`;
+    seg.style.background = i === 0 ? 'var(--lead)' : `var(--n${Math.min(i, 4)})`;
+    bar.append(seg);
+    names.append(el(i === 0 ? 'b' : 'span', {}, `${name} ${fmt(v)}%`));
+  });
+  const rest = 100 - shares.reduce((t, [, v]) => t + v, 0);
+  if (rest >= 0.05) names.append(el('span', { class: 'share-rest' }, `${others} ${fmt(+rest.toFixed(1))}%`));
+  return el('div', {}, bar, names);
+}

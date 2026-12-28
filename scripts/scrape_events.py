@@ -10,7 +10,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -43,21 +43,59 @@ GEO_HINTS = [
     (["virginia", "pjm", "pennsylvania", "maryland", "ferc", "washington", "federal register"], ("USA", "US East / PJM", 38.9072, -77.0369)),
     (["california", "san francisco", "bay area", "stanford", "berkeley", "santa clara"], ("USA", "San Francisco Bay Area", 37.7749, -122.4194)),
     (["memphis", "tennessee", "colossus"], ("USA", "Memphis, US", 35.0600, -90.1500)),
-    (["china", "beijing", "shanghai", "hangzhou", "alibaba", "qwen", "deepseek", "huawei", "bytedance"], ("CHN", "Beijing / Hangzhou", 39.9042, 116.4074)),
-    (["taiwan", "tsmc", "cowos", "tainan", "hsinchu"], ("TWN", "Tainan / Taipei", 24.8138, 120.9675)),
+    (["china", "chinese", "beijing", "shanghai", "hangzhou", "alibaba", "qwen", "deepseek", "huawei", "bytedance"], ("CHN", "Beijing / Hangzhou", 39.9042, 116.4074)),
+    (["taiwan", "taiwanese", "tsmc", "cowos", "tainan", "hsinchu"], ("TWN", "Tainan / Taipei", 24.8138, 120.9675)),
     (["uae", "abu dhabi", "dubai", "g42", "stargate uae"], ("ARE", "Abu Dhabi, UAE", 24.4539, 54.3773)),
     (["saudi", "riyadh", "humain"], ("SAU", "Riyadh, Saudi Arabia", 24.7136, 46.6753)),
-    (["eu ", "european union", "brussels", "eu ai act", "eurohpc"], ("BEL", "Brussels / EU", 50.8503, 4.3517)),
-    (["uk", "britain", "london", "culham", "oxfordshire"], ("GBR", "London / Culham, UK", 51.5074, -0.1278)),
-    (["france", "paris", "mistral"], ("FRA", "Paris, France", 48.8566, 2.3522)),
-    (["netherlands", "asml", "veldhoven", "euv"], ("NLD", "Veldhoven, NL", 51.4098, 5.4106)),
-    (["korea", "seoul", "sk hynix", "samsung", "hbm"], ("KOR", "Seoul / Yongin", 37.5665, 126.9780)),
-    (["japan", "tokyo", "rapidus", "chitose"], ("JPN", "Tokyo / Chitose", 35.6762, 139.6503)),
-    (["india", "mumbai", "bengaluru", "indiaai"], ("IND", "Mumbai / Bengaluru", 19.0760, 72.8777)),
+    (["eu", "european union", "brussels", "eu ai act", "eurohpc"], ("BEL", "Brussels / EU", 50.8503, 4.3517)),
+    (["uk", "britain", "british", "scotland", "england", "london", "culham", "oxfordshire"], ("GBR", "London / Culham, UK", 51.5074, -0.1278)),
+    (["france", "french", "paris", "mistral"], ("FRA", "Paris, France", 48.8566, 2.3522)),
+    (["netherlands", "dutch", "asml", "veldhoven", "euv"], ("NLD", "Veldhoven, NL", 51.4098, 5.4106)),
+    (["korea", "korean", "seoul", "sk hynix", "samsung", "hbm"], ("KOR", "Seoul / Yongin", 37.5665, 126.9780)),
+    (["japan", "japanese", "tokyo", "rapidus", "chitose"], ("JPN", "Tokyo / Chitose", 35.6762, 139.6503)),
+    (["india", "indian", "mumbai", "bengaluru", "indiaai"], ("IND", "Mumbai / Bengaluru", 19.0760, 72.8777)),
     (["norway", "narvik", "nordic"], ("NOR", "Narvik / Oslo", 68.4385, 17.4273)),
     (["singapore"], ("SGP", "Singapore", 1.3521, 103.8198)),
     (["malaysia", "johor"], ("MYS", "Johor, Malaysia", 1.4927, 103.7414)),
+    (["germany", "german", "berlin", "munich"], ("DEU", "Berlin, Germany", 52.52, 13.405)),
+    (["sweden", "swedish", "stockholm"], ("SWE", "Stockholm, Sweden", 59.3293, 18.0686)),
+    (["switzerland", "swiss", "zurich"], ("CHE", "Zurich, Switzerland", 47.3769, 8.5417)),
+    (["israel", "israeli", "tel aviv"], ("ISR", "Tel Aviv, Israel", 32.0853, 34.7818)),
+    (["spain", "spanish", "madrid", "barcelona"], ("ESP", "Madrid, Spain", 40.4168, -3.7038)),
+    (["italy", "italian", "milan", "rome"], ("ITA", "Milan, Italy", 45.4642, 9.19)),
+    (["indonesia", "jakarta"], ("IDN", "Jakarta, Indonesia", -6.2088, 106.8456)),
+    (["vietnam", "hanoi"], ("VNM", "Hanoi, Vietnam", 21.0278, 105.8342)),
+    (["brazil", "brazilian", "sao paulo", "são paulo"], ("BRA", "São Paulo, Brazil", -23.5505, -46.6333)),
+    (["mexico", "mexican"], ("MEX", "Mexico City, Mexico", 19.4326, -99.1332)),
+    (["nigeria", "nigerian", "lagos"], ("NGA", "Lagos, Nigeria", 6.5244, 3.3792)),
+    (["kenya", "kenyan", "nairobi"], ("KEN", "Nairobi, Kenya", -1.2921, 36.8219)),
+    (["south africa", "johannesburg"], ("ZAF", "Johannesburg, South Africa", -26.2041, 28.0473)),
+    (["australia", "australian", "sydney", "melbourne"], ("AUS", "Sydney, Australia", -33.8688, 151.2093)),
+    (["finland", "finnish", "helsinki"], ("FIN", "Helsinki, Finland", 60.1699, 24.9384)),
+    (["ireland", "irish", "dublin"], ("IRL", "Dublin, Ireland", 53.3498, -6.2603)),
+    (["denmark", "danish", "copenhagen"], ("DNK", "Copenhagen, Denmark", 55.6761, 12.5683)),
+    (["poland", "polish", "warsaw"], ("POL", "Warsaw, Poland", 52.2297, 21.0122)),
+    (["portugal", "portuguese", "lisbon", "sines"], ("PRT", "Lisbon, Portugal", 38.7223, -9.1393)),
+    (["ukraine", "ukrainian", "kyiv"], ("UKR", "Kyiv, Ukraine", 50.4501, 30.5234)),
+    (["russia", "russian", "moscow", "rosatom"], ("RUS", "Moscow, Russia", 55.7558, 37.6173)),
+    (["turkey", "türkiye", "turkish", "istanbul"], ("TUR", "Istanbul, Türkiye", 41.0082, 28.9784)),
+    (["thailand", "thai", "bangkok"], ("THA", "Bangkok, Thailand", 13.7563, 100.5018)),
+    (["philippines", "filipino", "manila"], ("PHL", "Manila, Philippines", 14.5995, 120.9842)),
+    (["pakistan", "karachi", "lahore"], ("PAK", "Karachi, Pakistan", 24.8607, 67.0011)),
+    (["bangladesh", "dhaka"], ("BGD", "Dhaka, Bangladesh", 23.8103, 90.4125)),
+    (["argentina", "buenos aires"], ("ARG", "Buenos Aires, Argentina", -34.6037, -58.3816)),
+    (["chile", "chilean", "santiago"], ("CHL", "Santiago, Chile", -33.4489, -70.6693)),
+    (["egypt", "egyptian", "cairo"], ("EGY", "Cairo, Egypt", 30.0444, 31.2357)),
+    (["qatar", "doha"], ("QAT", "Doha, Qatar", 25.2854, 51.531)),
+    (["canada", "canadian", "toronto", "montreal"], ("CAN", "Toronto, Canada", 43.6532, -79.3832)),
 ]
+
+ON_TOPIC = ["ai", "artificial intelligence", "chip", "semiconductor", "gpu", "robot", "humanoid", "data center", "data centre", "chatbot", "llm", "machine learning", "nvidia", "openai", "robotaxi"]
+
+
+def _says(text: str, words: list[str]) -> bool:
+    """True if the text holds one of these words. Short words must stand alone, so 'uk' is not found in 'Fukushima'."""
+    return any(re.search(rf"\b{re.escape(w)}" + (r"(?:s|es)?\b" if len(w) <= 5 and w[-1].isalnum() else ""), text) for w in words)
 
 
 def _sanitize_url(url: str) -> str:
@@ -78,10 +116,11 @@ def _clean_text(raw: str, max_len: int = 190) -> str:
     return plain
 
 
-def _parse_ts(date_str: str) -> str:
+def _parse_ts(date_str: str) -> str | None:
+    """The publication time in UTC, or None: a story without a date must not pass as new."""
     raw = (date_str or "").strip()
     if not raw:
-        return datetime.now(timezone.utc).isoformat()
+        return None
     try:
         dt = email.utils.parsedate_to_datetime(raw)
         if dt.tzinfo is None:
@@ -96,32 +135,28 @@ def _parse_ts(date_str: str) -> str:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc).isoformat()
     except Exception:
-        return datetime.now(timezone.utc).isoformat()
+        return None
 
 
-def _classify(title: str, excerpt: str, feed: dict[str, object]) -> tuple[str, str, str, str, float, float]:
+def _classify(title: str, excerpt: str, feed: dict[str, object]) -> tuple[str, str, str, str, float, float] | None:
+    """What a story is about and where. None if a general publication's story is off topic or names no place we know."""
     hay = f"{title} {excerpt}".lower()
     driver = str(feed["default_driver"])
     for cand_driver, kws in DRIVER_RULES:
-        if any(k in hay for k in kws):
+        if _says(hay, kws):
             driver = cand_driver
             break
 
     cat = "Essays & Notes"
     for cand_cat, kws in CATEGORY_RULES:
-        if any(k in hay for k in kws):
+        if _says(hay, kws):
             cat = cand_cat
             break
 
-    iso3 = str(feed["default_iso3"])
-    city = str(feed["default_city"])
-    lat = float(feed["lat"])
-    lon = float(feed["lon"])
-    for needles, geo in GEO_HINTS:
-        if any(n in hay for n in needles):
-            iso3, city, lat, lon = geo
-            break
-
+    place = next((geo for needles, geo in GEO_HINTS if _says(hay, needles)), None)
+    if feed.get("placed_only") and (place is None or not (feed.get("on_topic") or _says(hay, ON_TOPIC))):
+        return None
+    iso3, city, lat, lon = place or (str(feed["default_iso3"]), str(feed["default_city"]), float(feed["lat"]), float(feed["lon"]))
     return driver, cat, iso3, city, lat, lon
 
 
@@ -161,7 +196,7 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
         channel = next((el for el in root if _local_name(el.tag) == "channel"), root)
         entries = [el for el in channel if _local_name(el.tag) == "item"]
 
-    for entry in entries[:12]:
+    for entry in entries[:30 if feed.get("placed_only") else 12]:
         title = _clean_text(_child_text(entry, "title"), 140)
         if not title:
             continue
@@ -180,9 +215,12 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
 
         raw_desc = _child_text(entry, "summary", "description", "content")
         excerpt = _clean_text(raw_desc, 175)
-        raw_date = _child_text(entry, "published", "updated", "pubDate", "date")
+        raw_date = _child_text(entry, "published", "updated", "pubdate", "date")
         event_ts = _parse_ts(raw_date)
-        driver, cat, iso3, city, lat, lon = _classify(title, excerpt, feed)
+        found = _classify(title, excerpt, feed)
+        if event_ts is None or found is None:
+            continue
+        driver, cat, iso3, city, lat, lon = found
         h = hashlib.sha256(safe_url.encode("utf-8")).digest()
         jlat = round(lat + ((h[0] / 255.0) - 0.5) * 0.24, 4)
         jlon = round(lon + ((h[1] / 255.0) - 0.5) * 0.24, 4)
@@ -269,11 +307,17 @@ def scrape_events(out_path: Path, as_of_ts: str) -> dict[str, object]:
         seen.add(u)
         unique.append(item)
 
-    # Guarantee balanced coverage across all 5 drivers (keep up to 8 policy/FR items even if slightly older)
-    top_slice = unique[:80]
-    top_ids = {str(x["id"]) for x in top_slice}
-    policy_extra = [x for x in unique if x["powerDriver"] == "STRATEGIC_POLICY" and str(x["id"]) not in top_ids][:6]
-    combined = sorted([*top_slice, *policy_extra], key=lambda x: str(x["event_ts"]), reverse=True)[:85]
+    # Most feeds are American, so a plain newest-first cut would hide the rest of the world.
+    # Keep recent stories from elsewhere and recent policy first, then fill up with the newest of everything.
+    recent = (datetime.fromisoformat(as_of_ts) - timedelta(days=45)).isoformat()
+    abroad = [x for x in unique if x["countryIso"] != "USA" and str(x["event_ts"]) >= recent][:45]
+    policy = [x for x in unique if x["powerDriver"] == "STRATEGIC_POLICY"][:8]
+    chosen: dict[str, dict[str, object]] = {}
+    for item in [*abroad, *policy, *unique]:
+        if len(chosen) == 85:
+            break
+        chosen.setdefault(str(item["id"]), item)
+    combined = sorted(chosen.values(), key=lambda x: str(x["event_ts"]), reverse=True)
 
     payload = {
         "as_of_ts": as_of_ts,

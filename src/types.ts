@@ -26,7 +26,6 @@ export interface CountryProfileProps {
   programs: string;
   caveat: string;
   tickers: string;
-  scores: Record<string, number>;
 }
 
 export interface AssetProps {

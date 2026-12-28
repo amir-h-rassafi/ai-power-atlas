@@ -60,6 +60,25 @@ class Refresh(unittest.TestCase):
         self.assertEqual(p.keep_events({"count": 60, "events": []}, self.cache, [])["count"], 60)
 
 
+class News(unittest.TestCase):
+    def test_dates_come_from_the_feed_and_never_from_the_clock(self):
+        import scrape_events as ev
+        self.assertEqual(ev._parse_ts("Wed, 23 Dec 2026 10:00:00 GMT"), "2026-12-23T10:00:00+00:00")
+        self.assertIsNone(ev._parse_ts(""))
+
+    def test_short_place_names_must_stand_alone(self):
+        import scrape_events as ev
+        self.assertFalse(ev._says("fukushima restart", ["uk"]))
+        self.assertTrue(ev._says("a 10-year plan for uk ai", ["uk"]))
+
+    def test_general_publications_need_a_topic_and_a_place(self):
+        import scrape_events as ev
+        feed = {"default_driver": "COMPUTE_INFRA", "placed_only": True}
+        self.assertIsNone(ev._classify("New AI chip", "", feed))
+        self.assertIsNone(ev._classify("Football in Brazil", "", feed))
+        self.assertEqual(ev._classify("Brazil opens an AI data center", "", feed)[2], "BRA")
+
+
 class Published(unittest.TestCase):
     """The files the site reads."""
 

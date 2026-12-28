@@ -52,7 +52,7 @@ const NAMED = ['USA', 'CHN', 'IND', 'ARE', 'SGP', 'FRA', 'JPN', 'DEU', 'BRA', 'N
 /** Electricity against AI use, one circle per country. */
 export function renderField(places: Place[], b: Bundle): void {
   const rows = places.filter((p) => p.adoption !== null && p.twh && p.twh >= 1).sort((x, y) => y.mw - x.mw);
-  $('field').querySelector('.scene-foot')!.append(el('p', { class: 'src' }, `${rows.length} countries with both figures${rows.some((p) => p.iso3 === 'ARE') ? '' : '; the United Arab Emirates, first in AI use, has no electricity figure for this year'}. Electricity generated in ${b.electricity.year}, log scale. AI use is the share of working-age people, mid 2026. Our World in Data, Microsoft, Epoch AI.`));
+  $('field').querySelector('.scene-foot')!.append(el('p', { class: 'src' }, `${rows.length} countries with both figures. Electricity generated in ${b.electricity.year}, or a country's latest year since 2023, log scale. AI use is the share of working-age people, mid 2026. Our World in Data, Microsoft, Epoch AI.`));
   responsive($('field-chart'), (W, tip) => {
     const narrow = W < 640;
     const H = narrow ? 420 : 500;
@@ -70,7 +70,7 @@ export function renderField(places: Place[], b: Bundle): void {
     const spots = rows.map((p) => ({ p, x: x(p.twh!), y: y(p.adoption!), r: r(p.mw) }));
     for (const s of spots) {
       const c = svg('circle', { cx: s.x, cy: s.y, r: s.r, class: `country ${s.p.iso3 === 'USA' ? 'us' : s.p.iso3 === 'CHN' ? 'china' : ''}` });
-      c.addEventListener('pointermove', (e) => place(tip, e as PointerEvent, s.p.name, [['Using AI', `${fmt(s.p.adoption!)}%`], ['Electricity', `${fmt(s.p.twh!)} TWh`], ['AI campuses', s.p.mw ? `${fmt(s.p.mw)} MW` : 'None tracked']]));
+      c.addEventListener('pointermove', (e) => place(tip, e as PointerEvent, s.p.name, [['Using AI', `${fmt(s.p.adoption!)}%`], ['Electricity', `${fmt(s.p.twh!)} TWh${s.p.twhYear ? ` (${s.p.twhYear})` : ''}`], ['AI campuses', s.p.mw ? `${fmt(s.p.mw)} MW of IT power` : 'None tracked']]));
       c.addEventListener('pointerleave', () => { tip.hidden = true; });
       root.append(c);
     }

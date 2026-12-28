@@ -106,6 +106,8 @@ a.call:hover { border-color: var(--tone, var(--lead)); }
 .key .steps :first-child { margin-right: 4px; } .key .steps :last-child { margin-left: 4px; }
 .key .disc { border-radius: 50%; background: var(--cat-compute); }
 .key .square { width: 12px; height: 12px; border-radius: 0; transform: rotate(45deg); background: var(--cat-compute); }
+.key .wedge { background: var(--cat-site); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.key .plan { border-radius: 50%; background: none; border: 1.5px dashed var(--cat-compute); }
 .key .ring { border-radius: 50%; background: none; border: 3px solid var(--behind); }
 .key .news { border-radius: 50%; background: var(--cat-news); }
 .key .thread { width: 26px; height: 2px; border-radius: 0; }

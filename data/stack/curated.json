@@ -36,10 +36,23 @@
     [
      "SMIC",
      5.1
+    ],
+    [
+     "UMC",
+     3.7
+    ],
+    [
+     "GlobalFoundries",
+     3.0
+    ],
+    [
+     "Huahong",
+     2.2
     ]
    ],
    "source": "TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "note": "Intel's foundry is not in TrendForce's top ten"
   },
   {
    "id": "hbm",
@@ -84,6 +97,14 @@
     [
      "Micron",
      19.3
+    ],
+    [
+     "Kioxia",
+     11.0
+    ],
+    [
+     "SanDisk",
+     8.0
     ]
    ],
    "source": "TrendForce",
@@ -103,7 +124,8 @@
     ]
    ],
    "source": "Dell'Oro Group",
-   "url": "https://www.delloro.com/newsroom/ethernet-more-than-doubles-size-of-infiniband-as-the-leading-fabric-for-ai-scale-out-networks-in-2025/"
+   "url": "https://www.delloro.com/newsroom/ethernet-more-than-doubles-size-of-infiniband-as-the-leading-fabric-for-ai-scale-out-networks-in-2025/",
+   "note": "Arista ranks third; Cisco and HPE Juniper also sell here. Their shares are not published"
   }
  ],
  "market": {
@@ -194,7 +216,11 @@
     ]
    ],
    "openShare": 4,
-   "chinaShareOfOpen": 89
+   "chinaShareOfOpen": 89,
+   "basis": "Share of enterprise spending on model APIs, estimated from a survey of nearly 400 US decision-makers",
+   "previous": "2025",
+   "now": "2026",
+   "othersNote": "xAI and open models such as Kimi, DeepSeek and GLM"
   },
   "vc": {
    "source": "Crunchbase News",
@@ -209,6 +235,36 @@
    "physicalPreviousBn": 26.4
   },
   "companies": [
+   {
+    "name": "CoreWeave",
+    "domain": "AI cloud",
+    "usdBn": 14.6,
+    "asOf": "2026-09",
+    "fromBn": 5.5,
+    "fromDate": "2025-09",
+    "basis": "company",
+    "how": "quarterly revenue × 4",
+    "url": "https://investingnews.com/coreweave-reports-strong-third-quarter-2026-results/"
+   },
+   {
+    "name": "Databricks",
+    "domain": "Data and AI platform",
+    "usdBn": 8.0,
+    "asOf": "2026-12",
+    "fromBn": 4.8,
+    "fromDate": "2025-12",
+    "basis": "company",
+    "url": "https://www.storagenewsletter.com/2026/12/18/databricks-fiscal-3q26-financial-results/"
+   },
+   {
+    "name": "Anduril",
+    "domain": "Defence",
+    "usdBn": 2.2,
+    "asOf": "2025-12",
+    "basis": "company",
+    "how": "full-year revenue",
+    "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"
+   },
    {
     "name": "Cursor",
     "domain": "Coding",
@@ -226,6 +282,16 @@
     "fromDate": "2026-09",
     "basis": "company",
     "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+   },
+   {
+    "name": "Perplexity",
+    "domain": "Search",
+    "usdBn": 1.0,
+    "asOf": "2026-11",
+    "fromBn": 0.5,
+    "fromDate": "2026-04",
+    "basis": "estimate",
+    "url": "https://sacra.com/research/perplexity-at-1b-year/"
    },
    {
     "name": "ElevenLabs",
@@ -258,6 +324,16 @@
     "url": "https://techcrunch.com/2026/05/13/clios-500m-milestone-arrives-just-as-anthropic-ups-the-ante/"
    },
    {
+    "name": "Waymo",
+    "domain": "Robotaxis",
+    "usdBn": 0.355,
+    "asOf": "2026-02",
+    "fromBn": 0.125,
+    "fromDate": "2024-12",
+    "basis": "estimate",
+    "url": "https://sacra.com/c/waymo/"
+   },
+   {
     "name": "Glean",
     "domain": "Workplace search",
     "usdBn": 0.3,
@@ -282,6 +358,197 @@
     "asOf": "2025-12",
     "basis": "company",
     "url": "https://techcrunch.com/2026/05/13/clios-500m-milestone-arrives-just-as-anthropic-ups-the-ante/"
+   }
+  ],
+  "companiesLeftOut": "Scale AI, Midjourney and Figure are left out: no reliable revenue figure is public."
+ },
+ "robots": {
+  "asOf": "2025-12-31",
+  "reviewBy": "2027-10-31",
+  "source": "International Federation of Robotics, World Robotics 2026",
+  "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+  "densityUrl": "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany",
+  "year": "2025",
+  "world": 603000,
+  "stock": 5000000,
+  "worldDensity": 152,
+  "installs": [
+   [
+    "CHN",
+    "China",
+    354000
+   ],
+   [
+    "USA",
+    "United States",
+    38500
+   ],
+   [
+    "JPN",
+    "Japan",
+    36219
+   ],
+   [
+    "KOR",
+    "South Korea",
+    30000
+   ],
+   [
+    "DEU",
+    "Germany",
+    24800
+   ],
+   [
+    "IND",
+    "India",
+    10500
+   ],
+   [
+    "ITA",
+    "Italy",
+    7800
+   ],
+   [
+    "MEX",
+    "Mexico",
+    5200
+   ],
+   [
+    "FRA",
+    "France",
+    4500
+   ],
+   [
+    "ESP",
+    "Spain",
+    4300
+   ],
+   [
+    "BRA",
+    "Brazil",
+    4300
+   ],
+   [
+    "CAN",
+    "Canada",
+    4000
+   ]
+  ],
+  "density": [
+   [
+    "South Korea",
+    1066
+   ],
+   [
+    "Singapore",
+    873
+   ],
+   [
+    "Germany",
+    469
+   ],
+   [
+    "Japan",
+    452
+   ],
+   [
+    "United States",
+    323
+   ],
+   [
+    "Canada",
+    242
+   ],
+   [
+    "China",
+    193
+   ],
+   [
+    "Mexico",
+    64
+   ]
+  ],
+  "hubs": [
+   {
+    "place": "Hangzhou, China",
+    "iso3": "CHN",
+    "lat": 30.27,
+    "lon": 120.16,
+    "who": "Unitree",
+    "kind": "Humanoid and legged robots",
+    "url": "https://www.unitree.com/"
+   },
+   {
+    "place": "Shenzhen, China",
+    "iso3": "CHN",
+    "lat": 22.54,
+    "lon": 114.06,
+    "who": "UBTech",
+    "kind": "Humanoid robots",
+    "url": "https://www.ubtrobot.com/"
+   },
+   {
+    "place": "Shanghai, China",
+    "iso3": "CHN",
+    "lat": 31.23,
+    "lon": 121.47,
+    "who": "AgiBot",
+    "kind": "Humanoid robots",
+    "url": "https://www.agibot.com/"
+   },
+   {
+    "place": "Boston area, US",
+    "iso3": "USA",
+    "lat": 42.38,
+    "lon": -71.24,
+    "who": "Boston Dynamics",
+    "kind": "Legged and humanoid robots",
+    "url": "https://bostondynamics.com/"
+   },
+   {
+    "place": "San Francisco Bay Area, US",
+    "iso3": "USA",
+    "lat": 37.4,
+    "lon": -122.05,
+    "who": "Figure, Physical Intelligence, Waymo",
+    "kind": "Humanoids, robot models, robotaxis",
+    "url": "https://www.physicalintelligence.company/"
+   },
+   {
+    "place": "Austin, US",
+    "iso3": "USA",
+    "lat": 30.22,
+    "lon": -97.62,
+    "who": "Tesla, Apptronik",
+    "kind": "Humanoid robots",
+    "url": "https://apptronik.com/"
+   },
+   {
+    "place": "Oshino, Japan",
+    "iso3": "JPN",
+    "lat": 35.46,
+    "lon": 138.85,
+    "who": "Fanuc",
+    "kind": "Factory robots",
+    "url": "https://www.fanuc.co.jp/"
+   },
+   {
+    "place": "Kitakyushu, Japan",
+    "iso3": "JPN",
+    "lat": 33.88,
+    "lon": 130.75,
+    "who": "Yaskawa",
+    "kind": "Factory robots",
+    "url": "https://www.yaskawa-global.com/"
+   },
+   {
+    "place": "Augsburg, Germany",
+    "iso3": "DEU",
+    "lat": 48.37,
+    "lon": 10.9,
+    "who": "KUKA",
+    "kind": "Factory robots",
+    "url": "https://www.kuka.com/"
    }
   ]
  }

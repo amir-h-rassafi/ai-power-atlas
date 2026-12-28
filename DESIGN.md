@@ -42,6 +42,9 @@ First-time visitors are offered a one-minute tour (`src/stack/tour.ts`). It flie
 - Each page has its own scene in `src/stack/stage.ts`. Changing page re-inks the same map.
 - Up to five callouts, placed on open sea where they fit, each linking to its evidence.
 - Marks differ by shape as well as colour: disc for a campus, diamond for a chip supply site, ring for a power site, brass disc for news.
+- A triangle is a known cluster that is not a tracked campus. A dashed ring is an announced size. A diamond on `#robots` is a robot maker.
+- The time control (`src/stack/time.ts`) stops only on dates the source has. Its rail is solid for dates that have happened and engraved for announced ones. It never invents values between dates.
+- `#how` shows the path from source to page and `#glossary` explains the terms. A new source or term goes there too.
 - Anything on the map can also be reached without it: country search, a country card, and the cards below.
 
 ## Type and controls

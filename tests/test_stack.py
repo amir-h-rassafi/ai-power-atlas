@@ -72,6 +72,12 @@ class Fallback(unittest.TestCase):
             src.FETCHERS.update(original)
 
 
+class Sources(unittest.TestCase):
+    def test_every_source_is_explained(self):
+        self.assertEqual(set(src.SOURCES), set(src.FETCHERS))
+        self.assertEqual(set(src.SOURCES) - set(src.ABOUT), set())
+
+
 class PublishedBundle(unittest.TestCase):
     def setUp(self):
         self.bundle = json.loads((ROOT / "public/data/stack.json").read_text(encoding="utf-8"))
@@ -140,6 +146,35 @@ class Market(unittest.TestCase):
         bar = next(r for r in bundle["market"]["powers"]["rows"] if r["name"] == "Electricity")
         shares = dict(next(c for c in bundle["control"] if c["id"] == "power")["shares"])
         self.assertAlmostEqual(bar["china"], shares["China"], places=1)
+
+    def test_shares_never_pass_100_and_name_the_rest(self):
+        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
+        for r in bundle["market"]["powers"]["rows"]:
+            self.assertAlmostEqual(r["us"] + r["china"] + r["rest"], 100, delta=0.2, msg=r["name"])
+            self.assertLessEqual(sum(v for _, v in r["others"]), r["rest"] + 0.2, r["name"])
+        for c in bundle["control"]:
+            self.assertLessEqual(sum(v for _, v in c["shares"]), 100.2, c["id"])
+
+    def test_electricity_uses_each_countrys_latest_year(self):
+        row = lambda code, year, v: {"code": code, "entity": code, "year": year, "value": v}  # noqa: E731
+        got = mk.latest_power([row("ARE", "2023", "1"), row("ARE", "2024", "2"), row("OLD", "2022", "9"), row("USA", "2025", "3")])
+        self.assertEqual({k: r["year"] for k, r in got.items()}, {"ARE": "2024", "USA": "2025"})
+        twh = json.loads((ROOT / "public/data/stack.json").read_text())["electricity"]["twh"]
+        for iso in ("ARE", "SAU", "IDN", "ISL", "BHR"):
+            self.assertIn(iso, twh)
+
+    def test_energy_headline_value_and_growth_are_one_series(self):
+        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
+        energy = next(x for x in bundle["layers"] if x["id"] == "energy")
+        self.assertEqual((energy["unit"], energy["growth"]), ("TWh", next(d for d in bundle["divergence"] if d["id"] == "grid")["growth"]))
+
+    def test_campus_steps_match_the_map(self):
+        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
+        day = bundle["generatedAt"][:10]
+        sites = {f["properties"]["name"]: f["properties"]["powerMw"] for f in json.loads((ROOT / "public/data/assets.geojson").read_text())["features"] if f["properties"]["id"].startswith("dc-")}
+        self.assertEqual(set(bundle["campusSteps"]) - set(sites), set())
+        now = sum(next((v for d, v in reversed(steps) if d <= day), 0) for steps in bundle["campusSteps"].values())
+        self.assertAlmostEqual(now, sum(sites.values()), delta=0.03 * now)
 
 
 if __name__ == "__main__":

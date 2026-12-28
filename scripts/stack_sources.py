@@ -37,15 +37,46 @@ SOURCES: dict[str, dict[str, str]] = {
     "epoch_owners": {"name": "Epoch AI, AI Chip Owners", "url": "https://epoch.ai/data/ai-chip-owners", "license": "CC BY 4.0"},
     "epoch_users": {"name": "Epoch AI, AI Chip Users", "url": "https://epoch.ai/data/ai-chip-users", "license": "CC BY 4.0"},
     "epoch_components": {"name": "Epoch AI, AI Chip Components", "url": "https://epoch.ai/data/ai-chip-components", "license": "CC BY 4.0"},
+    "epoch_clusters": {"name": "Epoch AI, GPU Clusters", "url": "https://epoch.ai/data/gpu-clusters", "license": "CC BY 4.0"},
     "epoch_imports": {"name": "Epoch AI, AI Chip Imports", "url": "https://epoch.ai/data/ai-chip-imports", "license": "CC BY 4.0"},
     "aei": {"name": "Anthropic Economic Index", "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex", "license": "CC BY"},
     "yc": {"name": "Y Combinator directory, via yc-oss", "url": "https://github.com/yc-oss/api", "license": "see source"},
     "npm": {"name": "npm download counts", "url": "https://github.com/npm/registry/blob/main/docs/download-counts.md", "license": "npm open data"},
+    "hf_open": {"name": "Hugging Face Hub, model downloads", "url": "https://huggingface.co/models?sort=downloads", "license": "Hugging Face public API"},
+    "hf_robots": {"name": "Hugging Face Hub, LeRobot models", "url": "https://huggingface.co/models?library=lerobot", "license": "Hugging Face public API"},
     "owid_invest": {"name": "Our World in Data (Quid, AI Index)", "url": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence", "license": "CC BY 4.0"},
     "owid_energy": {"name": "Our World in Data (Ember, IRENA, Energy Institute)", "url": "https://ourworldindata.org/energy", "license": "CC BY 4.0"},
     "owid_storage": {"name": "Our World in Data (McCallum)", "url": "https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage", "license": "CC BY 4.0"},
     "bls_ppi": {"name": "US Bureau of Labor Statistics, Producer Price Index", "url": "https://www.bls.gov/ppi/", "license": "US public domain"},
     "peeringdb": {"name": "PeeringDB, archived by CAIDA", "url": "https://publicdata.caida.org/datasets/peeringdb/", "license": "CAIDA public data / PeeringDB AUP"},
+}
+
+
+# For the "How it works" page: what each source gives, how it arrives, and the pages that use it.
+DAILY = "Every day"
+ABOUT: dict[str, tuple[str, str, str, list[str]]] = {
+    "epoch_dc": ("Power, size and build dates of the largest AI campuses", "ZIP of CSV files", DAILY, ["overview", "powers", "blockers", "chips", "layers", "gigawatt"]),
+    "epoch_chips": ("AI chips sold by each designer, with their specifications", "ZIP of CSV files", DAILY, ["overview", "blockers", "chips", "layers", "gigawatt"]),
+    "epoch_hardware": ("Speed, power and links of every AI chip", "CSV file", DAILY, ["blockers", "layers"]),
+    "epoch_models": ("Size of known training runs", "CSV file", DAILY, ["layers", "gigawatt"]),
+    "epoch_bench": ("Model scores, task length and cost per task", "ZIP of CSV files", DAILY, ["overview", "powers", "blockers", "chips", "use", "layers"]),
+    "epoch_companies": ("Revenue reported by AI labs", "ZIP of CSV files", DAILY, ["build", "layers"]),
+    "epoch_owners": ("Who owns the chips, by quarter", "ZIP of CSV files", DAILY, ["chips"]),
+    "epoch_users": ("Compute each lab can use", "ZIP of CSV files", DAILY, ["chips"]),
+    "epoch_components": ("Share of memory, packaging and wafers taken by AI", "ZIP of CSV files", DAILY, ["blockers", "chips"]),
+    "epoch_clusters": ("Known AI computers outside the US and China", "CSV file", DAILY, ["overview", "powers"]),
+    "epoch_imports": ("AI chips received by each country", "ZIP of CSV files", DAILY, ["overview", "powers", "chips"]),
+    "aei": ("What people and software use Claude for", "Open dataset", DAILY, ["use"]),
+    "yc": ("Fields that new startups choose", "JSON files", DAILY, ["build"]),
+    "npm": ("Downloads of AI developer tools", "Public API", DAILY, ["build"]),
+    "hf_open": ("Downloads of open AI models by lab", "Public API", DAILY, ["build"]),
+    "hf_robots": ("Robot-learning models published each month", "Public API", DAILY, ["robots"]),
+    "owid_invest": ("Private investment in AI", "CSV file", DAILY, ["powers"]),
+    "owid_energy": ("Electricity, solar, wind and nuclear by country and year", "CSV files", DAILY, ["overview", "powers", "blockers", "chips", "layers", "gigawatt"]),
+    "owid_storage": ("Long-run price of memory and storage", "CSV file", DAILY, ["layers"]),
+    "bls_ppi": ("US factory prices for storage and transformers", "Public API", DAILY, ["overview", "blockers", "layers"]),
+    "peeringdb": ("Capacity of the internet's meeting points", "Daily archive", DAILY, ["overview", "blockers", "layers"]),
+    "microsoft": ("Share of people using AI in 147 economies", "CSV file", "Every Sunday", ["powers", "use", "build", "layers", "news"]),
 }
 
 
@@ -140,10 +171,59 @@ def fetch_owid_energy(_: object) -> object:
     ):
         table = pick(rows(get(OWID.format(slug))), entity="entity", code="code", year="year", value=column)
         out[key] = [r for r in table if r["code"] == "OWID_WRL" and r["year"] >= "2010"]
-        if key == "generation":  # latest year by country, for the share calculation
-            latest = max(r["year"] for r in out[key])
-            out["by_country"] = [r for r in table if r["year"] == latest and re.fullmatch(r"[A-Z]{3}", r["code"])]
+        if key == "generation":  # every recent year by country: countries report at different speeds
+            out["by_country"] = [r for r in table if r["year"] >= "2020" and re.fullmatch(r"[A-Z]{3}", r["code"]) and num(r["value"]) is not None]
     return out
+
+
+def fetch_epoch_clusters(_: object) -> object:
+    """Known AI computer clusters outside the US and China, which the campus tracker mostly leaves out."""
+    table = pick(rows(get("https://epoch.ai/data/gpu_clusters.csv")), name="Name", status="Status", certainty="Certainty", h100e="H100 equivalents",
+                 country="Country", owner="Owner", date="First Operational Date", newer="Superseded by", twin="Possible Duplicate",
+                 skip="Exclude", lat="latitude", lon="longitude")
+    keep = [r for r in table if r["status"] == "Existing" and (num(r["h100e"]) or 0) >= 100 and not r["newer"] and not r["skip"] and r["twin"] != "True"
+            and r["country"] not in ("", "United States of America", "China")]
+    if len(keep) < 40:
+        raise ValueError(f"only {len(keep)} clusters")
+    return [{k: r[k] for k in ("name", "certainty", "h100e", "country", "owner", "date", "lat", "lon")} for r in keep]
+
+
+HF = "https://huggingface.co/api/models"
+OPEN_LABS = {"Alibaba Qwen": "Qwen", "Meta Llama": "meta-llama", "Google Gemma": "google", "OpenAI": "openai", "DeepSeek": "deepseek-ai",
+             "Mistral": "mistralai", "Microsoft": "microsoft", "NVIDIA": "nvidia", "Moonshot Kimi": "moonshotai", "Z.ai GLM": "zai-org", "xAI": "xai-org"}
+
+
+def fetch_hf_open(_: object) -> object:
+    """Downloads over the last 30 days of each lab's 100 most downloaded text-generating models."""
+    out = []
+    for name, author in OPEN_LABS.items():
+        found = []
+        for task in ("text-generation", "image-text-to-text"):
+            found += json.loads(get(f"{HF}?author={author}&pipeline_tag={task}&sort=downloads&direction=-1&limit=100"))
+        out.append({"lab": name, "models": len(found), "downloads": sum(m.get("downloads") or 0 for m in found)})
+    if sum(r["downloads"] for r in out) <= 0:
+        raise ValueError("no downloads reported")
+    return {"date": date.today().isoformat(), "labs": out}
+
+
+def fetch_hf_robots(saved: object) -> object:
+    """Robot-learning models published each month with LeRobot. Only months still changing are counted again."""
+    months: dict[str, int] = dict(saved) if isinstance(saved, dict) else {}
+    since = sorted(months)[-2] if len(months) > 2 else "0000"
+    fresh: dict[str, int] = {}
+    url: str | None = f"{HF}?filter=lerobot&sort=createdAt&direction=-1&limit=1000&expand[]=createdAt"
+    while url:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=90) as resp:
+            page = json.loads(resp.read())
+            link = re.search(r'<([^>]+)>;\s*rel="next"', resp.headers.get("Link") or "")
+        stamps = [m["createdAt"][:7] for m in page]
+        for m in stamps:
+            if m >= since:
+                fresh[m] = fresh.get(m, 0) + 1
+        url = link[1] if link and stamps and stamps[-1] >= since else None
+    if not fresh:
+        raise ValueError("no LeRobot models found")
+    return dict(sorted({**{m: n for m, n in months.items() if m < since}, **fresh}.items()))
 
 
 def fetch_owid_storage(_: object) -> object:
@@ -273,7 +353,7 @@ FETCHERS: dict[str, Callable[[object], object]] = {
     "epoch_dc": fetch_epoch_dc, "epoch_chips": fetch_epoch_chips, "epoch_hardware": fetch_epoch_hardware,
     "epoch_models": fetch_epoch_models, "epoch_bench": fetch_epoch_bench, "epoch_companies": fetch_epoch_companies,
     "epoch_owners": fetch_epoch_owners, "epoch_users": fetch_epoch_users, "epoch_components": fetch_epoch_components,
-    "epoch_imports": fetch_epoch_imports, "aei": fetch_aei, "yc": fetch_yc, "npm": fetch_npm, "owid_invest": fetch_owid_invest,
+    "epoch_imports": fetch_epoch_imports, "epoch_clusters": fetch_epoch_clusters, "hf_open": fetch_hf_open, "hf_robots": fetch_hf_robots, "aei": fetch_aei, "yc": fetch_yc, "npm": fetch_npm, "owid_invest": fetch_owid_invest,
     "owid_energy": fetch_owid_energy, "owid_storage": fetch_owid_storage, "bls_ppi": fetch_bls_ppi, "peeringdb": fetch_peeringdb,
 }
 

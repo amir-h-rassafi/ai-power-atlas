@@ -2,7 +2,7 @@
 import { el } from './chart';
 import type { Scene, Sight } from '../map';
 
-export interface Stop { place: string; big: string; tone: string; title: string; text: string; sight: Sight; scene: Scene;
+export interface Stop { place: string; big: string; tone: string; title: string; text: string; source?: { name: string; url: string }; sight: Sight; scene: Scene;
   /** What the map measures at this stop, and any marks and source line its legend needs. */
   metric: 'adoption' | 'chips' | 'mw' | 'twh'; dots?: string[]; note?: string }
 const KEY = 'atlas-tour';
@@ -39,7 +39,7 @@ export function createTour(stops: Stop[], show: (s: Stop) => void, home: (bare: 
     const s = stops[i];
     const big = el('strong', {}, s.big);
     box.style.setProperty('--tone', `var(${s.tone})`);
-    fill(el('p', { class: 'tour-place' }, `${i + 1} of ${stops.length}: ${s.place}`), big, el('h2', {}, s.title), el('p', {}, s.text),
+    fill(el('p', { class: 'tour-place' }, `${i + 1} of ${stops.length}: ${s.place}`), big, el('h2', {}, s.title), el('p', {}, s.text, ...(s.source ? [' ', el('a', { href: s.source.url }, s.source.name)] : [])),
       el('div', { class: 'tour-bar', 'aria-hidden': 'true' }, ...stops.map((_, n) => el('i', { class: n <= i ? 'on' : '' }))),
       el('div', { class: 'tour-foot' }, button('Skip', 'quiet', close), ...(i ? [button('Back', 'quiet', () => go(i - 1))] : []), button(i === stops.length - 1 ? 'Finish' : 'Next', 'solid', () => go(i + 1))));
     show(s);

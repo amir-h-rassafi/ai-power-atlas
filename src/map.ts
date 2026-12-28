@@ -7,8 +7,10 @@ import { toneOf } from './regions';
 
 export type LngLat = [number, number];
 export type Country = Feature<Polygon | MultiPolygon, { iso3: string; name: string; [k: string]: unknown }>;
-export type Shape = 'disc' | 'square' | 'ring' | 'news';
-export interface Mark { at: LngLat; r: number; shape: Shape; name: string; lines: [string, string][]; faint?: boolean; pick?: () => void }
+export type Shape = 'disc' | 'square' | 'ring' | 'news' | 'wedge';
+export interface Mark { at: LngLat; r: number; shape: Shape; name: string; lines: [string, string][]; faint?: boolean;
+  /** Size a moment ago, so a mark grows from there; and the announced size, drawn as a dashed outline. */
+  from?: number; plan?: number; pick?: () => void }
 export interface Call { at: LngLat; box: LngLat; big: string; text: string; href?: string; tone?: string }
 export interface Thread { from: LngLat; to: LngLat; count: number; tone: string; name: string; lines: [string, string][] }
 export interface Scene {
@@ -171,14 +173,16 @@ export function createMap(host: HTMLElement, world: Country[], onPick: (iso3: st
     }
     for (const m of scene.marks ?? []) {
       const [x, y] = at(m.at);
-      const r = m.r * grown * Math.sqrt(Math.min(k, 3));
+      const close = Math.sqrt(Math.min(k, 3));
+      const r = ((m.from ?? 0) + (m.r - (m.from ?? 0)) * grown) * close;
       ctx.globalAlpha = m.faint ? 0.3 : 1;
       ctx.beginPath();
-      if (m.shape === 'square') { ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x + r * 1.25, y); ctx.lineTo(x, y + r * 1.25); ctx.lineTo(x - r * 1.25, y); ctx.closePath(); } else ctx.arc(x, y, r, 0, 7);
-      if (m.shape === 'ring') { ctx.strokeStyle = sea; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = token('--behind'); ctx.lineWidth = 3; ctx.stroke(); } else {
-        ctx.fillStyle = token({ disc: '--cat-compute', square: '--cat-compute', news: '--cat-news' }[m.shape]);
+      if (m.shape === 'square') { ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x + r * 1.25, y); ctx.lineTo(x, y + r * 1.25); ctx.lineTo(x - r * 1.25, y); ctx.closePath(); } else if (m.shape === 'wedge') { ctx.moveTo(x, y - r); ctx.lineTo(x + r, y + r * 0.8); ctx.lineTo(x - r, y + r * 0.8); ctx.closePath(); } else ctx.arc(x, y, r, 0, 7);
+      if (m.shape === 'ring') { ctx.strokeStyle = sea; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = token('--behind'); ctx.lineWidth = 3; ctx.stroke(); } else if (r > 0) {
+        ctx.fillStyle = token({ disc: '--cat-compute', square: '--cat-compute', news: '--cat-news', wedge: '--cat-site' }[m.shape]);
         ctx.fill(); ctx.strokeStyle = sea; ctx.lineWidth = 1.3; ctx.stroke();
       }
+      if (m.plan && m.plan > m.r) { ctx.beginPath(); ctx.arc(x, y, m.plan * close, 0, 7); ctx.setLineDash([3, 3]); ctx.strokeStyle = token('--cat-compute'); ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]); }
       ctx.globalAlpha = 1;
     }
     const narrow = W < 700;
@@ -269,7 +273,7 @@ export function createMap(host: HTMLElement, world: Country[], onPick: (iso3: st
   }
 
   const under = (x: number, y: number): { mark?: Mark; thread?: Thread; iso: string | null } => {
-    const mark = [...(scene.marks ?? [])].reverse().find((m) => { const [mx, my] = at(m.at); return Math.hypot(mx - x, my - y) < Math.max(8, m.r * Math.sqrt(Math.min(k, 3)) + 2); });
+    const mark = [...(scene.marks ?? [])].reverse().find((m) => { const [mx, my] = at(m.at); return Math.hypot(mx - x, my - y) < Math.max(8, Math.max(m.r, m.plan ?? 0) * Math.sqrt(Math.min(k, 3)) + 2); });
     if (mark) return { mark, iso: null };
     const thread = (scene.threads ?? []).find((t) => {
       const { a, b, c } = bend(t, (t.count - 1) / 2);

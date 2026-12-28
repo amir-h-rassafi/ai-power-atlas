@@ -186,7 +186,6 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
             "programs": prof.get("programs", ""),
             "caveat": prof.get("caveat", ""),
             "tickers": prof.get("tickers", ""),
-            "scores": prof.get("scores", {}),
         }
         country_features.append(
             {
@@ -222,7 +221,6 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
             "programs": prof.get("programs", ""),
             "caveat": prof.get("caveat", ""),
             "tickers": prof.get("tickers", ""),
-            "scores": prof.get("scores", {}),
         }
         country_directory.append(c_props)
         seen_isos.add(iso3)

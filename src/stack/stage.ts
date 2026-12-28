@@ -3,14 +3,17 @@ import type { FeatureCollection, Point as GeoPoint } from 'geojson';
 import { createMap, middle, readWorld, type Call, type LngLat, type Mark, type Scene, type Thread } from '../map';
 import { REGIONS, toneOf } from '../regions';
 import { el, fmt } from './chart';
+import { createTime, type Period } from './time';
 import { createTour, type Stop } from './tour';
-import type { Bundle } from './types';
+import type { Bundle, Cluster } from './types';
 
-export interface Place { iso3: string; name: string; adoption: number | null; before: number | null; mw: number; sites: number; twh: number | null; chips: number | null }
+export interface Place { iso3: string; name: string; adoption: number | null; before: number | null; mw: number; sites: number; twh: number | null; twhYear: string; chips: number | null }
 interface Site { id: string; name: string; iso3: string; mw: number; owner: string; at: LngLat; kind: 'campus' | 'factory' | 'power' }
 interface NewsItem { title: string; excerpt: string; sourceName: string; sourceUrl: string; city: string; lat: number; lon: number; event_ts: string }
 type Metric = 'adoption' | 'chips' | 'mw' | 'twh';
 interface View { scene: Scene; label: string; low: string; marks: string[]; note: string }
+/** What the map measures at one moment. */
+interface Moment { period: Period; date: string; read: (iso: string) => number | null }
 export interface Stage { show(id: string): void }
 
 const EU = 'AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' ');
@@ -23,9 +26,9 @@ const disc = (mw: number): number => Math.max(2.4, Math.sqrt(mw) / 3.6);
 
 const METRICS: Record<Metric, { label: string; low: string; show: (v: number) => string; weight: (v: number) => number; note: string }> = {
   adoption: { label: 'AI use', low: 'Fewer people using AI', show: (v) => `${fmt(v)}%`, weight: (v) => v / 70, note: 'Share of working-age people using generative AI, mid 2026. Microsoft AI Economy Institute.' },
-  chips: { label: 'AI chips', low: 'Fewer AI chips', show: fmt, weight: (v) => log(v, 300, 2e7), note: 'H100-equivalents received since 2022, log scale. The European Union is counted as one. Epoch AI; figures outside the US are rough.' },
-  mw: { label: 'AI campuses', low: 'Less campus power', show: power, weight: (v) => log(v, 8, 14_000), note: 'IT power of tracked AI campuses, log scale. Epoch AI, Frontier Data Centers.' },
-  twh: { label: 'Electricity', low: 'Less electricity', show: (v) => `${fmt(v)} TWh`, weight: (v) => log(v, 3, 10_600), note: 'Electricity generated in a year, log scale. Our World in Data.' }
+  chips: { label: 'AI chips', low: 'Fewer AI chips', show: fmt, weight: (v) => log(v, 300, 2e7), note: 'H100-equivalents received since 2022, log scale. The source gives the European Union one total, not split by country, and has no figure for Taiwan. Epoch AI; figures outside the US are rough.' },
+  mw: { label: 'AI campuses', low: 'Less campus power', show: (v) => `${power(v)} of IT power`, weight: (v) => log(v, 8, 14_000), note: 'IT power of tracked AI campuses, log scale: what reaches the computers, about three quarters of what the site draws. Epoch AI, Frontier Data Centers. Triangles are the largest other known clusters outside the US and China, to mid 2025, from Epoch AI, GPU Clusters; they are not in the totals.' },
+  twh: { label: 'Electricity', low: 'Less electricity', show: (v) => `${fmt(v)} TWh`, weight: (v) => log(v, 3, 10_600), note: 'Electricity generated in a year, log scale. Countries that have not reported the latest year show an earlier one, from 2023 on. Our World in Data.' }
 };
 
 const json = async <T>(name: string): Promise<T> => {
@@ -45,24 +48,94 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
   const received = new Map((b.market?.abroad?.all ?? []).map((r) => [r.name, r.value]));
   const places = new Map<string, Place>(world.map(({ properties: p }) => [p.iso3, {
     iso3: p.iso3, name: p.name, adoption: num(p.adoption_q2_2026), before: num(p.adoption_h1_2025), mw: num(p.tracked_mw) ?? 0, sites: num(p.campus_count) ?? 0,
-    twh: b.electricity?.twh?.[p.iso3] ?? null, chips: received.get(EU.includes(p.iso3) ? 'European Union' : ALIAS[p.name] ?? p.name) ?? null
+    twh: b.electricity?.twh?.[p.iso3] ?? null, twhYear: b.electricity?.asOf?.[p.iso3] === b.electricity?.year ? '' : b.electricity?.asOf?.[p.iso3] ?? '', chips: received.get(EU.includes(p.iso3) ? 'European Union' : ALIAS[p.name] ?? p.name) ?? null
   }]));
-  const sites: Site[] = assets.features.filter((f) => f.properties.powerMw > 0 && !String(f.properties.id).startsWith('sov-')).map((f) => {
+  const listed: Site[] = assets.features.filter((f) => !String(f.properties.id).startsWith('sov-')).map((f) => {
     const id = String(f.properties.id);
-    return { id, name: f.properties.name, iso3: f.properties.iso3, mw: f.properties.powerMw, owner: f.properties.operator || 'Not disclosed', at: f.geometry.coordinates as LngLat, kind: (id.startsWith('dc-') ? 'campus' : id.startsWith('fab-') ? 'factory' : 'power') as Site['kind'] };
+    return { id, name: f.properties.name, iso3: f.properties.iso3, mw: f.properties.powerMw, owner: (f.properties.operator || 'Not disclosed').replace('SpaceXAI', 'xAI (SpaceXAI)'), at: f.geometry.coordinates as LngLat, kind: (id.startsWith('dc-') ? 'campus' : id.startsWith('fab-') ? 'factory' : 'power') as Site['kind'] };
   }).sort((x, y) => y.mw - x.mw);
+  const sites = listed.filter((s) => s.mw > 0);
   const campuses = sites.filter((s) => s.kind === 'campus');
+  /** Also the campuses that are announced but not running yet. */
+  const everyCampus = listed.filter((s) => s.kind === 'campus');
   const spot = (iso: string): LngLat => (iso === 'USA' ? [-98, 39] : middle(world.find((c) => c.properties.iso3 === iso)!));
 
   const value = (iso: string, m: Metric): number | null => { const p = places.get(iso)!; return m === 'mw' ? p.mw || null : p[m]; };
+  const none = (m: Metric): string => (m === 'mw' ? 'None tracked' : 'Not in the source');
   const by = (m: Metric): Pick<Scene, 'weight' | 'read'> => ({
     weight: (iso) => { const v = value(iso, m); return v === null ? null : METRICS[m].weight(v); },
-    read: (iso) => { const v = value(iso, m); return [[METRICS[m].label + (m === 'chips' && EU.includes(iso) ? ', whole EU' : ''), v === null ? (m === 'mw' ? 'None tracked' : 'No data') : METRICS[m].show(v)]]; }
+    read: (iso) => { const v = value(iso, m); return [[METRICS[m].label + (m === 'chips' && EU.includes(iso) ? ', whole EU' : ''), v === null ? none(m) : METRICS[m].show(v) + (m === 'twh' && places.get(iso)!.twhYear ? ` (${places.get(iso)!.twhYear})` : '')]]; }
   });
   const mark = (s: Site, faint = false): Mark => ({
     at: s.at, r: s.kind === 'campus' ? disc(s.mw) : s.kind === 'factory' ? 6 : 6.5, shape: s.kind === 'campus' ? 'disc' : s.kind === 'factory' ? 'square' : 'ring', name: s.name, faint,
-    lines: s.kind === 'factory' ? [['Type', 'Chip supply site']] : [['Owner', s.owner], ['Power', power(s.mw)]]
+    lines: s.kind === 'factory' ? [['Type', 'Chip supply site']] : [['Owner', s.owner], ['IT power', power(s.mw)]]
   });
+  // Known clusters outside the US and China, so countries without a tracked campus are not shown as empty.
+  const known = new Map<string, Cluster[]>();
+  for (const c of b.clusters ?? []) known.set(c.iso3, [...(known.get(c.iso3) ?? []), c]);
+  const wedges: Mark[] = (b.clusters ?? []).filter((c) => c.lat !== null || places.has(c.iso3)).map((c) => ({
+    at: c.lat !== null ? [c.lon!, c.lat] : spot(c.iso3), r: 5, shape: 'wedge', name: c.name,
+    lines: [['Owner', c.owner || 'Not disclosed'], ['Size', `${fmt(c.h100e)} H100-equivalents`], ['Since', c.since.slice(0, 4) + (c.likely ? ', likely' : '')], ...(c.lat === null ? [['Place', 'Country only'] as [string, string]] : [])]
+  }));
+
+  const began = new Map(wedges.map((w) => [w, (b.clusters ?? []).find((c) => c.name === w.name)!.since]));
+
+  // Time. Each measure has its own dates, taken from its source.
+  const today = b.generatedAt.slice(0, 10);
+  const steps = new Map(Object.entries(b.campusSteps ?? {}));
+  const sized = (name: string, when: string): number => { let v = 0; for (const [d, mw] of steps.get(name) ?? []) { if (d > when) break; v = mw; } return v; };
+  const moments: Record<Metric, Moment[]> = {
+    adoption: ([['adoption_h1_2025', 'Early 2025'], ['adoption_h2_2025', 'Late 2025'], ['adoption_q1_2026', 'Q1 2026'], ['adoption_q2_2026', 'Q2 2026']] as const).map(([key, label]) => {
+      const col = new Map(world.map(({ properties: p }) => [p.iso3, num(p[key])]));
+      return { period: { label }, date: key, read: (iso) => col.get(iso) ?? null };
+    }),
+    chips: [{ period: { label: b.market?.abroad?.asOf ?? 'Latest' }, date: '', read: (iso) => places.get(iso)!.chips }],
+    twh: Object.entries(b.electricity?.history ?? {}).map(([year, col], i, all) => ({ period: { label: year }, date: year, read: (iso) => (i === all.length - 1 ? places.get(iso)!.twh : col[iso] ?? null) })),
+    mw: []
+  };
+  const ends = ['03-31', '06-30', '09-30', '12-31'];
+  const year = +today.slice(0, 4);
+  const quarters = Array.from({ length: (year - 2022) * 4 }, (_, i) => ({ date: `${2023 + Math.floor(i / 4)}-${ends[i % 4]}`, label: `Q${(i % 4) + 1} ${2023 + Math.floor(i / 4)}` })).filter((q) => q.date < today);
+  const last = [...steps.values()].flat().reduce((d, [x]) => (x > d ? x : d), today);
+  const years = Array.from({ length: Math.max(0, +last.slice(0, 4) - year) }, (_, i) => ({ date: `${year + 1 + i}-12-31`, label: `End of ${year + 1 + i}`, planned: true }));
+  if (steps.size) moments.mw = [...quarters, { date: today, label: 'Today' }, ...years].map((q) => {
+    const sums = new Map<string, number>();
+    for (const s of everyCampus) sums.set(s.iso3, (sums.get(s.iso3) ?? 0) + sized(s.name, q.date));
+    return { period: { label: q.label, planned: 'planned' in q }, date: q.date, read: (iso) => sums.get(iso) || null };
+  });
+  const latest = (m: Metric): number => Math.max(0, m === 'mw' ? moments.mw.findIndex((x) => x.date === today) : moments[m].length - 1);
+  const when: Record<Metric, number> = { adoption: latest('adoption'), chips: 0, mw: latest('mw'), twh: latest('twh') };
+  let before = '';
+  const share = (part: number | null, whole: number): string => `${Math.round(((part ?? 0) / whole) * 100)}%`;
+  /** One sentence that reads the map at this moment. */
+  const readout = (m: Metric, x: Moment): string => {
+    const col = [...places.keys()].map((iso) => [iso, x.read(iso)] as const).filter((r): r is readonly [string, number] => r[1] !== null);
+    if (m === 'chips') return 'The source gives one running total since 2022 and no earlier figures by country, so there is nothing to play here. The Chips page shows owners by quarter.';
+    if (m === 'mw') {
+      const total = everyCampus.reduce((t, s) => t + sized(s.name, x.date), 0);
+      const text = `${everyCampus.filter((s) => sized(s.name, x.date) > 0).length} campuses, ${power(total)} of IT power, ${share(x.read('USA'), total)} in the US.`;
+      return x.period.planned ? `${text} Dashed rings are announced sizes. Later years look flat because few projects are announced that far ahead, not because building stops.` : `${text} Early growth partly reflects which sites are tracked.`;
+    }
+    if (m === 'twh') { const total = b.electricity.world[x.date]; return `World output ${total.toLocaleString('en-US', { maximumFractionDigits: 0 })} TWh. China made ${share(x.read('CHN'), total)}, the US ${share(x.read('USA'), total)}.`; }
+    const top = col.sort((p, q) => q[1] - p[1])[0];
+    return `${places.get(top[0])!.name} leads at ${fmt(top[1])}%. US ${fmt(x.read('USA') ?? 0)}%, China ${fmt(x.read('CHN') ?? 0)}%.`;
+  };
+  const atMoment = (m: Metric): Scene => {
+    const x = moments[m][when[m]];
+    if (!x) return { ...by(m), marks: m === 'mw' ? [...wedges, ...campuses.map((s) => mark(s))] : [] };
+    const past = before;
+    const marks = m !== 'mw' ? [] : [...wedges.filter((w) => (began.get(w) ?? '') <= x.date).map((w) => ({ ...w, from: past ? w.r : 0 })),
+      ...everyCampus.flatMap((s): Mark[] => {
+        const [size, real, old] = [sized(s.name, x.date), x.period.planned ? sized(s.name, today) : sized(s.name, x.date), past ? sized(s.name, past < today ? past : today) : 0];
+        if (!size) return [];
+        return [{ ...mark(s), r: real ? disc(real) : 0, from: old ? disc(old) : 0, ...(x.period.planned && size > real ? { plan: disc(size) } : {}),
+          lines: [['Owner', s.owner], ['IT power', x.period.planned ? `${real ? power(real) : 'none'} now, ${power(size)} announced` : power(size)]] }];
+      })];
+    before = m === 'mw' ? x.date : '';
+    const late = m === 'twh' && when.twh === latest('twh');
+    return { marks, weight: (iso) => { const v = x.read(iso); return v === null ? null : METRICS[m].weight(v); },
+      read: (iso) => late || m === 'chips' ? by(m).read!(iso) : [[METRICS[m].label, x.read(iso) === null ? (m === 'mw' ? 'None tracked' : 'Not in the source') : METRICS[m].show(x.read(iso)!)], ['Date', x.period.label + (x.period.planned ? ', announced' : '')]] };
+  };
   const split = (name: string, who: 'us' | 'china'): string => `${Math.round(b.market.powers.rows.find((r) => r.name === name)![who])}%`;
   const grip = (name: string): [string, string] => { const s = b.control.find((c) => c.name === name)!.shares[0]; return [s[0], `${Math.round(s[1])}%`]; };
   const used = (name: string): string => { const s = b.market.squeeze.series.find((x) => x.name.startsWith(name))!; return `${Math.round(s.points[s.points.length - 1][1])}%`; };
@@ -80,16 +153,16 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
       const [tsmc, fab] = grip('Contract chipmaking');
       const [hynix, hbm] = grip('High-bandwidth memory');
       return {
-        scene: { ...by('chips'), marks: campuses.map((s) => mark(s)), calls: [
+        scene: { ...by('chips'), marks: [...wedges, ...campuses.map((s) => mark(s))], calls: [
           { at: [-98, 39], box: [-164, 33], big: split('AI campus power', 'us'), text: 'of AI campus power is in the US', href: '#powers', tone: '--us' },
           { at: [5.4, 51.4], box: [-60, 44], big: euv, text: `of the machines that print advanced chips: ${asml}`, href: '#chips', tone: '--europe' },
           { at: [104, 35], box: [56, -8], big: split('Electricity', 'china'), text: 'of world electricity is made in China', href: '#powers', tone: '--china' },
           { at: [127.4, 36.6], box: MEM, big: hbm, text: `of the fastest memory: ${hynix}`, href: '#blockers', tone: '--asia' },
           { at: TAIWAN, box: CHIP, big: fab, text: `of contract chipmaking: ${tsmc}`, href: '#chips', tone: '--asia' }] },
-        label: 'World map of AI chips received, with AI campuses and the places that hold the most leverage', low: METRICS.chips.low, marks: ['disc'], note: METRICS.chips.note
+        label: 'World map of AI chips received, with AI campuses and the places that hold the most leverage', low: METRICS.chips.low, marks: ['disc', 'wedge'], note: `${METRICS.chips.note} Triangles are the largest known clusters outside the US and China, to mid 2025.`
       };
     },
-    powers: () => ({ scene: { ...by(metric), marks: metric === 'mw' ? campuses.map((s) => mark(s)) : [] }, label: `World map of ${METRICS[metric].label}`, low: METRICS[metric].low, marks: metric === 'mw' ? ['disc'] : [], note: METRICS[metric].note }),
+    powers: () => ({ scene: atMoment(metric), label: `World map of ${METRICS[metric].label}, ${moments[metric][when[metric]]?.period.label ?? 'latest'}`, low: METRICS[metric].low, marks: metric === 'mw' ? ['disc', ...(moments.mw[when.mw]?.period.planned ? ['plan'] : []), 'wedge'] : [], note: METRICS[metric].note }),
     blockers: () => ({
       scene: { ...by('twh'), marks: sites.filter((s) => s.kind !== 'campus').map((s) => mark(s)), calls: [
         { at: [127.4, 36.6], box: MEM, big: used('High-bandwidth'), text: 'of the fastest memory goes to four chip designers', href: '#squeeze', tone: '--asia' },
@@ -118,6 +191,15 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
       return { scene: { weight: (iso) => { const v = rising(places.get(iso)!); return v === null ? null : Math.max(0.02, v / 14); }, read: (iso) => { const v = rising(places.get(iso)!); return [['Gain since early 2025', v === null ? 'No data' : `${v > 0 ? '+' : ''}${fmt(v)} points`]]; },
         calls: top.slice(0, 3).map((p) => callout(p.iso3, `+${fmt(rising(p)!)}`, `points of AI use gained in ${p.iso3 === 'ARE' ? 'the UAE' : p.name}`)) },
       label: 'World map of where AI use is growing fastest', low: 'Slower growth in AI use', marks: [], note: 'Percentage points gained in the share of people using AI, early 2025 to mid 2026. Microsoft AI Economy Institute.' };
+    },
+    robots: () => {
+      const got = new Map(b.robots.installs.map(([iso, , v]) => [iso, v]));
+      const call = (iso: string, text: string): Call => callout(iso, fmt(got.get(iso)!), text);
+      return { scene: { weight: (iso) => { const v = got.get(iso); return v ? log(v, 2000, 400_000) : null; },
+        read: (iso) => [['New factory robots', got.has(iso) ? got.get(iso)!.toLocaleString('en-US') : 'Not published openly']],
+        marks: b.robots.hubs.map((h) => ({ at: [h.lon, h.lat], r: 6, shape: 'square', name: h.who, lines: [['Makes', h.kind], ['Place', h.place]] })),
+        calls: [call('CHN', `factory robots installed in China in ${b.robots.year}`), call('USA', 'installed in the US'), call('KOR', 'in South Korea, first in robots per worker')] },
+      label: 'World map of new factory robots, with places where robots are made', low: 'Fewer new robots', marks: ['maker'], note: `Factory robots installed in ${b.robots.year}, log scale, for the ${got.size} countries whose figures are published openly. International Federation of Robotics. Robot makers are a curated selection.` };
     },
     layers: () => ({ scene: { ...by('twh'), marks: sites.map((s) => mark(s)) }, label: 'World map of electricity, AI campuses, chip supply sites and power sites', low: METRICS.twh.low, marks: ['disc', 'square', 'ring'], note: `${METRICS.twh.note} Campuses: Epoch AI. Supply and power sites are a curated selection.` }),
     gigawatt: () => {
@@ -170,10 +252,11 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
     const row = (m: Metric, extra = ''): HTMLElement => {
       const v = value(iso, m);
       const eu = m === 'chips' && EU.includes(iso);
-      return el('div', {}, el('dt', {}, METRICS[m].label + (eu ? ', whole EU' : '')), el('dd', {}, v === null ? (m === 'mw' ? 'None tracked' : 'No data') : METRICS[m].show(v)), ...(v === null || eu ? [] : [el('dd', { class: 'note' }, extra + rank(m))]));
+      return el('div', {}, el('dt', {}, METRICS[m].label + (eu ? ', whole EU' : '')), el('dd', {}, v === null ? none(m) : METRICS[m].show(v)), ...(eu && v !== null ? [el('dd', { class: 'note' }, 'One total for all 27 members; the source does not split it by country')] : v === null ? [] : [el('dd', { class: 'note' }, extra + rank(m))]));
     };
     panel.replaceChildren(el('header', {}, el('h2', {}, p.name), shut), el('dl', {},
-      row('adoption', p.before === null ? '' : `from ${fmt(p.before)}% in early 2025, `), row('chips'), row('mw', `${p.sites} ${p.sites === 1 ? 'campus' : 'campuses'}, `), row('twh')));
+      row('adoption', p.before === null ? '' : `from ${fmt(p.before)}% in early 2025, `), row('chips'), row('mw', `${p.sites} ${p.sites === 1 ? 'campus' : 'campuses'}, `), row('twh', p.twhYear ? `${p.twhYear} figure, ` : ''),
+      ...(known.has(iso) ? [el('div', {}, el('dt', {}, 'Other known clusters'), el('dd', { class: 'note' }, known.get(iso)!.map((c) => `${c.name} (${fmt(c.h100e)} H100-equivalents)`).join('; '), '. To mid 2025.'))] : [])));
   };
   const map = createMap($('world'), world, choose);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) choose(null); });
@@ -188,12 +271,12 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
 
   let metric: Metric = 'adoption';
   let current = 'overview';
-  const MARKS: Record<string, string> = { disc: 'AI campus, by size', square: 'Chip supply site', ring: 'Power site', news: 'News', thread: 'Chips on the move' };
+  const MARKS: Record<string, string> = { disc: 'AI campus, by size', square: 'Chip supply site', ring: 'Power site', news: 'News', wedge: 'Other known cluster', plan: 'Announced size', maker: 'Robot maker', thread: 'Chips on the move' };
   const swatch = (cls: string, tone: string, text: string): HTMLElement => el('span', {}, el('i', { class: cls, style: `--tone:var(${tone})` }), text);
   const legend = (v: Pick<View, 'low' | 'marks' | 'note'>): void => {
     $('key').replaceChildren(...REGIONS.map(([tone, name]) => swatch('', tone, name)),
       ...(v.low ? [el('span', { class: 'steps' }, el('span', {}, v.low), ...[1, 2, 3, 4, 5].map((n) => el('i', { class: `weave-${n}` })), el('span', {}, 'More'))] : []),
-      ...v.marks.map((m) => swatch(m, '--lead', MARKS[m])));
+      ...v.marks.map((m) => swatch(m === 'maker' ? 'square' : m, '--lead', MARKS[m])));
     $('map-note').textContent = v.note;
     $('stage-foot').hidden = false;
   };
@@ -203,11 +286,15 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
     try { v = views[current](); } catch (err) { console.error(err); v = { scene: by('adoption'), label: 'World map of AI use', low: METRICS.adoption.low, marks: [], note: METRICS.adoption.note }; }
     map.show(v.scene, `${v.label}. Search for a country to read its figures.`, still);
     legend(v);
+    clock.hidden = current !== 'powers' || !moments[metric].length;
+    if (!clock.hidden) time.set({ periods: moments[metric].map((x) => x.period), at: when[metric], latest: latest(metric), note: readout(metric, moments[metric][when[metric]]) });
   };
+  const clock = $('time');
+  const time = createTime(clock, 'Date shown on the map', (i) => { when[metric] = i; render(); });
   const seg = $('metrics');
   for (const key of Object.keys(METRICS) as Metric[]) {
     const button = el('button', { type: 'button', 'aria-pressed': String(key === metric) }, METRICS[key].label);
-    button.addEventListener('click', () => { metric = key; seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === button))); render(); });
+    button.addEventListener('click', () => { time.stop(); before = ''; metric = key; seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === button))); render(); });
     seg.append(button);
   }
   $('sim-gw').addEventListener('input', () => { if (current === 'gigawatt') render(true); });
@@ -228,7 +315,7 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
       const top = all.filter((p) => p.adoption !== null).sort((x, y) => y.adoption! - x.adoption!);
       const [first, us] = [top[0], places.get('USA')!];
       const name = first.iso3 === 'ARE' ? 'the UAE' : first.name;
-      return { place: first.name, big: `${fmt(first.adoption!)}%`, tone: toneOf(first.iso3), title: 'But someone else uses it most', text: `${fmt(first.adoption!)}% of working-age people in ${name} use AI. In the US it is ${fmt(us.adoption!)}%, only no. ${top.indexOf(us) + 1} in the world.`, sight: { at: spot(first.iso3), zoom: 4 }, metric: 'adoption', scene: only('adoption', [first.iso3]) };
+      return { place: first.name, big: `${fmt(first.adoption!)}%`, tone: toneOf(first.iso3), title: 'But someone else uses it most', source: { name: 'Source: Microsoft', url: b.sources.find((s) => s.id === 'microsoft')?.url ?? '#how' }, text: `Microsoft estimates that ${fmt(first.adoption!)}% of working-age people in ${name} use AI. In the US it is ${fmt(us.adoption!)}%, only no. ${top.indexOf(us) + 1} in the world.`, sight: { at: spot(first.iso3), zoom: 4 }, metric: 'adoption', scene: only('adoption', [first.iso3]) };
     })
   ];
   const tour = createTour(stops, (s) => { panel.hidden = true; map.pick(null); const m = METRICS[s.metric]; legend({ low: m.low, marks: s.dots ?? [], note: s.note ?? m.note }); map.show(s.scene, s.title, false, s.sight); }, (bare) => { const v = views[current](); legend(v); map.show(bare ? { ...v.scene, calls: [] } : v.scene, v.label, false, { at: null, zoom: 1 }); });
@@ -243,6 +330,7 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
         // The page can be drawn again without the reader moving (a theme change, late data). Only a real move ends the tour.
         if (id !== current) tour.close();
         else if (tour.running()) return;
+        time.stop(); before = '';
         current = id; choose(null); seg.hidden = id !== 'powers'; render();
         if (waiting) { waiting = false; setTimeout(tour.start); } else if (id === 'overview') tour.welcome();
       }
