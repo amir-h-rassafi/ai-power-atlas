@@ -1,0 +1,53 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Scrape Daily Shifts", "Scrape Weekly Baseline Datasets", "Rebuild AI Stack"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy-worker:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Test the data and pipeline
+        run: python3 -m unittest discover tests
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Deploy Worker with Wrangler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" ]]; then
+            {
+              echo "### Cloudflare Worker deploy skipped (no \`CLOUDFLARE_API_TOKEN\` secret)"
+              echo "Live data routes (\`/data/*\`, \`/feed.xml\`, \`/llms.txt\`) still update automatically every 10 minutes directly from \`main\`."
+              echo "Add \`CLOUDFLARE_API_TOKEN\` (and optionally \`CLOUDFLARE_ACCOUNT_ID\`) in repository Actions secrets to auto-redeploy Worker code & bundled static assets."
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx --yes wrangler@4 deploy

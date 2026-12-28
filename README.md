@@ -8,9 +8,11 @@ Two views of the AI build-out, rebuilt from open data:
 
 ## Live Observatory
 
-- **The atlas, every finding on one map:** <https://amir-h-rassafi.github.io/ai-power-atlas/>
+- **Cloudflare Worker (auto-updating edge mirror):** <https://ai-power-atlas.amir-rassafi.workers.dev/>
+- **Worker Health & Freshness API:** <https://ai-power-atlas.amir-rassafi.workers.dev/api/health>
+- **The atlas, every finding on one map (GitHub Pages):** <https://amir-h-rassafi.github.io/ai-power-atlas/>
 - **Site explorer, with timeline and country profiles:** <https://amir-h-rassafi.github.io/ai-power-atlas/atlas.html>
-- **RSS 2.0 Feed:** <https://amir-h-rassafi.github.io/ai-power-atlas/feed.xml>
+- **RSS 2.0 Feed:** <https://ai-power-atlas.amir-rassafi.workers.dev/feed.xml> (also at <https://amir-h-rassafi.github.io/ai-power-atlas/feed.xml>)
 
 ## Features
 
@@ -18,7 +20,8 @@ Two views of the AI build-out, rebuilt from open data:
 - **Physical Compute & Energy Infrastructure:** 101 real tracked AI data centers from Epoch AI (`CC BY 4.0`) + curated nuclear, foundry, HBM/EUV lithography, and sovereign mega-cluster anchors sized by power capacity.
 - **5 Power Drivers × Cited Briefings:** Filter the globe across `Compute & Infra`, `Energy & Grid`, `Model & Research`, `Strategic Policy`, and `Trending Use Cases` with primary-source links.
 - **Machine-Readable Outputs (`~/feed.xml`, `~/llms.txt`, GeoJSON/JSON):** Publishes `public/feed.xml` (RSS 2.0) for downstream readers like *Frontier AI Feed Reader*, alongside `public/data/atlas.json`, `countries.geojson`, and `assets.geojson`.
-- **Automated Updates:** Scheduled GitHub Actions pipelines scrape RSS + Federal Register every 6 hours and re-sync Microsoft Diffusion + Epoch AI datasets weekly into immutable point-in-time (`data/history/YYYY-MM-DD.json`) snapshots.
+- **Automated Updates:** Scheduled GitHub Actions pipelines scrape RSS + Federal Register every 6 hours, rebuild the stack bundle daily, and re-sync Microsoft Diffusion + Epoch AI datasets weekly into immutable point-in-time (`data/history/YYYY-MM-DD.json`) snapshots.
+- **Cloudflare Worker Edge Proxy:** `worker/index.ts` serves static UI assets at the Cloudflare edge while fetching live `/data/*`, `/feed.xml`, and `/llms.txt` directly from `main` (10-minute edge cache with automatic fallback to bundled assets). Add `CLOUDFLARE_API_TOKEN` in GitHub Secrets to also auto-redeploy Worker code & bundled assets via `.github/workflows/deploy-worker.yml`.
 
 ## Quick Start
 

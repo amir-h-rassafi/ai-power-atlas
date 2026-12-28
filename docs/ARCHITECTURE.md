@@ -6,7 +6,7 @@ It is completely separate from [`frontier-rss-reader`](https://github.com/amir-h
 
 ## How it fits together
 
-There is no server. GitHub Actions fetches data on a schedule and commits it; every commit to `main` or finished data job rebuilds the site on GitHub Pages. Everything needed is in this repository, and no secrets or API keys are used.
+There is no backend database. GitHub Actions fetches data on a schedule and commits it; every commit to `main` or finished data job rebuilds the site on GitHub Pages, while the Cloudflare Worker (`wrangler.jsonc`, `worker/index.ts`) serves the built UI at the edge and proxies live `/data/*`, `/feed.xml`, and `/llms.txt` directly from `main` (with a 10-minute edge cache and bundled-asset fallback). No runtime secrets are needed for data updates (`CLOUDFLARE_API_TOKEN` is optional in GitHub Secrets for automated Worker redeployments).
 
 ```mermaid
 flowchart LR
@@ -54,6 +54,7 @@ flowchart LR
 | `data/history/`, `data/stack/history/` | Daily snapshots | data jobs |
 | `public/data/`, `public/feed.xml`, `public/llms.txt` | What the site and other programs read | data jobs |
 | `src/`, `*.html` | The site; shared design kit in `src/kit.css` and `src/kit.ts` | people |
+| `wrangler.jsonc`, `worker/index.ts` | Cloudflare Worker edge router serving static assets + auto-refreshing data routes (`/data/*`, `/feed.xml`, `/llms.txt`, `/api/health`) | people |
 | `tests/` | Pipeline checks, run before each data commit and each deploy | people |
 
 ### When a source breaks
@@ -85,6 +86,7 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 | `.github/workflows/scrape-weekly.yml` | Sundays `03:00 UTC` (`0 3 * * 0`) | `python3 scripts/run_pipeline.py --mode full` | Full re-sync of Microsoft AI Diffusion CSV, Epoch AI `data_centers.zip`, baseline assets, GeoJSON join, and events |
 | `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | The 18 stack sources, `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
 | `.github/workflows/deploy-pages.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
+| `.github/workflows/deploy-worker.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build && wrangler deploy` | Builds `dist/` and deploys Cloudflare Worker + bundled static assets when `CLOUDFLARE_API_TOKEN` is configured |
 
 ## Data Sources & Licensing Attribution
 
