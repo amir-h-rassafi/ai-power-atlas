@@ -2,7 +2,7 @@
 
 > Interactive 3D Earth observatory tracking global AI adoption (%), compute campuses, energy infrastructure, model research, and sovereign policy.
 
-Snapshot as_of_ts: 2026-12-28T17:17:04.135678+00:00
+Snapshot as_of_ts: 2026-12-28T21:49:23.420606+00:00
 Countries with GenAI adoption telemetry: 147
 Epoch AI tracked campuses: 101 (16488.5 MW)
 Recent cited events: 85
