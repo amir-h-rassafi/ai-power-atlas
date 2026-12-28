@@ -1,5 +1,5 @@
 {
-  "as_of_ts": "2026-12-27T17:02:12.745940+00:00",
+  "as_of_ts": "2026-12-28T15:52:29.567479+00:00",
   "quarters": [
     {
       "key": "h1_2025",
@@ -265,7 +265,7 @@
       "adoption_delta": 14.7,
       "tracked_mw": 0.0,
       "campus_count": 0,
-      "recent_events": 1,
+      "recent_events": 0,
       "bottleneck": "Power & Geopolitical Risk",
       "programs": "Yongin Semiconductor Mega-Cluster, SK Hynix / Samsung HBM3E-HBM4 Leadership (+14.7pp YoY adoption jump)",
       "caveat": "Rapidly climbing population adoption (40.6%, up +14.7pp YoY) + dominant HBM memory hub.",
@@ -341,7 +341,7 @@
       "adoption_delta": 6.7,
       "tracked_mw": 13552.3,
       "campus_count": 79,
-      "recent_events": 58,
+      "recent_events": 62,
       "bottleneck": "Power-Gated",
       "programs": "Stargate Texas/US, CHIPS Act Fabs, DOE Grid & Nuclear Restarts, BIS Export Controls",
       "caveat": null,
@@ -387,7 +387,7 @@
       "adoption_delta": 2.1,
       "tracked_mw": 1098.4,
       "campus_count": 7,
-      "recent_events": 6,
+      "recent_events": 4,
       "bottleneck": "Chip-Gated",
       "programs": "East Data West Compute Hubs, Fast 3-6m Grid Permitting, Domestic Open-Weight MoE Ecosystem",
       "caveat": "External web telemetry (17.5%) significantly undercounts domestic mobile/WeChat/Baidu/Qwen usage.",
@@ -629,7 +629,7 @@
       "adoption_delta": 6.7,
       "tracked_mw": 13552.3,
       "campus_count": 79,
-      "recent_events": 58,
+      "recent_events": 62,
       "bottleneck": "Power-Gated",
       "programs": "Stargate Texas/US, CHIPS Act Fabs, DOE Grid & Nuclear Restarts, BIS Export Controls",
       "caveat": null,
@@ -2013,7 +2013,7 @@
       "adoption_delta": 14.7,
       "tracked_mw": 0.0,
       "campus_count": 0,
-      "recent_events": 1,
+      "recent_events": 0,
       "bottleneck": "Power & Geopolitical Risk",
       "programs": "Yongin Semiconductor Mega-Cluster, SK Hynix / Samsung HBM3E-HBM4 Leadership (+14.7pp YoY adoption jump)",
       "caveat": "Rapidly climbing population adoption (40.6%, up +14.7pp YoY) + dominant HBM memory hub.",
@@ -2672,7 +2672,7 @@
       "adoption_delta": 2.1,
       "tracked_mw": 1098.4,
       "campus_count": 7,
-      "recent_events": 6,
+      "recent_events": 4,
       "bottleneck": "Chip-Gated",
       "programs": "East Data West Compute Hubs, Fast 3-6m Grid Permitting, Domestic Open-Weight MoE Ecosystem",
       "caveat": "External web telemetry (17.5%) significantly undercounts domestic mobile/WeChat/Baidu/Qwen usage.",
@@ -2991,7 +2991,7 @@
       "adoption_delta": 7.7,
       "tracked_mw": 0.0,
       "campus_count": 0,
-      "recent_events": 1,
+      "recent_events": 0,
       "bottleneck": "Export-License Gated",
       "programs": "PIF HUMAIN Sovereign AI, Multi-GW Clean Energy + Gas Compute Corridors",
       "caveat": null,
@@ -3211,8 +3211,8 @@
       "city": "Mountain View, US",
       "lat": 37.4695,
       "lon": -122.0149,
-      "event_ts": "2026-12-27T17:02:13.308735+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029885+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-7597da8102",
@@ -3226,8 +3226,8 @@
       "city": "Mountain View, US",
       "lat": 37.4206,
       "lon": -122.0102,
-      "event_ts": "2026-12-27T17:02:13.308623+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029803+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-8e10f9bd78",
@@ -3241,8 +3241,8 @@
       "city": "Mountain View, US",
       "lat": 37.4874,
       "lon": -122.0403,
-      "event_ts": "2026-12-27T17:02:13.308493+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029706+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-4d21352172",
@@ -3256,8 +3256,8 @@
       "city": "Mountain View, US",
       "lat": 37.3528,
       "lon": -122.0827,
-      "event_ts": "2026-12-27T17:02:13.308332+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029582+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-2c8b162219",
@@ -3271,8 +3271,8 @@
       "city": "Mountain View, US",
       "lat": 37.5015,
       "lon": -122.0902,
-      "event_ts": "2026-12-27T17:02:13.308167+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029464+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-61961e3651",
@@ -3286,8 +3286,8 @@
       "city": "Mountain View, US",
       "lat": 37.3688,
       "lon": -122.1646,
-      "event_ts": "2026-12-27T17:02:13.308025+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029373+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-cc6d3e1dfc",
@@ -3301,8 +3301,8 @@
       "city": "Mountain View, US",
       "lat": 37.5232,
       "lon": -122.029,
-      "event_ts": "2026-12-27T17:02:13.307929+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029257+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-f5b26058b0",
@@ -3316,8 +3316,8 @@
       "city": "Mountain View, US",
       "lat": 37.3839,
       "lon": -122.0836,
-      "event_ts": "2026-12-27T17:02:13.307816+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.029146+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-68f78e4441",
@@ -3331,8 +3331,8 @@
       "city": "Mountain View, US",
       "lat": 37.5175,
       "lon": -122.1392,
-      "event_ts": "2026-12-27T17:02:13.307659+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.028994+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-659b5fc027",
@@ -3346,8 +3346,8 @@
       "city": "Mountain View, US",
       "lat": 37.4874,
       "lon": -122.1194,
-      "event_ts": "2026-12-27T17:02:13.307544+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.028882+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-03c64c58fb",
@@ -3361,8 +3361,8 @@
       "city": "Mountain View, US",
       "lat": 37.3895,
       "lon": -121.9839,
-      "event_ts": "2026-12-27T17:02:13.307405+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.028749+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-0309ae1067",
@@ -3376,8 +3376,38 @@
       "city": "Mountain View, US",
       "lat": 37.4084,
       "lon": -121.9848,
-      "event_ts": "2026-12-27T17:02:13.307162+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:30.028513+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-ea5cd8a241",
+      "title": "Fuel loading under way for Sanmen 3",
+      "excerpt": "The process of loading fuel into unit 3 at the Sanmen nuclear power plant in China's Zhejiang province began at 15:10 on 18 December, the power plant company has announced.",
+      "sourceName": "World Nuclear News",
+      "sourceUrl": "https://www.world-nuclear-news.org/articles/fuel-loading-under-way-for-sanmen-3",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "CHN",
+      "city": "Beijing / Hangzhou",
+      "lat": 39.9498,
+      "lon": 116.3674,
+      "event_ts": "2026-12-28T15:52:29.919492+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-d71d907954",
+      "title": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+      "excerpt": "Amazon, Vistra and X-energy have signed commercial agreements on a proposed project for the construction of 12 Xe-100 advanced small modular reactors, alongside a 20-year\u2026",
+      "sourceName": "World Nuclear News",
+      "sourceUrl": "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "USA",
+      "city": "US East / PJM",
+      "lat": 38.7891,
+      "lon": -76.9498,
+      "event_ts": "2026-12-28T15:52:29.919366+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-c84186a4f5",
@@ -3391,8 +3421,8 @@
       "city": "Paris, France",
       "lat": 48.8382,
       "lon": 2.3997,
-      "event_ts": "2026-12-27T17:02:13.216124+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.919177+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-34bc9ded61",
@@ -3406,8 +3436,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.4768,
       "lon": -0.1716,
-      "event_ts": "2026-12-27T17:02:13.215978+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.919050+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-b53ad9e2b8",
@@ -3421,8 +3451,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.4956,
       "lon": -0.1076,
-      "event_ts": "2026-12-27T17:02:13.215813+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918869+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-1cb0481141",
@@ -3436,8 +3466,8 @@
       "city": "Beijing / Hangzhou",
       "lat": 39.7889,
       "lon": 116.4907,
-      "event_ts": "2026-12-27T17:02:13.215711+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918755+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-ed361e91c4",
@@ -3451,8 +3481,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.5568,
       "lon": -0.1057,
-      "event_ts": "2026-12-27T17:02:13.215555+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918608+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-c156e7a838",
@@ -3466,8 +3496,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.6255,
       "lon": -0.1414,
-      "event_ts": "2026-12-27T17:02:13.215398+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918478+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-6473c94356",
@@ -3481,8 +3511,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.6076,
       "lon": -0.148,
-      "event_ts": "2026-12-27T17:02:13.215275+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918364+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-a6062f3a68",
@@ -3496,8 +3526,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.5643,
       "lon": -0.0266,
-      "event_ts": "2026-12-27T17:02:13.215138+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918215+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-783c86e264",
@@ -3511,38 +3541,8 @@
       "city": "Global Nuclear Power",
       "lat": 51.5436,
       "lon": -0.2186,
-      "event_ts": "2026-12-27T17:02:13.214971+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-c4750db5a7",
-      "title": "Second reactor at China's San'ao plant connected to grid",
-      "excerpt": "Unit 2 of the San'ao nuclear power plant has begun supplying electricity to the grid for the first time, China General Nuclear announced. The landmark moment came less than\u2026",
-      "sourceName": "World Nuclear News",
-      "sourceUrl": "https://www.world-nuclear-news.org/articles/second-reactor-at-chinas-sanao-connected-to-grid",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "CHN",
-      "city": "Beijing / Hangzhou",
-      "lat": 39.8708,
-      "lon": 116.31,
-      "event_ts": "2026-12-27T17:02:13.214863+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-1da0150327",
-      "title": "Fleet Nuclear eyes 2032 deployment of demonstration unit",
-      "excerpt": "Fleet Nuclear, which plans to build complete grid-scale floating nuclear power plants in shipyards, has signed a strategic framework agreement with South Korean shipbuilder\u2026",
-      "sourceName": "World Nuclear News",
-      "sourceUrl": "https://www.world-nuclear-news.org/articles/fleet-nuclear-eyes-2032-deployment-of-demonstration-unit",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "KOR",
-      "city": "Seoul / Yongin",
-      "lat": 37.4474,
-      "lon": 126.9408,
-      "event_ts": "2026-12-27T17:02:13.214719+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.918075+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-723c04e3fc",
@@ -3556,338 +3556,8 @@
       "city": "London / Culham, UK",
       "lat": 51.4853,
       "lon": -0.1339,
-      "event_ts": "2026-12-27T17:02:13.214530+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-80ce3ccd70",
-      "title": "Washington State passes heat pump-forward commercial energy code",
-      "excerpt": "The new provisions go into effect in May. This is the second state to create code-based incentives for building owners to transition to heat pumps when they need to replace\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/washington-state-passes-heat-pump-forward-commercial-energy-code/886298/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Multimodal & Vision",
-      "countryIso": "USA",
-      "city": "US East / PJM",
-      "lat": 38.9773,
-      "lon": -77.1465,
-      "event_ts": "2026-12-27T17:02:13.177298+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-bfeae0816a",
-      "title": "New DOE equipment rules could stymie grid buildout",
-      "excerpt": "Restricting the use of foreign-made grid equipment could delay critical energy projects and drive power costs even higher, writes Andy Klump, executive in residence at\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/one-step-forward-two-steps-back-faster-permitting-with-no-hardware-doesn/886011/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US Grid & Utilities",
-      "lat": 38.8427,
-      "lon": -77.0553,
-      "event_ts": "2026-12-27T17:02:13.177175+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-7f079fc8f9",
-      "title": "Texas approves Amazon-Vistra nuclear co-location deal",
-      "excerpt": "Conditions on the deal require the data center to reduce load and Vistra to make its plant available to the Electric Reliability Council of Texas system during emergencies.",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Texas (ERCOT)",
-      "lat": 32.0632,
-      "lon": -99.8769,
-      "event_ts": "2026-12-27T17:02:13.177114+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-b2405f52c3",
-      "title": "Lightshift, Dominion Virginia ink 15-year contract for 29-MW battery system",
-      "excerpt": "The southeastern Virginia project will help Dominion meet its goal of procuring 4.5 GW of battery storage by 2039.",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "LLM Knowledge",
-      "countryIso": "USA",
-      "city": "US East / PJM",
-      "lat": 38.8616,
-      "lon": -77.011,
-      "event_ts": "2026-12-27T17:02:13.177024+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-e7917b2fbe",
-      "title": "US could face shortfall of grid equipment by 2030: Johns Hopkins report",
-      "excerpt": "Under a high-growth scenario, the country would be short on transformers by nearly 15% and grid-supporting equipment by almost 30%.",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US Grid & Utilities",
-      "lat": 38.8183,
-      "lon": -77.0562,
-      "event_ts": "2026-12-27T17:02:13.176920+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-45ce9d7fee",
-      "title": "Transmission spending to blame for 20% of retail electricity price rise: LBNL",
-      "excerpt": "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, according to\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Essays & Notes",
-      "countryIso": "USA",
-      "city": "US Grid & Utilities",
-      "lat": 38.8559,
-      "lon": -77.0543,
-      "event_ts": "2026-12-27T17:02:13.176796+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-6fae35f2c2",
-      "title": "PJM faces \u2018serious\u2019 16-GW reliability shortfall as capacity prices hit cap again",
-      "excerpt": "The grid operator had signaled that it expected to miss its targets, but the size of the gap was a surprise to some. Total supply cleared was about 7 GW lower than the\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US East / PJM",
-      "lat": 38.822,
-      "lon": -77.0091,
-      "event_ts": "2026-12-27T17:02:13.176712+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-5f110d9f5e",
-      "title": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
-      "excerpt": "The announcement follows Texas regulators\u2019 approval earlier this month of a net metering arrangement allowing Vistra to supply Amazon with 1.2 GW of power from its 2.4-GW\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Texas (ERCOT)",
-      "lat": 31.8721,
-      "lon": -99.9729,
-      "event_ts": "2026-12-27T17:02:13.176632+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-9ee8902f62",
-      "title": "PPL, Camus Energy partner on flexible interconnection for data centers",
-      "excerpt": "It\u2019s a key \u201cspeed to power\u201d lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive.",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US Grid & Utilities",
-      "lat": 38.8201,
-      "lon": -77.1353,
-      "event_ts": "2026-12-27T17:02:13.176511+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-8e6bb8af89",
-      "title": "DOE foreign grid equipment draft rules avoid blanket bans but lack detail",
-      "excerpt": "One attorney called the proposal \u201chalf-baked.\u201d The National Electrical Manufacturers Association said \u201cit\u2019s clear the details will really matter\u201d in the final rule. The\u2026",
-      "sourceName": "Utility Dive",
-      "sourceUrl": "https://www.utilitydive.com/news/doe-draft-rules-for-foreign-grid-parts-avoid-blanket-restrictions-lack-det/886777/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US Grid & Utilities",
-      "lat": 38.79,
-      "lon": -77.0637,
-      "event_ts": "2026-12-27T17:02:13.176309+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-dc54b92ccf",
-      "title": "Humain signs deals for AI data center power infrastructure",
-      "excerpt": "CEO says AI complex as big as a third of Manhattan may open in Q1 2027",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "SAU",
-      "city": "Riyadh, Saudi Arabia",
-      "lat": 24.652,
-      "lon": 46.5581,
-      "event_ts": "2026-12-27T17:02:13.143294+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-4d731a5699",
-      "title": "New sovereign cloud launched by Thales in Germany",
-      "excerpt": "Platform built using technology provided by Google Cloud",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/",
-      "powerDriver": "STRATEGIC_POLICY",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.0979,
-      "lon": -77.4314,
-      "event_ts": "2026-12-27T17:02:13.143197+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-02ff7c947c",
-      "title": "Data center contractors aren\u2019t short on work, they\u2019re short on visibility",
-      "excerpt": "Remote sites, compressed schedules, and ever-larger prefab assemblies are testing how contractors plan, coordinate, and track the work",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 38.9756,
-      "lon": -77.4926,
-      "event_ts": "2026-12-27T17:02:13.143045+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-63ab60fb09",
-      "title": "Sponsored: Why investors are rethinking data center deals \u2013 and what they want to see in 2027",
-      "excerpt": "As we move into 2027, the industry needs to broaden its definition of what makes digital infrastructure a financeable asset",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.0377,
-      "lon": -77.3683,
-      "event_ts": "2026-12-27T17:02:13.142899+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-d926c92e54",
-      "title": "The 100-hour threshold",
-      "excerpt": "With data centers pushing grids to their limits, a 100-hour battery could hold the solution",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.1365,
-      "lon": -77.3919,
-      "event_ts": "2026-12-27T17:02:13.142791+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-52938153f2",
-      "title": "Sponsored: Data center safety: AI infrastructure risks",
-      "excerpt": "Explore how interconnected electrical, cooling, fire and cybersecurity risks are reshaping AI data center safety",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/marketwatch/data-center-safety-ai-infrastructure-risks/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.0462,
-      "lon": -77.4079,
-      "event_ts": "2026-12-27T17:02:13.142690+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-8b80aab346",
-      "title": "PJM's capacity shortfall more than doubles to 16.3GW amid surging data center demand",
-      "excerpt": "139 percent higher than the 6.8GW deficit that it recorded in its previous auction in July",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand/",
-      "powerDriver": "ENERGY_GRID",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "US East / PJM",
-      "lat": 38.8672,
-      "lon": -76.9649,
-      "event_ts": "2026-12-27T17:02:13.142622+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-acc610f871",
-      "title": "Out now: The End of Year Supplement 2026",
-      "excerpt": "Reflecting on a tumultuous 12 months for the data center sector",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.128,
-      "lon": -77.486,
-      "event_ts": "2026-12-27T17:02:13.142529+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-54e4a238e0",
-      "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
-      "excerpt": "Japanese memory chip firm sets out to protect satellites from irradiation, a barely-understood problem no one wants to talk about",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "LLM Knowledge",
-      "countryIso": "JPN",
-      "city": "Tokyo / Chitose",
-      "lat": 35.6531,
-      "lon": 139.7091,
-      "event_ts": "2026-12-27T17:02:13.142399+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-c754e4bdf5",
-      "title": "Megaspeed to face criminal charges in Singapore - report",
-      "excerpt": "Firm has been linked to illegal supply of Nvidia GPUs to China",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Inference & Systems",
-      "countryIso": "CHN",
-      "city": "Beijing / Hangzhou",
-      "lat": 39.9018,
-      "lon": 116.4785,
-      "event_ts": "2026-12-27T17:02:13.142316+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-26d0bb607b",
-      "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
-      "excerpt": "Company continues string of compute deals since Latitude acquisition",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Essays & Notes",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 38.9285,
-      "lon": -77.4888,
-      "event_ts": "2026-12-27T17:02:13.142182+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
-    },
-    {
-      "id": "ev-44c2438ea6",
-      "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
-      "excerpt": "As part of an agreement with Beninese government",
-      "sourceName": "Data Center Dynamics",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/maroc-telecom-to-merge-moov-africa-and-celtiis-in-benin/",
-      "powerDriver": "COMPUTE_INFRA",
-      "trendCategory": "Essays & Notes",
-      "countryIso": "USA",
-      "city": "Global Infrastructure",
-      "lat": 39.1563,
-      "lon": -77.4935,
-      "event_ts": "2026-12-27T17:02:13.141961+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.917927+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-cf0d9481d6",
@@ -3901,8 +3571,8 @@
       "city": "San Francisco, US",
       "lat": 37.8302,
       "lon": -122.4731,
-      "event_ts": "2026-12-27T17:02:13.110628+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.895253+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-fd029a1f65",
@@ -3916,8 +3586,8 @@
       "city": "San Francisco, US",
       "lat": 37.786,
       "lon": -122.3254,
-      "event_ts": "2026-12-27T17:02:13.110422+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.895043+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-c01a9c7700",
@@ -3931,8 +3601,8 @@
       "city": "San Francisco, US",
       "lat": 37.8764,
       "lon": -122.4788,
-      "event_ts": "2026-12-27T17:02:13.109982+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.894620+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-31d52fb4a4",
@@ -3946,8 +3616,8 @@
       "city": "San Francisco, US",
       "lat": 37.6655,
       "lon": -122.4882,
-      "event_ts": "2026-12-27T17:02:13.109811+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.894449+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-81866df80f",
@@ -3961,8 +3631,8 @@
       "city": "San Francisco, US",
       "lat": 37.6872,
       "lon": -122.4176,
-      "event_ts": "2026-12-27T17:02:13.109528+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.894152+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-79c273e223",
@@ -3976,8 +3646,8 @@
       "city": "San Francisco, US",
       "lat": 37.8811,
       "lon": -122.4072,
-      "event_ts": "2026-12-27T17:02:13.109301+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.893930+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-1b74213a21",
@@ -3991,8 +3661,8 @@
       "city": "San Francisco, US",
       "lat": 37.642,
       "lon": -122.5286,
-      "event_ts": "2026-12-27T17:02:13.108870+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.893689+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-0571b6d63d",
@@ -4006,8 +3676,8 @@
       "city": "San Francisco, US",
       "lat": 37.8406,
       "lon": -122.4929,
-      "event_ts": "2026-12-27T17:02:13.108598+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.893420+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-1b600ac699",
@@ -4021,8 +3691,8 @@
       "city": "San Francisco, US",
       "lat": 37.7239,
       "lon": -122.5494,
-      "event_ts": "2026-12-27T17:02:13.108386+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.893201+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-d1eab7b9ab",
@@ -4036,8 +3706,8 @@
       "city": "San Francisco, US",
       "lat": 37.8632,
       "lon": -122.3884,
-      "event_ts": "2026-12-27T17:02:13.108147+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.892958+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-70cc67264c",
@@ -4051,8 +3721,8 @@
       "city": "San Francisco, US",
       "lat": 37.8378,
       "lon": -122.5268,
-      "event_ts": "2026-12-27T17:02:13.107903+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.892721+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-f34ab87f54",
@@ -4066,188 +3736,518 @@
       "city": "San Francisco, US",
       "lat": 37.8189,
       "lon": -122.4599,
-      "event_ts": "2026-12-27T17:02:13.107690+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.892504+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-647992f1c6",
-      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
-      "excerpt": "#20",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber",
-      "powerDriver": "MODEL_RESEARCH",
+      "id": "ev-80ce3ccd70",
+      "title": "Washington State passes heat pump-forward commercial energy code",
+      "excerpt": "The new provisions go into effect in May. This is the second state to create code-based incentives for building owners to transition to heat pumps when they need to replace\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/washington-state-passes-heat-pump-forward-commercial-energy-code/886298/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Multimodal & Vision",
+      "countryIso": "USA",
+      "city": "US East / PJM",
+      "lat": 38.9773,
+      "lon": -77.1465,
+      "event_ts": "2026-12-28T15:52:29.890383+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-bfeae0816a",
+      "title": "New DOE equipment rules could stymie grid buildout",
+      "excerpt": "Restricting the use of foreign-made grid equipment could delay critical energy projects and drive power costs even higher, writes Andy Klump, executive in residence at\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/one-step-forward-two-steps-back-faster-permitting-with-no-hardware-doesn/886011/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "US Grid & Utilities",
+      "lat": 38.8427,
+      "lon": -77.0553,
+      "event_ts": "2026-12-28T15:52:29.890249+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-7f079fc8f9",
+      "title": "Texas approves Amazon-Vistra nuclear co-location deal",
+      "excerpt": "Conditions on the deal require the data center to reduce load and Vistra to make its plant available to the Electric Reliability Council of Texas system during emergencies.",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Texas (ERCOT)",
+      "lat": 32.0632,
+      "lon": -99.8769,
+      "event_ts": "2026-12-28T15:52:29.890189+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-b2405f52c3",
+      "title": "Lightshift, Dominion Virginia ink 15-year contract for 29-MW battery system",
+      "excerpt": "The southeastern Virginia project will help Dominion meet its goal of procuring 4.5 GW of battery storage by 2039.",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "LLM Knowledge",
+      "countryIso": "USA",
+      "city": "US East / PJM",
+      "lat": 38.8616,
+      "lon": -77.011,
+      "event_ts": "2026-12-28T15:52:29.890080+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-e7917b2fbe",
+      "title": "US could face shortfall of grid equipment by 2030: Johns Hopkins report",
+      "excerpt": "Under a high-growth scenario, the country would be short on transformers by nearly 15% and grid-supporting equipment by almost 30%.",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "US Grid & Utilities",
+      "lat": 38.8183,
+      "lon": -77.0562,
+      "event_ts": "2026-12-28T15:52:29.889949+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-45ce9d7fee",
+      "title": "Transmission spending to blame for 20% of retail electricity price rise: LBNL",
+      "excerpt": "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, according to\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
+      "powerDriver": "ENERGY_GRID",
       "trendCategory": "Essays & Notes",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.633,
-      "lon": -122.3617,
-      "event_ts": "2026-12-27T17:02:13.105396+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "US Grid & Utilities",
+      "lat": 38.8559,
+      "lon": -77.0543,
+      "event_ts": "2026-12-28T15:52:29.889788+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-f012b32a40",
-      "title": "Artificial Analysis v5 and the benchmarker's dilemma",
-      "excerpt": "A sort of review of the benchmarking industry and what's missing.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/artificial-analysis-v5-and-the-benchmarkers",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Evals & Safety",
+      "id": "ev-6fae35f2c2",
+      "title": "PJM faces \u2018serious\u2019 16-GW reliability shortfall as capacity prices hit cap again",
+      "excerpt": "The grid operator had signaled that it expected to miss its targets, but the size of the gap was a surprise to some. Total supply cleared was about 7 GW lower than the\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6142,
-      "lon": -122.3354,
-      "event_ts": "2026-12-27T17:02:13.105310+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "US East / PJM",
+      "lat": 38.822,
+      "lon": -77.0091,
+      "event_ts": "2026-12-28T15:52:29.889690+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-a74fa55659",
-      "title": "Was I wrong about open models & cyber risks?",
-      "excerpt": "Last week coined the term \u201cBlack October\u201c after an onslaught of critical vulnerability disclosures, including PHP2Shell and a long-standing GitLab bug, signified the moment\u2026",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/was-i-wrong-about-open-models-and",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-5f110d9f5e",
+      "title": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
+      "excerpt": "The announcement follows Texas regulators\u2019 approval earlier this month of a net metering arrangement allowing Vistra to supply Amazon with 1.2 GW of power from its 2.4-GW\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6857,
-      "lon": -122.2535,
-      "event_ts": "2026-12-27T17:02:13.105172+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "Texas (ERCOT)",
+      "lat": 31.8721,
+      "lon": -99.9729,
+      "event_ts": "2026-12-28T15:52:29.889587+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-27eb725425",
-      "title": "How big is the open model economy today?",
-      "excerpt": "Our first open model economy research note for paid subscribers.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/how-well-can-we-measure-open-model",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-9ee8902f62",
+      "title": "PPL, Camus Energy partner on flexible interconnection for data centers",
+      "excerpt": "It\u2019s a key \u201cspeed to power\u201d lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive.",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.7083,
-      "lon": -122.2846,
-      "event_ts": "2026-12-27T17:02:13.105048+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "US Grid & Utilities",
+      "lat": 38.8201,
+      "lon": -77.1353,
+      "event_ts": "2026-12-28T15:52:29.889429+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-72ec75cc54",
-      "title": "Open-source AI without Jensen",
-      "excerpt": "A decapitation. It\u2019s time to rebuild.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/open-source-ai-without-jensen",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-8e6bb8af89",
+      "title": "DOE foreign grid equipment draft rules avoid blanket bans but lack detail",
+      "excerpt": "One attorney called the proposal \u201chalf-baked.\u201d The National Electrical Manufacturers Association said \u201cit\u2019s clear the details will really matter\u201d in the final rule. The\u2026",
+      "sourceName": "Utility Dive",
+      "sourceUrl": "https://www.utilitydive.com/news/doe-draft-rules-for-foreign-grid-parts-avoid-blanket-restrictions-lack-det/886777/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6264,
-      "lon": -122.277,
-      "event_ts": "2026-12-27T17:02:13.104934+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "US Grid & Utilities",
+      "lat": 38.79,
+      "lon": -77.0637,
+      "event_ts": "2026-12-28T15:52:29.889176+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-805404f9c5",
-      "title": "My recent talks on the state of post-training & open models",
-      "excerpt": "Some things I\u2019ve spent a lot of time on in the last few months.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-02ff7c947c",
+      "title": "Data center contractors aren\u2019t short on work, they\u2019re short on visibility",
+      "excerpt": "Remote sites, compressed schedules, and ever-larger prefab assemblies are testing how contractors plan, coordinate, and track the work",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.5643,
-      "lon": -122.4446,
-      "event_ts": "2026-12-27T17:02:13.104800+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "Global Infrastructure",
+      "lat": 38.9756,
+      "lon": -77.4926,
+      "event_ts": "2026-12-28T15:52:29.885451+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-ed4e3a84f5",
-      "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
-      "excerpt": "Florian Brand and Nathan Lambert are now podcasting once a month for Interconnects.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-63ab60fb09",
+      "title": "Sponsored: Why investors are rethinking data center deals \u2013 and what they want to see in 2027",
+      "excerpt": "As we move into 2027, the industry needs to broaden its definition of what makes digital infrastructure a financeable asset",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/why-investors-are-rethinking-data-center-deals-and-what-they-want-to-see-in-2027/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.0377,
+      "lon": -77.3683,
+      "event_ts": "2026-12-28T15:52:29.885283+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-d926c92e54",
+      "title": "The 100-hour threshold",
+      "excerpt": "With data centers pushing grids to their limits, a 100-hour battery could hold the solution",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.1365,
+      "lon": -77.3919,
+      "event_ts": "2026-12-28T15:52:29.885170+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-52938153f2",
+      "title": "Sponsored: Data center safety: AI infrastructure risks",
+      "excerpt": "Explore how interconnected electrical, cooling, fire and cybersecurity risks are reshaping AI data center safety",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/marketwatch/data-center-safety-ai-infrastructure-risks/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.0462,
+      "lon": -77.4079,
+      "event_ts": "2026-12-28T15:52:29.885065+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-8b80aab346",
+      "title": "PJM's capacity shortfall more than doubles to 16.3GW amid surging data center demand",
+      "excerpt": "139 percent higher than the 6.8GW deficit that it recorded in its previous auction in July",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "US East / PJM",
+      "lat": 38.8672,
+      "lon": -76.9649,
+      "event_ts": "2026-12-28T15:52:29.884997+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-acc610f871",
+      "title": "Out now: The End of Year Supplement 2026",
+      "excerpt": "Reflecting on a tumultuous 12 months for the data center sector",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.128,
+      "lon": -77.486,
+      "event_ts": "2026-12-28T15:52:29.884899+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-54e4a238e0",
+      "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
+      "excerpt": "Japanese memory chip firm sets out to protect satellites from irradiation, a barely-understood problem no one wants to talk about",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "LLM Knowledge",
+      "countryIso": "JPN",
+      "city": "Tokyo / Chitose",
+      "lat": 35.6531,
+      "lon": 139.7091,
+      "event_ts": "2026-12-28T15:52:29.884763+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-c754e4bdf5",
+      "title": "Megaspeed to face criminal charges in Singapore - report",
+      "excerpt": "Firm has been linked to illegal supply of Nvidia GPUs to China",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
       "countryIso": "CHN",
       "city": "Beijing / Hangzhou",
-      "lat": 39.9593,
-      "lon": 116.2921,
-      "event_ts": "2026-12-27T17:02:13.104678+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "lat": 39.9018,
+      "lon": 116.4785,
+      "event_ts": "2026-12-28T15:52:29.884683+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-8f0a95c640",
-      "title": "RSI's human factors",
-      "excerpt": "How human emotions, organizations, and contributions are under-appreciated by the AI industry.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/rsis-human-factors",
+      "id": "ev-26d0bb607b",
+      "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
+      "excerpt": "Company continues string of compute deals since Latitude acquisition",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 38.9285,
+      "lon": -77.4888,
+      "event_ts": "2026-12-28T15:52:29.884556+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-44c2438ea6",
+      "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
+      "excerpt": "As part of an agreement with Beninese government",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/maroc-telecom-to-merge-moov-africa-and-celtiis-in-benin/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.1563,
+      "lon": -77.4935,
+      "event_ts": "2026-12-28T15:52:29.884435+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-05ee8421c8",
+      "title": "Google DeepMind launches two ML models to relieve power congestion for grid operators",
+      "excerpt": "Yet to be deployed in live grid operations",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators/",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.0245,
+      "lon": -77.5566,
+      "event_ts": "2026-12-28T15:52:29.884316+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-59e618b0f1",
+      "title": "Gas turbines as prime power: what changes when the on-site plant is the utility",
+      "excerpt": "Many hyperscale campuses plan to run on on-site gas turbines for years, presenting a new engineering problem",
+      "sourceName": "Data Center Dynamics",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/gas-turbines-as-prime-power-what-changes-when-the-on-site-plant-is-the-utility/",
+      "powerDriver": "ENERGY_GRID",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "USA",
+      "city": "Global Infrastructure",
+      "lat": 39.017,
+      "lon": -77.533,
+      "event_ts": "2026-12-28T15:52:29.884110+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-f001ab0ca8",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "excerpt": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/how-we-built-intelligent-ui",
       "powerDriver": "MODEL_RESEARCH",
       "trendCategory": "Essays & Notes",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6829,
-      "lon": -122.3072,
-      "event_ts": "2026-12-27T17:02:13.104569+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "San Francisco, US",
+      "lat": 37.7829,
+      "lon": -122.5055,
+      "event_ts": "2026-12-28T15:52:29.822109+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-0c7802b2ae",
-      "title": "Advice for new people in ML",
-      "excerpt": "I was invited to give a talk at the New in ML workshop at NeurIPS 2026.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Essays & Notes",
+      "id": "ev-eb26097c61",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "excerpt": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/human-oversight-of-ai-research",
+      "powerDriver": "TRENDING_USE_CASES",
+      "trendCategory": "Agent Harnesses",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6368,
-      "lon": -122.3232,
-      "event_ts": "2026-12-27T17:02:13.104464+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "San Francisco, US",
+      "lat": 37.7829,
+      "lon": -122.3088,
+      "event_ts": "2026-12-28T15:52:29.821991+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-ec9f8e84a6",
-      "title": "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models\u2019 regulatory\u2026",
-      "excerpt": "The (American) frontier also moves with the release of Kimi K3.1 Pro, Inkling-Small and Amazon Ergo",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "id": "ev-95749477a1",
+      "title": "Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak",
+      "excerpt": "Meet GPT-6.2 Cyber, OpenAI\u2019s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
       "powerDriver": "MODEL_RESEARCH",
       "trendCategory": "Major Releases & Labs",
-      "countryIso": "CHN",
-      "city": "Beijing / Hangzhou",
-      "lat": 40.0242,
-      "lon": 116.3599,
-      "event_ts": "2026-12-27T17:02:13.104354+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7707,
+      "lon": -122.3446,
+      "event_ts": "2026-12-28T15:52:29.821852+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-342ef40416",
-      "title": "Can you trust Hugging Face downloads as a metric of success?",
-      "excerpt": "+ a constant acceleration in local model adoption across 2026.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "id": "ev-868e80f65a",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "excerpt": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7876,
+      "lon": -122.5225,
+      "event_ts": "2026-12-28T15:52:29.821717+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-0b22b90d4d",
+      "title": "The next generation of game development",
+      "excerpt": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/next-generation-game-development",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.766,
+      "lon": -122.4133,
+      "event_ts": "2026-12-28T15:52:29.821605+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-da1f23461a",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "excerpt": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/gpt-ada-physics",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7189,
+      "lon": -122.4349,
+      "event_ts": "2026-12-28T15:52:29.821470+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-6ec55bfb4c",
+      "title": "Introducing OpenAI Voyager",
+      "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously\u2026",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/voyager",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7989,
+      "lon": -122.4895,
+      "event_ts": "2026-12-28T15:52:29.821327+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-b1d8e2fc81",
+      "title": "Opening an OpenAI Office in Canada",
+      "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/opening-an-openai-office-in-canada",
       "powerDriver": "MODEL_RESEARCH",
       "trendCategory": "Essays & Notes",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.6246,
-      "lon": -122.2799,
-      "event_ts": "2026-12-27T17:02:13.104199+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "San Francisco, US",
+      "lat": 37.8808,
+      "lon": -122.3427,
+      "event_ts": "2026-12-28T15:52:29.821160+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
-      "id": "ev-fef55a4852",
-      "title": "Anthropic\u2019s guardrails against open science will rapidly increase AI risk",
-      "excerpt": "Dear Anthropic: Knowledge in your hands isn\u2019t safer than knowledge in ours. Safety is a problem you cannot solve on your own.",
-      "sourceName": "Interconnects",
-      "sourceUrl": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "id": "ev-41c378d804",
+      "title": "An update on OpenAI\u2019s approach to safety cases",
+      "excerpt": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/openai-safety-cases-update",
       "powerDriver": "MODEL_RESEARCH",
       "trendCategory": "Evals & Safety",
       "countryIso": "USA",
-      "city": "Seattle, US",
-      "lat": 47.5878,
-      "lon": -122.262,
-      "event_ts": "2026-12-27T17:02:13.103958+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "city": "San Francisco, US",
+      "lat": 37.8318,
+      "lon": -122.3728,
+      "event_ts": "2026-12-28T15:52:29.820987+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-84e64b8c45",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial\u2026",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Major Releases & Labs",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7227,
+      "lon": -122.4538,
+      "event_ts": "2026-12-28T15:52:29.820817+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-77d701e993",
+      "title": "A Sonnet for Another Machine",
+      "excerpt": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "powerDriver": "TRENDING_USE_CASES",
+      "trendCategory": "Agent Harnesses",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7293,
+      "lon": -122.3785,
+      "event_ts": "2026-12-28T15:52:29.820668+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
+    },
+    {
+      "id": "ev-b8db9f7af6",
+      "title": "Animating worlds",
+      "excerpt": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/animating-worlds",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.7716,
+      "lon": -122.417,
+      "event_ts": "2026-12-28T15:52:29.820402+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-8f57464107",
@@ -4261,8 +4261,8 @@
       "city": "Paris / NYC",
       "lat": 48.7648,
       "lon": 2.3555,
-      "event_ts": "2026-12-27T17:02:13.103236+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779874+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-d027c1ff9c",
@@ -4276,8 +4276,8 @@
       "city": "Paris / NYC",
       "lat": 48.8947,
       "lon": 2.2906,
-      "event_ts": "2026-12-27T17:02:13.103147+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779844+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-f2cc550cf5",
@@ -4291,8 +4291,8 @@
       "city": "Paris / NYC",
       "lat": 48.9022,
       "lon": 2.2793,
-      "event_ts": "2026-12-27T17:02:13.103052+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779817+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-588ba285b0",
@@ -4306,8 +4306,8 @@
       "city": "Paris / NYC",
       "lat": 48.7677,
       "lon": 2.4656,
-      "event_ts": "2026-12-27T17:02:13.102967+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779788+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-0dc695fb32",
@@ -4321,8 +4321,8 @@
       "city": "Paris / NYC",
       "lat": 48.9041,
       "lon": 2.3414,
-      "event_ts": "2026-12-27T17:02:13.102890+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779763+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-13bea05a42",
@@ -4336,8 +4336,8 @@
       "city": "Paris / NYC",
       "lat": 48.7978,
       "lon": 2.4223,
-      "event_ts": "2026-12-27T17:02:13.102803+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779734+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-02f8206eb5",
@@ -4351,8 +4351,8 @@
       "city": "Paris / NYC",
       "lat": 48.8806,
       "lon": 2.3216,
-      "event_ts": "2026-12-27T17:02:13.102713+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779706+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-5482f6c502",
@@ -4366,8 +4366,8 @@
       "city": "Paris / NYC",
       "lat": 48.9606,
       "lon": 2.3376,
-      "event_ts": "2026-12-27T17:02:13.102596+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779674+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-ee648e07b2",
@@ -4381,8 +4381,8 @@
       "city": "Paris / NYC",
       "lat": 48.7724,
       "lon": 2.236,
-      "event_ts": "2026-12-27T17:02:13.102504+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779644+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-bd02d047a2",
@@ -4396,8 +4396,8 @@
       "city": "Beijing / Hangzhou",
       "lat": 39.883,
       "lon": 116.3966,
-      "event_ts": "2026-12-27T17:02:13.102431+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.779620+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "ev-e24919dcad",
@@ -4411,8 +4411,8 @@
       "city": "Menlo Park, US",
       "lat": 37.6039,
       "lon": -122.1611,
-      "event_ts": "2026-12-27T17:02:13.017694+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "event_ts": "2026-12-28T15:52:29.755866+00:00",
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "fr-dbb146f5ff",
@@ -4427,7 +4427,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-11-19T12:00:00+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "fr-5bb6ca9890",
@@ -4442,7 +4442,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-07-14T12:00:00+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "fr-3fe5d120c6",
@@ -4457,7 +4457,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-02-17T12:00:00+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     },
     {
       "id": "fr-ffed4e07bd",
@@ -4472,7 +4472,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-01-20T12:00:00+00:00",
-      "as_of_ts": "2026-12-27T17:02:12.745940+00:00"
+      "as_of_ts": "2026-12-28T15:52:29.567479+00:00"
     }
   ],
   "watchlist": [
@@ -4509,7 +4509,5 @@
       "focusIso3": "ARE"
     }
   ],
-  "warnings": [
-    "Google DeepMind: not well-formed (invalid token): line 1, column 0"
-  ]
+  "warnings": []
 }

@@ -4,37 +4,78 @@
 
 It is completely separate from [`frontier-rss-reader`](https://github.com/amir-h-rassafi/frontier-rss-reader). Its only downstream integration point is publishing a clean public RSS 2.0 feed (`public/feed.xml`) that Chrome RSS readers can subscribe to.
 
-## End-to-End Pipeline & Bitemporal PIT Dataflow
+## How it fits together
+
+There is no server. GitHub Actions fetches data on a schedule and commits it; every commit to `main` or finished data job rebuilds the site on GitHub Pages. Everything needed is in this repository, and no secrets or API keys are used.
 
 ```mermaid
 flowchart LR
-    MS["Microsoft AI Diffusion CSV (147 Economies)"]
-    EP["Epoch AI Data Centers ZIP (101 Campuses + Timelines)"]
-    RSS["Curated AI, Energy & DC RSS Feeds + Federal Register API"]
-    NE["Natural Earth 110m Countries GeoJSON"]
-    PIPE["Python Pipeline (scripts/run_pipeline.py)"]
-    PIT["Immutable PIT Snapshot Ledger (data/history/YYYY-MM-DD.json)"]
-    WEB["Static Bundle (public/data/countries.geojson, assets.geojson, atlas.json)"]
-    OUT["Machine Endpoints (public/feed.xml, public/llms.txt)"]
-    APP["MapLibre GL JS 3D Globe (TypeScript + Vite)"]
+    subgraph Sources
+      MS["Microsoft AI use CSV"]
+      EP["Epoch AI data centres"]
+      RSS["News feeds + Federal Register"]
+      OPEN["18 open sources: Epoch, OWID, BLS, npm, YC, PeeringDB..."]
+      CUR["data/stack/curated.json, edited by hand"]
+    end
+    P1["scripts/run_pipeline.py"]
+    P2["scripts/build_stack.py"]
+    C1["data/cache: last good copies"]
+    C2["data/stack/cache: last good copies"]
+    D1["atlas.json, countries.geojson, assets.geojson, feed.xml, llms.txt"]
+    D2["stack.json"]
+    H["data/history, data/stack/history: one snapshot a day"]
+    I["index.html: the atlas"]
+    G["atlas.html: the globe"]
 
-    MS --> PIPE
-    EP --> PIPE
-    RSS --> PIPE
-    NE --> PIPE
-    PIPE --> PIT
-    PIPE --> WEB
-    PIPE --> OUT
-    WEB --> APP
+    MS --> P1
+    EP --> P1
+    RSS --> P1
+    P1 <--> C1
+    P1 --> D1
+    P1 --> H
+    OPEN --> P2
+    CUR --> P2
+    P2 <--> C2
+    D1 --> P2
+    P2 --> D2
+    P2 --> H
+    D1 --> I
+    D2 --> I
+    D1 --> G
 ```
+
+### Where things live
+
+| Path | What it is | Who writes it |
+| :--- | :--- | :--- |
+| `scripts/` | Fetching, checking and deriving (Python standard library only) | people |
+| `data/cache/`, `data/stack/cache/` | Last good copy of every source | data jobs |
+| `data/stack/curated.json` | Facts with no open feed, each with a source and review date | people |
+| `data/history/`, `data/stack/history/` | Daily snapshots | data jobs |
+| `public/data/`, `public/feed.xml`, `public/llms.txt` | What the site and other programs read | data jobs |
+| `src/`, `*.html` | The site; shared design kit in `src/kit.css` and `src/kit.ts` | people |
+| `tests/` | Pipeline checks, run before each data commit and each deploy | people |
+
+### When a source breaks
+
+- **Down, or its format changed:** that source falls back to its last good copy and the run logs a warning. The others still update.
+- **Suspicious data:** a table that shrinks sharply is refused and the last good copy is kept. The stack build publishes nothing if a headline moves more than 60%.
+- **Most news feeds fail:** the stories already published stay.
+- **A test fails:** nothing is committed or deployed, and GitHub marks the run as failed.
+
+### Adding a source
+
+1. Add a fetcher to `scripts/stack_sources.py` that keeps only the columns used, and register it with its name, link and licence.
+2. Derive the figure in `scripts/build_stack.py` or `scripts/market.py`, and add a check to `validate`.
+3. Run `python3 scripts/build_stack.py` and the tests, then draw it in `src/stack/`.
 
 ## Bitemporal PIT Contract
 
-Every scraped event and quarterly measurement separates:
+Every scraped event separates:
 - **`event_ts`**: When the real-world shift, filing, or quarterly survey occurred.
 - **`as_of_ts`**: Exact UTC ISO-8601 timestamp when our pipeline ingested it.
 
-Daily runs append immutable snapshots under `data/history/YYYY-MM-DD.json` rather than overwriting historical observations, preventing look-ahead bias for historical map replay or future downstream research.
+Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the same day replace it; earlier days are never changed, so past states can be replayed without look-ahead bias.
 
 ## Automated Scraping Cadence (GitHub Actions)
 
@@ -42,6 +83,7 @@ Daily runs append immutable snapshots under `data/history/YYYY-MM-DD.json` rathe
 | :--- | :--- | :--- | :--- |
 | `.github/workflows/scrape-daily.yml` | Every 6 hours (`0 */6 * * *`) | `python3 scripts/run_pipeline.py --mode daily` | Curated AI/Infra/Energy RSS feeds, Federal Register policy docs, `public/data/atlas.json`, `public/feed.xml`, `data/history/YYYY-MM-DD.json` |
 | `.github/workflows/scrape-weekly.yml` | Sundays `03:00 UTC` (`0 3 * * 0`) | `python3 scripts/run_pipeline.py --mode full` | Full re-sync of Microsoft AI Diffusion CSV, Epoch AI `data_centers.zip`, baseline assets, GeoJSON join, and events |
+| `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | The 18 stack sources, `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
 | `.github/workflows/deploy-pages.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
 
 ## Data Sources & Licensing Attribution
@@ -100,6 +142,7 @@ The `market` block of the same file holds app spending, model share, venture fun
 - Chip ownership and imports are modelled estimates. China's range is wide and is shown on the page.
 - Company revenue mixes definitions and dates, and the list is not complete.
 
+- The AI-use quarters are named in code (`scrape_adoption.py`, `adoption_q2_2026` in `src/`). When Microsoft adds a quarter, the site keeps showing Q2 2026 until those names are updated.
 - Campus figures are **facility power** on the stack page and **IT power** on the globe. Both come from Epoch.
 - AMD, Amazon and Huawei chip counts start in 2024, so earlier totals are understated.
 - No open feed measures AI storage shipped. The layer uses US producer prices; the $/TB series ends in 2023.

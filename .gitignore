@@ -4,6 +4,6 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-data/raw/
-data/*.geojson
 local/
+data/raw/
+data/ne_110m_countries.geojson

@@ -5,6 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
+import tempfile
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -14,40 +18,90 @@ from scrape_epoch import scrape_epoch
 from scrape_events import scrape_events
 
 ROOT = Path(__file__).resolve().parent.parent
+MIN_EVENTS = 10
 
 
-def main() -> None:
+def adoption_problem(new: dict, old: dict | None) -> str | None:
+    """Why a fresh AI-use table should not be published, or None if it looks right."""
+    # Many rows have no country code yet; build_atlas matches those by name, so do not count codes here.
+    filled = lambda d: sum(1 for r in d["records"] if r["q2_2026"] is not None)  # noqa: E731
+    floor = max(100, int(0.9 * filled(old))) if old else 100
+    return None if filled(new) >= floor else f"only {filled(new)} economies have a figure, expected at least {floor}"
+
+
+def epoch_problem(new: dict, old: dict | None) -> str | None:
+    """Why a fresh campus list should not be published, or None if it looks right."""
+    count = max(50, int(0.8 * old["count"])) if old else 50
+    if new["count"] < count:
+        return f"only {new['count']} campuses, expected at least {count}"
+    power = 0.6 * old["totalPowerMw"] if old else 1
+    return None if new["totalPowerMw"] >= power else f"total power fell to {new['totalPowerMw']} MW"
+
+
+def refresh(name: str, cache: Path, fetch: Callable[[Path], dict], problem: Callable[[dict, dict | None], str | None], warnings: list[str]) -> dict:
+    """Fetch a dataset and keep it if it passes its check; otherwise carry on with the last good copy."""
+    old = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            new = fetch(Path(tmp) / "new.json")
+        why = problem(new, old)
+    except Exception as exc:  # noqa: BLE001  any failure of one source must not stop the others
+        new, why = None, f"{type(exc).__name__}: {exc}"
+    if why is None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(new, indent=1), encoding="utf-8")
+        return new
+    if old is None:
+        raise RuntimeError(f"{name}: {why}, and there is no earlier copy to use")
+    warnings.append(f"{name}: {why}; using the last good copy")
+    return old
+
+
+def keep_events(events: dict, published: Path, warnings: list[str]) -> dict:
+    """If almost every feed failed, keep the stories already on the site instead of emptying the page."""
+    if events["count"] >= MIN_EVENTS or not published.exists():
+        return events
+    old = json.loads(published.read_text(encoding="utf-8")).get("events", [])
+    if len(old) <= events["count"]:
+        return events
+    warnings.append(f"News: only {events['count']} stories fetched; keeping the {len(old)} already published")
+    return {**events, "count": len(old), "events": old}
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description="Run AI Power Atlas scrapers and build public bundle.")
     parser.add_argument(
         "--mode",
         choices=("daily", "full"),
         default="full",
-        help="'daily' refreshes live RSS + policy events using cached baseline datasets if present; 'full' re-fetches everything.",
+        help="'daily' refreshes news and policy on top of the committed baseline datasets; 'full' also re-fetches the baselines.",
     )
     args = parser.parse_args()
 
     as_of_ts = datetime.now(timezone.utc).isoformat()
-    raw_dir = ROOT / "data" / "raw"
-    adoption_path = raw_dir / "adoption.json"
-    epoch_path = raw_dir / "epoch_datacenters.json"
-    events_path = raw_dir / "events.json"
+    cache = ROOT / "data" / "cache"
+    adoption_path, epoch_path = cache / "adoption.json", cache / "epoch_datacenters.json"
+    warnings: list[str] = []
 
     if args.mode == "full" or not adoption_path.exists():
-        print("-> Fetching Microsoft AI Diffusion CSV (147 economies)...")
-        adoption_data = scrape_adoption(adoption_path)
+        print("-> Fetching Microsoft AI Diffusion CSV...")
+        adoption_data = refresh("Microsoft AI use", adoption_path, scrape_adoption, adoption_problem, warnings)
     else:
         adoption_data = json.loads(adoption_path.read_text(encoding="utf-8"))
 
     if args.mode == "full" or not epoch_path.exists():
         print("-> Fetching Epoch AI Data Centers ZIP...")
-        epoch_data = scrape_epoch(epoch_path, ROOT / "data" / "geocode_cache.json")
+        epoch_data = refresh("Epoch campuses", epoch_path, lambda p: scrape_epoch(p, ROOT / "data" / "geocode_cache.json"), epoch_problem, warnings)
     else:
         epoch_data = json.loads(epoch_path.read_text(encoding="utf-8"))
 
     print("-> Scraping live AI, Energy & DC RSS feeds + Federal Register API...")
-    events_data = scrape_events(events_path, as_of_ts)
+    with tempfile.TemporaryDirectory() as tmp:
+        events_data = scrape_events(Path(tmp) / "events.json", as_of_ts)
+    events_data = keep_events(events_data, ROOT / "public" / "data" / "atlas.json", warnings)
+    events_data["warnings"] = [*warnings, *events_data.get("warnings", [])]
 
-    print("-> Building public GeoJSON/JSON, PIT ledger, RSS feed.xml, and llms.txt...")
+    print("-> Building public GeoJSON/JSON, daily snapshot, RSS feed.xml, and llms.txt...")
     summary = build_atlas(ROOT, adoption_data, epoch_data, events_data)
 
     stats = summary["stats"]
@@ -56,9 +110,12 @@ def main() -> None:
         f"{stats['epochCampuses']} Epoch campuses [{stats['totalTrackedMw']} MW], "
         f"{stats['strategicNodes']} strategic nodes, {stats['recentEvents']} live events)"
     )
-    if summary.get("warnings"):
-        print("Warnings:", "; ".join(summary["warnings"]))
+    # On GitHub these show up on the run's summary page.
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
+    for w in summary.get("warnings", []):
+        print(prefix + w)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

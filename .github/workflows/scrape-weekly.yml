@@ -16,6 +16,7 @@ concurrency:
 jobs:
   scrape-weekly:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,11 +29,14 @@ jobs:
       - name: Run full weekly dataset & GeoJSON rebuild
         run: python3 scripts/run_pipeline.py --mode full
 
+      - name: Test the data
+        run: python3 -m unittest discover tests
+
       - name: Commit updated GeoJSON, datasets, and history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/history/ data/geocode_cache.json public/data/ public/feed.xml public/llms.txt
+          git add data public
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): weekly Epoch AI & Microsoft AI Diffusion sync"
             git pull --rebase origin main

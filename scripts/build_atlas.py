@@ -145,7 +145,7 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
     assets_gj = {"type": "FeatureCollection", "features": asset_features}
 
     # Build simplified public/data/countries.geojson
-    raw_countries = _ensure_countries_geo(root / "data" / "ne_110m_countries.geojson")
+    raw_countries = _ensure_countries_geo(root / "data" / "cache" / "countries_110m.json")
     country_features = []
     country_directory: list[dict[str, object]] = []
     seen_isos: set[str] = set()
@@ -315,7 +315,7 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
     (pub_data / "assets.geojson").write_text(json.dumps(assets_gj), encoding="utf-8")
     (pub_data / "atlas.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # Immutable daily PIT snapshot
+    # One snapshot per day; a later run on the same day replaces it, earlier days are never touched
     pit_path = root / "data" / "history" / f"{today}.json"
     pit_path.parent.mkdir(parents=True, exist_ok=True)
     pit_snapshot = {
