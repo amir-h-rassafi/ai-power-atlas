@@ -1,0 +1,146 @@
+"""Run: python3 -m unittest discover tests"""
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_stack as b  # noqa: E402
+import market as mk  # noqa: E402
+import stack_sources as src  # noqa: E402
+
+
+class Maths(unittest.TestCase):
+    def test_doubling_every_year(self):
+        pts = [["2024-01-01", 1.0], ["2026-01-01", 4.0]]
+        self.assertAlmostEqual(b.annual_multiple(pts, "2024-01-01"), 2.0, places=2)
+        self.assertEqual(b.doubling_months(2.0), 12.0)
+
+    def test_value_at_is_none_outside_range(self):
+        pts = [["2024-01-01", 1.0], ["2025-01-01", 2.0]]
+        self.assertIsNone(b.value_at(pts, "2023-01-01"))
+        self.assertIsNone(b.value_at(pts, "2026-01-01"))
+
+    def test_record_keeps_only_new_bests(self):
+        pts = [["2024-01-01", 3], ["2024-02-01", 2], ["2024-03-01", 5], ["2024-03-01", 7]]
+        self.assertEqual(b.record(pts), [["2024-01-01", 3], ["2024-03-01", 7]])
+        self.assertEqual(b.record(pts, better=min), [["2024-01-01", 3], ["2024-02-01", 2]])
+
+    def test_campus_power_splits_running_from_announced(self):
+        tl = [{"dc": "A", "date": "2025-01-10", "mw": "1000"}, {"dc": "A", "date": "2027-01-01", "mw": "3000"},
+              {"dc": "B", "date": "2025-02-01", "mw": "500"}]
+        actual, planned, now = b.campus_power(tl, "2026-06-15")
+        self.assertEqual(now, {"A": 1000.0, "B": 500.0})
+        self.assertEqual(actual[-1], ["2026-06-15", 1.5])
+        self.assertEqual(planned[-1], ["2027-01-01", 3.5])
+
+    def test_fleet_stops_at_last_quarter_all_makers_reported(self):
+        row = lambda q, m, inc="": {"end": q, "maker": m, "chip": "X", "units": "10", "h100e": "20", "incomplete": inc}  # noqa: E731
+        chips = {"chips": [{"name": "X", "memory": "100"}],
+                 "cumulative": [row("2026-03-31", "N"), row("2026-03-31", "G"), row("2026-06-30", "N"), row("2026-06-30", "G", "True")]}
+        f = b.fleet(chips)
+        self.assertEqual(f["end"], "2026-03-31")
+        self.assertEqual(f["total"], [["2026-03-31", 40.0]])
+
+    def test_renamed_upstream_column_raises(self):
+        with self.assertRaises(ValueError):
+            src.pick([{"Renamed": "1"}], x="Original")
+
+
+class Fallback(unittest.TestCase):
+    def test_failed_source_serves_last_good_copy(self):
+        def broken(_):
+            raise OSError("down")
+        original = src.FETCHERS.copy()
+        try:
+            src.FETCHERS.clear()
+            src.FETCHERS["bls_ppi"] = broken
+            with tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaises(RuntimeError):
+                    src.load_all(Path(tmp))
+                (Path(tmp) / "bls_ppi.json").write_text(json.dumps({"fetchedAt": "2026-01-01T00:00:00+00:00", "data": [1]}))
+                data, status = src.load_all(Path(tmp))
+            self.assertEqual(data["bls_ppi"], [1])
+            self.assertEqual(status["bls_ppi"]["status"], "cached")
+            self.assertEqual(status["bls_ppi"]["fetchedAt"], "2026-01-01T00:00:00+00:00")
+        finally:
+            src.FETCHERS.clear()
+            src.FETCHERS.update(original)
+
+
+class PublishedBundle(unittest.TestCase):
+    def setUp(self):
+        self.bundle = json.loads((ROOT / "public/data/stack.json").read_text(encoding="utf-8"))
+        self.day = self.bundle["generatedAt"][:10]
+
+    def test_current_bundle_is_valid(self):
+        self.assertEqual(b.validate(self.bundle, None, self.day), [])
+
+    def test_implausible_jump_is_refused(self):
+        moved = copy.deepcopy(self.bundle)
+        next(x for x in moved["layers"] if x["id"] == "compute")["value"] *= 3
+        self.assertTrue(any("headline moved" in p for p in b.validate(moved, self.bundle, self.day)))
+
+    def test_future_observation_is_refused(self):
+        bad = copy.deepcopy(self.bundle)
+        bad["layers"][0]["charts"][0]["series"][0]["points"].append(["2099-01-01", 1.0])
+        self.assertTrue(any("future" in p for p in b.validate(bad, None, self.day)))
+
+
+class Kit(unittest.TestCase):
+    def test_colours_are_defined_only_in_the_kit(self):
+        import re
+        allowed = {"#fff", "#000"}  # text on filled bars
+        for f in [ROOT / "src/style.css", ROOT / "src/stack/style.css", ROOT / "src/kit-page.css", *(ROOT / "src").glob("*.ts"), *(ROOT / "src/stack").glob("*.ts")]:
+            found = set(re.findall(r"(?<![\w&])#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?![\w-])", f.read_text())) - allowed
+            self.assertFalse(found, f"{f.name} defines its own colours: {found}")
+
+    def test_every_token_used_exists(self):
+        import re
+        kit = set(re.findall(r"(--[\w-]+):", (ROOT / "src/kit.css").read_text()))
+        for f in (ROOT / "src/style.css", ROOT / "src/stack/style.css", ROOT / "src/kit-page.css"):
+            css = f.read_text()
+            missing = set(re.findall(r"var\((--[\w-]+)", css)) - kit - set(re.findall(r"(--[\w-]+):", css))
+            self.assertFalse(missing, f"{f} uses unknown tokens: {missing}")
+
+
+class Market(unittest.TestCase):
+    def test_split_counts_unlisted_places_as_rest(self):
+        self.assertEqual(mk.split([("United States", 20), ("China", 30)], 100), {"us": 20.0, "china": 30.0, "rest": 50.0})
+
+    def test_flows_skip_incomplete_quarter_and_merge_smuggled(self):
+        row = lambda owner, end, v, notes="": {"maker": "Nvidia", "owner": owner, "end": end, "h100e": v, "notes": notes}  # noqa: E731
+        f = mk.flows([row("China", "2025-12-31", "10"), row("China (smuggled)", "2025-12-31", "5"), row("Google", "2025-12-31", "85"),
+                      row("Google", "2026-03-31", "99", "Incomplete: early")])
+        self.assertEqual((f["asOf"], f["total"]), ("2025-12-31", 100))
+        self.assertIn(["Nvidia", "China", 15], f["links"])
+
+    def test_squeeze_waits_for_nvidia(self):
+        row = lambda d, end, v: {"designer": d, "end": end, "hbm": v, "packaging": v, "logic": v}  # noqa: E731
+        s = mk.squeeze([row("NVIDIA", "2025-12-31", "60"), row("AMD", "2025-12-31", "10"), row("Other", "2025-12-31", "30"), row("AMD", "2026-03-31", "")])
+        self.assertEqual((s["asOf"], s["series"][0]["points"]), ("2025-12-31", [["2025-12-31", 70.0]]))
+
+    def test_story_matches_the_charts_it_links_to(self):
+        d = json.loads((ROOT / "public/data/stack.json").read_text())
+        s, rows = d["story"], {r["name"]: r for r in d["market"]["powers"]["rows"]}
+        self.assertEqual(s["race"]["chips"]["us"], rows["AI chips received"]["us"])
+        self.assertEqual(s["race"]["power"]["china"], rows["Electricity"]["china"])
+        self.assertAlmostEqual(s["wall"]["series"][1]["points"][-1][1], s["wall"]["limit"], places=1)
+        self.assertFalse(any(".." in f["body"] or not f["body"] for f in s.values()))
+
+    def test_ordinals(self):
+        self.assertEqual([mk.ordinal(n) for n in (1, 2, 3, 11, 21, 67, 112)], ["1st", "2nd", "3rd", "11th", "21st", "67th", "112th"])
+
+    def test_electricity_agrees_across_charts(self):
+        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
+        bar = next(r for r in bundle["market"]["powers"]["rows"] if r["name"] == "Electricity")
+        shares = dict(next(c for c in bundle["control"] if c["id"] == "power")["shares"])
+        self.assertAlmostEqual(bar["china"], shares["China"], places=1)
+
+
+if __name__ == "__main__":
+    unittest.main()

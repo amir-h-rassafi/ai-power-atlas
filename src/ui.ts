@@ -68,15 +68,15 @@ export function getAdoptionForQuarter(
 export function renderKpiStrip(
   container: HTMLElement,
   atlas: AtlasSummary,
-  medianPct: number
+  medianPct: number | null
 ): void {
   container.textContent = '';
   const items = [
     { label: 'Economies', value: `${atlas.stats.adoptionEconomies}` },
-    { label: 'Global Median', value: `${medianPct.toFixed(1)}%` },
+    ...(medianPct === null ? [] : [{ label: 'Global median', value: `${medianPct.toFixed(1)}%` }]),
     { label: 'Campuses', value: `${atlas.stats.epochCampuses}` },
-    { label: 'Tracked Power', value: `${(atlas.stats.totalTrackedMw / 1000).toFixed(1)} GW` },
-    { label: 'Cited Shifts', value: `${atlas.stats.recentEvents}` },
+    { label: 'Tracked IT power', value: `${(atlas.stats.totalTrackedMw / 1000).toFixed(1)} GW` },
+    { label: 'News items', value: `${atlas.stats.recentEvents}` },
   ];
   for (const it of items) {
     const cell = el('div', 'telemetry-cell');
@@ -91,6 +91,7 @@ export function buildGlobalMedianSpark(values: number[]): SVGSVGElement {
   svg.setAttribute('width', '46');
   svg.setAttribute('height', '16');
 
+  if (values.length < 2) return svg;
   const min = Math.min(...values) - 1;
   const max = Math.max(min + 2, Math.max(...values) + 0.5);
   const pts = values.map((v, i) => {
@@ -223,28 +224,29 @@ export function renderBriefTab(
   const usShare =
     us && atlas.stats.totalTrackedMw > 0
       ? ((us.tracked_mw / atlas.stats.totalTrackedMw) * 100).toFixed(1)
-      : '82.2';
+      : null;
   const uaeVal = uae ? getAdoptionForQuarter(uae, quarter.key) : null;
   const usVal = us ? getAdoptionForQuarter(us, quarter.key) : null;
 
   const divCard = el('article', 'divergence-card');
   divCard.append(
-    el('span', 'divergence-kicker', `Structural Divergence · ${quarter.label}`),
-    el('h2', 'divergence-title', 'Usage concentrates in smaller digital hubs while US anchors global compute.'),
+    el('span', 'divergence-kicker', `Who uses AI, ${quarter.label}`),
+    el('h2', 'divergence-title', 'Small digital hubs use AI most. The US holds most of the compute.'),
     el(
       'p',
       'divergence-copy',
-      `UAE (${uaeVal?.toFixed(1) ?? '73.3'}%) leads working-age GenAI diffusion—over 2x the United States (${usVal?.toFixed(1) ?? '33.0'}%)—yet the US concentrates ${usShare}% (${((us?.tracked_mw ?? 13552) / 1000).toFixed(1)} GW) of tracked training power.`
+      `UAE (${uaeVal?.toFixed(1)}%) leads in AI use among working-age people, against the United States (${usVal?.toFixed(1)}%). The US holds ${usShare}% (${((us?.tracked_mw ?? 0) / 1000).toFixed(1)} GW) of tracked IT power.`
     )
   );
-  body.appendChild(divCard);
+  // The card makes one claim from three figures, so it needs all three.
+  if (usShare !== null && uaeVal !== null && usVal !== null) body.appendChild(divCard);
 
   // Dual Adoption vs Compute Leaderboard with inline bars
   const rankGrid = el('div', 'rank-grid');
-  const maxAd = Math.max(1, getAdoptionForQuarter(sortedAd[0] ?? atlas.topAdoption[0], quarter.key) ?? 75);
+  const maxAd = Math.max(1, (sortedAd[0] ? getAdoptionForQuarter(sortedAd[0], quarter.key) : null) ?? 1);
 
   const adCard = el('div', 'rank-card');
-  adCard.appendChild(el('h3', 'section-heading', `Top Adoption (${quarter.label})`));
+  adCard.appendChild(el('h3', 'section-heading', `Most AI use`));
   const adList = el('ul', 'rank-list');
   for (const c of sortedAd) {
     const val = getAdoptionForQuarter(c, quarter.key) ?? 0;
@@ -264,9 +266,9 @@ export function renderBriefTab(
   }
   adCard.appendChild(adList);
 
-  const maxMw = Math.max(1, atlas.topCompute[0]?.tracked_mw ?? 13552);
+  const maxMw = Math.max(1, atlas.topCompute[0]?.tracked_mw ?? 1);
   const compCard = el('div', 'rank-card');
-  compCard.appendChild(el('h3', 'section-heading', 'Top Compute (MW)'));
+  compCard.appendChild(el('h3', 'section-heading', 'Most AI power (MW)'));
   const compList = el('ul', 'rank-list');
   for (const c of atlas.topCompute.slice(0, 6)) {
     const li = el('li');
@@ -291,7 +293,7 @@ export function renderBriefTab(
   // Recent Cited Events
   const filteredEvents =
     driverFilter === 'ALL' ? atlas.events : atlas.events.filter((e) => e.powerDriver === driverFilter);
-  body.appendChild(el('h2', 'section-heading', `Cited Global Shifts (${filteredEvents.length})`));
+  body.appendChild(el('h2', 'section-heading', `News (${filteredEvents.length})`));
 
   for (const ev of filteredEvents.slice(0, 22)) {
     const card = el('article', 'card card-clickable');
@@ -318,7 +320,7 @@ export function renderBriefTab(
       title.textContent = ev.title;
     }
 
-    const metaDesc = el('p', 'card-desc', `${ev.sourceName} · ${ev.city} — ${ev.excerpt}`);
+    const metaDesc = el('p', 'card-desc', `${ev.sourceName} · ${ev.city}. ${ev.excerpt}`);
     card.append(tagRow, title, metaDesc);
     body.appendChild(card);
   }
@@ -336,7 +338,7 @@ export function renderCountryProfileTab(
 
   const topMeta = el('div', 'tag-row');
   topMeta.append(
-    el('span', 'section-heading', `Country Dossier · ${country.iso3}`),
+    el('span', 'section-heading', `Country`),
     el('span', 'badge', country.bottleneck || 'Tracked')
   );
   body.append(topMeta, el('h2', 'profile-serif-title', country.name));
@@ -345,7 +347,7 @@ export function renderCountryProfileTab(
   const activeVal = getAdoptionForQuarter(country, quarter.key);
   const hero = el('div', 'hero-stat');
   const heroLeft = el('div');
-  heroLeft.appendChild(el('div', 'section-heading', `GenAI Adoption · ${quarter.label}`));
+  heroLeft.appendChild(el('div', 'section-heading', `People using AI, ${quarter.label}`));
 
   const numRow = el('div');
   numRow.appendChild(
@@ -353,7 +355,7 @@ export function renderCountryProfileTab(
   );
   if (country.adoption_delta !== null) {
     const sign = country.adoption_delta >= 0 ? '+' : '';
-    numRow.appendChild(el('span', 'delta-up', `${sign}${country.adoption_delta.toFixed(1)}pp YoY`));
+    numRow.appendChild(el('span', 'delta-up', `${sign}${country.adoption_delta.toFixed(1)} points in a year`));
   }
   heroLeft.appendChild(numRow);
   heroLeft.appendChild(
@@ -382,7 +384,7 @@ export function renderCountryProfileTab(
   const scores = country.scores || {};
   if (Object.keys(scores).length > 0) {
     const scoreCard = el('div', 'card');
-    scoreCard.appendChild(el('h3', 'section-heading', '5-Pillar AI Power Breakdown'));
+    scoreCard.appendChild(el('h3', 'section-heading', 'AI power score'));
     for (const [k, label] of [
       ['compute', 'Compute'],
       ['energy', 'Energy'],
@@ -410,7 +412,7 @@ export function renderCountryProfileTab(
 
   // Physical Assets inside country
   const localAssets = assets.filter((a) => a.iso3 === country.iso3);
-  body.appendChild(el('h3', 'section-heading', `Strategic Assets in ${country.iso3} (${localAssets.length})`));
+  body.appendChild(el('h3', 'section-heading', `Sites (${localAssets.length})`));
   for (const a of localAssets.slice(0, 10)) {
     const card = el('article', 'card card-clickable');
     card.addEventListener('click', () => onSelectAsset(a));
@@ -426,7 +428,7 @@ export function renderCountryProfileTab(
 
   const localEvents = events.filter((e) => e.countryIso === country.iso3);
   if (localEvents.length > 0) {
-    body.appendChild(el('h3', 'section-heading', `Recent Shifts (${localEvents.length})`));
+    body.appendChild(el('h3', 'section-heading', `Recent news (${localEvents.length})`));
     for (const ev of localEvents.slice(0, 6)) {
       const card = el('article', 'card');
       const tr = el('div', 'tag-row');
@@ -458,7 +460,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   hero.append(el('p', 'card-desc', `${asset.city || asset.country} · Coordinates: ${asset.lat}, ${asset.lon}`));
   const href = sanitizeHttpUrl(asset.sourceUrl);
   if (href) {
-    const a = el('a', 'icon-pill', 'Primary Source ↗');
+    const a = el('a', 'icon-pill', 'Source');
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -467,7 +469,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   body.appendChild(hero);
 
   const specs = el('div', 'card');
-  specs.appendChild(el('h3', 'section-heading', 'Physical & Infrastructure Telemetry'));
+  specs.appendChild(el('h3', 'section-heading', 'Site details'));
   const rows: Array<[string, string]> = [
     ['Power Capacity', asset.powerMw ? `${asset.powerMw} MW` : 'Strategic Fab / Policy'],
     ['H100 Equivalents', asset.h100e ? `${asset.h100e.toLocaleString()}` : '—'],
@@ -490,7 +492,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
 
   if (asset.timeline && asset.timeline.length > 0) {
     const tl = el('div', 'card');
-    tl.appendChild(el('h3', 'section-heading', 'Epoch AI Buildout History (PIT)'));
+    tl.appendChild(el('h3', 'section-heading', 'Build history, Epoch AI'));
     for (const step of asset.timeline) {
       const r = el('div', 'tag-row');
       r.append(
@@ -514,7 +516,7 @@ export function renderAssetsTab(
 ): void {
   body.textContent = '';
 
-  body.appendChild(el('h2', 'section-heading', `Strategic Watchlist (${atlas.watchlist.length})`));
+  body.appendChild(el('h2', 'section-heading', `Companies to watch (${atlas.watchlist.length})`));
   for (const w of atlas.watchlist) {
     const card = el('article', 'card card-clickable');
     card.addEventListener('click', () => onSelectCountry(w.focusIso3));
@@ -541,7 +543,7 @@ export function renderAssetsTab(
   const visibleAssets =
     assetFilter === 'ALL' ? assets : assets.filter((a) => a.assetClass === assetFilter);
   const sortedAssets = [...visibleAssets].sort((a, b) => (b.powerMw || 0) - (a.powerMw || 0));
-  body.appendChild(el('h2', 'section-heading', `Physical & Strategic Nodes (${sortedAssets.length})`));
+  body.appendChild(el('h2', 'section-heading', `Sites (${sortedAssets.length})`));
   for (const a of sortedAssets.slice(0, 28)) {
     const card = el('article', 'card card-clickable');
     card.addEventListener('click', () => onSelectAsset(a));

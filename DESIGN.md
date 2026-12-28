@@ -1,41 +1,61 @@
-# Design System v2.0: Obsidian & Paper Editorial Atlas
+# Design kit: an engraved atlas
 
-A calm, editorial geospatial instrument designed around the **5-Second Rule**: any reader immediately sees *where* AI power sits or shifted, *why* (physical compute, energy, policy, model leaps, or population adoption), and *which primary source proves it* — with **zero color collisions** between demographic adoption and physical hardware clusters.
+One idea runs through every page: **ink on a map. Colour says who; the thickness of the engraved line says how much.** See it live in `kit.html`, which imports the same files as the site and so cannot drift from it.
 
-## 1. Dual Theme Architecture
+| File | What it gives you |
+| :--- | :--- |
+| `src/kit.css` | Colours, type, side menu, controls, hover card, callouts, key, and the texture as `.weave-1` to `.weave-5`. **The only file that defines a colour.** |
+| `src/engrave.ts` | The texture for canvas and SVG: engraved lines, coast ripples, and SVG fills (`url(#weave-us)`) |
+| `src/map.ts` | `createMap()`: the world map with zoom, hover, marks, threads and callouts. Give it a `Scene`; it knows nothing about the data |
+| `src/kit.ts` | Side menu, theme switch, and `token()` to read a colour from code |
 
-### Orbital Obsidian (`[data-theme="dark"]` — Default)
-| Role | Hex / Value | Usage |
+## Inks
+The map is a dark stage in both themes, and every part of the world has its own vivid ink. The page around it stays quiet, so the map is seen first.
+
+| Part of the world | Token | On the map |
 | :--- | :--- | :--- |
-| Deep Space / Ocean | `#060a10` / `#0a1524` | Orbital canvas with subtle indigo horizon glow |
-| Landmass Base | `#0f1a2b` | Polygons without GenAI diffusion data |
-| Frosted Chrome | `rgba(11, 17, 26, 0.86)` | Top command bar, telemetry ribbon, insight drawer, timeline bar |
-| Elevated Card | `#121c2a` | Shift cards, watchlist theses, asset nodes |
-| Hairline Border | `rgba(148, 163, 184, 0.14)` | Subtle 1px dividers |
-| Text Primary / Muted | `#f1f5f9` / `#94a3b8` | Editorial serif & sans ink vs secondary telemetry |
+| United States | `--us` | coral |
+| China | `--china` | gold |
+| Europe | `--europe` | sky |
+| Asia-Pacific | `--asia` | mint |
+| Middle East | `--mideast` | pink |
+| Rest of the Americas | `--americas` | lilac |
+| Africa | `--africa` | sand |
 
-### Editorial Paper (`[data-theme="light"]` — Financial Times Palette)
-| Role | Hex / Value | Usage |
-| :--- | :--- | :--- |
-| Ocean / Backdrop | `#dce4ef` | Soft cartographic sea |
-| Unshaded Land | `#edeae2` | Warm archival paper landmass |
-| Frosted Chrome | `rgba(245, 242, 235, 0.92)` | Warm ivory header, ribbon, drawer & timeline |
-| Surface Card | `#ffffff` | Crisp editorial cards |
-| Hairline Border | `#e6e1d6` | Warm paper hairlines |
-| Text Primary / Muted | `#111827` / `#4b5563` | Editorial black ink & slate |
+`src/regions.ts` says which country belongs where. Seven inks are too many to tell apart by colour alone for colour-blind readers, so place, the country card and labels always carry the name too. Charts below the map use only coral, gold and neutral teal.
 
-## 2. Zero-Collision Semantic Color System
+Put anything that belongs on the map inside `.stage`: it swaps the page tokens for the stage's own. Page tokens are `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`; pace is `--ahead` and `--behind`; rankings are `--lead` and `--n1` to `--n4`.
 
-- **Country Population Adoption Choropleth (Cool Cobalt → Ice-Cyan ramp):**
-  - Obsidian: `#0f1a2b` → `#162944` → `#1d4ed8` → `#0284c7` → `#38bdf8` → `#7dd3fc`
-  - Paper: `#edeae2` → `#dbeafe` → `#93c5fd` → `#3b82f6` → `#1d4ed8` → `#1e3a8a`
-- **Compute Night-Lights (MW-scaled):** Warm **Amber-Gold** (`#f59e0b` outer glow halo + `#fef3c7` bright core) so 101 data centers shine unmistakably over blue country fills.
-- **Nuclear & Grid Anchors:** Emerald (`#10b981`).
-- **Foundries, EUV & Sovereign Chokepoints:** Soft Violet (`#c084fc`).
-- **Supply-Chain Corridors:** Curved great-circle arcs (`rgba(251, 191, 36, 0.45)` dark / `rgba(14, 116, 144, 0.42)` light).
-- **Live 7d Shifts:** Coral-Rose pulse rings (`#fb7185`).
+After changing a colour, check text at 4.5:1 and shapes at 3:1 in both themes.
 
-## 3. Typography & Telemetry Rules
-- **Display Serif (`Instrument Serif`):** Editorial headlines, Divergence thesis, and selected Country/Asset titles.
-- **UI Sans (`Inter`):** Navigation, descriptions, controls (`tabular-nums` everywhere).
-- **Telemetry Mono (`JetBrains Mono`):** Horizon-culled globe hub callouts, `%`, `GW`, `H100e`, stock tickers, ISO codes, and PIT timestamps.
+## Guide
+First-time visitors are offered a one-minute tour (`src/stack/tour.ts`). It flies the map to six places, shows one number at each, then asks what brings them here and links to the matching page. On phones the invitation is the button at the top, not a card. It never starts by itself, can be skipped at any stop, is offered once, and stays available from "Take the tour". Every number is read from the data; a stop whose figure is missing is left out. People who ask their system for less motion get no flight.
+
+## Texture
+- **Solid means counted. Engraved means the remainder, a projection, or an amount on the map.**
+- Words never sit on the texture.
+- Lines run unbroken across borders; only their thickness changes. Bare land means no data.
+- No gradients and no shadows. The texture is the only ornament.
+
+## Page
+- **The map comes first on every page** except the data tables: the answer as the title, the map that shows it, a key, then the evidence in cards.
+- Each page has its own scene in `src/stack/stage.ts`. Changing page re-inks the same map.
+- Up to five callouts, placed on open sea where they fit, each linking to its evidence.
+- Marks differ by shape as well as colour: disc for a campus, diamond for a chip supply site, ring for a power site, brass disc for news.
+- Anything on the map can also be reached without it: country search, a country card, and the cards below.
+
+## Type and controls
+Bricolage Grotesque for headings (20 to 40px), Inter for everything else (15px, nothing under 12px). Sentence case, tabular figures. Corners are 6px. Fields and zoom buttons are at least 40px high. Motion lasts half a second and switches off when the reader asks for reduced motion.
+
+## Quality bar
+Check these before a release, on every page, in both themes:
+- WCAG 2.2 AA: no violations in axe-core, and the whole page usable by keyboard with a visible focus ring.
+- Lighthouse on the built site: accessibility and best practices at 100, layout shift under 0.1, largest paint under 2.5 s.
+- Touch targets on phones at least 44px high. Changing page moves focus to the new heading, so screen readers hear it.
+- Broken data: with any one part of the data missing, the page and map still open and only the affected section says its figures are missing.
+- Chrome, Firefox and Safari's engine; widths from 320px up with no sideways scroll.
+
+## Charts
+- Split bars for shares by country, a flow chart for who owns the chips, ring-to-dot rows for change, circles for two measures at once, indexed log lines for pace.
+- Every chart names its source, says what it leaves out, and has labels or a table that replace colour.
+- Never use two y-axes. Bars that show a percentage run to 100.

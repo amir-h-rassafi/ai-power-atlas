@@ -1,0 +1,288 @@
+{
+ "_readme": "Hand-reviewed facts with no open machine-readable feed. Each needs asOf, source and url. The build flags any entry past reviewBy as due for review; it never edits these numbers.",
+ "control": [
+  {
+   "id": "euv",
+   "layer": "compute",
+   "name": "EUV lithography",
+   "asOf": "2026-12-28",
+   "reviewBy": "2027-12-31",
+   "basis": "Sole maker",
+   "shares": [
+    [
+     "ASML",
+     100
+    ]
+   ],
+   "source": "ASML",
+   "url": "https://www.asml.com/en/products/euv-lithography-systems"
+  },
+  {
+   "id": "foundry",
+   "layer": "compute",
+   "name": "Contract chipmaking",
+   "asOf": "2026-09-30",
+   "reviewBy": "2027-03-31",
+   "basis": "Foundry revenue, Q3 2026",
+   "shares": [
+    [
+     "TSMC",
+     74.0
+    ],
+    [
+     "Samsung",
+     5.4
+    ],
+    [
+     "SMIC",
+     5.1
+    ]
+   ],
+   "source": "TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
+  },
+  {
+   "id": "hbm",
+   "layer": "memory",
+   "name": "High-bandwidth memory",
+   "asOf": "2026-09-30",
+   "reviewBy": "2027-03-31",
+   "basis": "HBM revenue, Q3 2026",
+   "shares": [
+    [
+     "SK hynix",
+     44
+    ],
+    [
+     "Samsung",
+     35
+    ],
+    [
+     "Micron",
+     21
+    ]
+   ],
+   "source": "Counterpoint Research",
+   "url": "https://counterpointresearch.com/cn/insights/hbm-share-q3-2026"
+  },
+  {
+   "id": "essd",
+   "layer": "storage",
+   "name": "Enterprise SSDs",
+   "asOf": "2026-09-30",
+   "reviewBy": "2027-03-31",
+   "basis": "Enterprise SSD revenue, Q3 2026",
+   "shares": [
+    [
+     "Samsung",
+     31.9
+    ],
+    [
+     "SK hynix Group",
+     22.4
+    ],
+    [
+     "Micron",
+     19.3
+    ]
+   ],
+   "source": "TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html"
+  },
+  {
+   "id": "aiswitch",
+   "layer": "network",
+   "name": "AI Ethernet switches",
+   "asOf": "2025-12-31",
+   "reviewBy": "2027-04-30",
+   "basis": "AI back-end Ethernet switch sales, 2025; only the pair's combined share is published",
+   "shares": [
+    [
+     "Celestica + NVIDIA",
+     50
+    ]
+   ],
+   "source": "Dell'Oro Group",
+   "url": "https://www.delloro.com/newsroom/ethernet-more-than-doubles-size-of-infiniband-as-the-leading-fabric-for-ai-scale-out-networks-in-2025/"
+  }
+ ],
+ "market": {
+  "asOf": "2026-12-28",
+  "reviewBy": "2027-03-01",
+  "appSpend": {
+   "source": "Menlo Ventures, State of Enterprise AI 2026",
+   "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+   "asOf": "2026-09-30",
+   "note": "Annualised US-focused estimates by an investor in Anthropic and several AI apps.",
+   "totalBn": 77.3,
+   "previousBn": 19,
+   "labsShareOfCoding": 70,
+   "startupShare": 77,
+   "domains": [
+    [
+     "Coding",
+     34.0,
+     7.7
+    ],
+    [
+     "Enterprise chatbots",
+     25.0,
+     3.0
+    ],
+    [
+     "Healthcare",
+     3.7,
+     2.5
+    ],
+    [
+     "Customer support",
+     2.7,
+     4.3
+    ],
+    [
+     "Legal",
+     1.8,
+     2.8
+    ],
+    [
+     "IT",
+     1.6,
+     2.3
+    ],
+    [
+     "Sales",
+     1.4,
+     3.6
+    ],
+    [
+     "Marketing",
+     1.2,
+     1.8
+    ],
+    [
+     "HR",
+     0.9,
+     2.5
+    ]
+   ],
+   "incumbentLed": [
+    "IT",
+    "HR",
+    "Customer support",
+    "Marketing"
+   ]
+  },
+  "modelShare": {
+   "source": "Menlo Ventures, State of Enterprise AI 2026",
+   "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+   "asOf": "2026-09-30",
+   "shares": [
+    [
+     "Anthropic",
+     40,
+     55
+    ],
+    [
+     "OpenAI",
+     27,
+     31
+    ],
+    [
+     "Google",
+     21,
+     9
+    ]
+   ],
+   "openShare": 4,
+   "chinaShareOfOpen": 89
+  },
+  "vc": {
+   "source": "Crunchbase News",
+   "url": "https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/",
+   "asOf": "2026-09-30",
+   "period": "Q3 2026",
+   "totalBn": 159,
+   "aiBn": 102,
+   "aiShare": 64,
+   "physicalUrl": "https://news.crunchbase.com/venture/physical-ai-funding-startups-robotics-aerospace-h1-2026/",
+   "physicalBn": 47.4,
+   "physicalPreviousBn": 26.4
+  },
+  "companies": [
+   {
+    "name": "Cursor",
+    "domain": "Coding",
+    "usdBn": 2.0,
+    "asOf": "2026-03",
+    "basis": "reported",
+    "url": "https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue"
+   },
+   {
+    "name": "Cognition",
+    "domain": "Coding",
+    "usdBn": 1.4,
+    "asOf": "2026-12",
+    "fromBn": 0.9,
+    "fromDate": "2026-09",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+   },
+   {
+    "name": "ElevenLabs",
+    "domain": "Voice",
+    "usdBn": 0.6,
+    "asOf": "2026-09",
+    "fromBn": 0.33,
+    "fromDate": "2025-12",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/"
+   },
+   {
+    "name": "Lovable",
+    "domain": "App building",
+    "usdBn": 0.6,
+    "asOf": "2026-09",
+    "fromBn": 0.5,
+    "fromDate": "2026-06",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/09/24/lovables-annualized-revenue-crosses-600m-as-vibe-coding-takes-off/"
+   },
+   {
+    "name": "Clio",
+    "domain": "Legal",
+    "usdBn": 0.5,
+    "asOf": "2026-05",
+    "fromBn": 0.2,
+    "fromDate": "2024-06",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/05/13/clios-500m-milestone-arrives-just-as-anthropic-ups-the-ante/"
+   },
+   {
+    "name": "Glean",
+    "domain": "Workplace search",
+    "usdBn": 0.3,
+    "asOf": "2026-05",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/05/28/gleans-top-line-crosses-300m-as-ai-budget-cutting-becomes-its-major-selling-point/"
+   },
+   {
+    "name": "Sierra",
+    "domain": "Customer support",
+    "usdBn": 0.2,
+    "asOf": "2026-05",
+    "fromBn": 0.1,
+    "fromDate": "2025-11",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/07/08/these-ai-startups-are-growing-revenue-at-faster-and-faster-rates/"
+   },
+   {
+    "name": "Harvey",
+    "domain": "Legal",
+    "usdBn": 0.19,
+    "asOf": "2025-12",
+    "basis": "company",
+    "url": "https://techcrunch.com/2026/05/13/clios-500m-milestone-arrives-just-as-anthropic-ups-the-ante/"
+   }
+  ]
+ }
+}

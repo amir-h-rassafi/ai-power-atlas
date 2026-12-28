@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# One data job at a time, so pushes never race.
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
 jobs:
   scrape-daily:
     runs-on: ubuntu-latest
@@ -30,6 +35,7 @@ jobs:
           git add data/history/ public/data/ public/feed.xml public/llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): daily AI power shifts sync"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."

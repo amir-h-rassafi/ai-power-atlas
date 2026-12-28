@@ -1,0 +1,52 @@
+name: Rebuild AI Stack
+
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Publish even if a headline moved more than the plausibility limit
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One data job at a time, so pushes never race.
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Exits non-zero, and so publishes nothing, if the result fails validation.
+      - name: Fetch sources and rebuild the bundle
+        run: python3 scripts/build_stack.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Test the bundle
+        run: python3 -m unittest discover tests
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/stack/ public/data/stack.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): rebuild AI stack bundle"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi

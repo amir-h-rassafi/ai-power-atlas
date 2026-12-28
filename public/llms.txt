@@ -8,6 +8,7 @@ Epoch AI tracked campuses: 101 (16488.5 MW)
 Recent cited events: 85
 
 ## Public Machine-Readable Endpoints
+- `./data/stack.json`: Growth, headline metrics, supplier concentration and source freshness for each layer of the AI stack. The `market` object covers US and China shares, supply limits, chip ownership, model use and product growth.
 - `./data/atlas.json`: Summary KPIs, adoption vs. compute rankings, cited daily shifts, watchlist.
 - `./data/countries.geojson`: 147+ countries joined with quarterly AI adoption (%) & power profiles.
 - `./data/assets.geojson`: Tracked hyperscale campuses, nuclear PPAs, semiconductor fabs & sovereign hubs.

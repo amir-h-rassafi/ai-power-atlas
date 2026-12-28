@@ -1,10 +1,15 @@
 # AI Power Atlas
 
-Interactive 3D Earth observatory tracking **where global AI power is shifting right now and why** — combining **country-level population AI adoption (%)** across 147 economies, **hyperscale compute campuses (MW & H100e)**, **energy & nuclear baseload nodes**, **sovereign policy**, and **cited daily events**.
+Two views of the AI build-out, rebuilt from open data:
+
+- **The atlas** (`index.html`): who is ahead (US, China, everyone else), what blocks growth, who designs and owns the chips, what frontier models are used for, and where AI products are growing. Below that: eight layers from models to energy, a gigawatt simulator, and every series as CSV.
+- **Offline copy**: after a build, `python3 scripts/export_html.py` writes self-contained pages to `local/`.
+- **The news map** (`atlas.html`): an interactive 3D Earth observatory tracking **where global AI power is shifting right now and why** — combining **country-level population AI adoption (%)** across 147 economies, **hyperscale compute campuses (MW & H100e)**, **energy & nuclear baseload nodes**, **sovereign policy**, and **cited daily events**.
 
 ## Live Observatory
 
-- **Interactive Globe:** <https://amir-h-rassafi.github.io/ai-power-atlas/>
+- **The atlas, every finding on one map:** <https://amir-h-rassafi.github.io/ai-power-atlas/>
+- **Site explorer, with timeline and country profiles:** <https://amir-h-rassafi.github.io/ai-power-atlas/atlas.html>
 - **RSS 2.0 Feed:** <https://amir-h-rassafi.github.io/ai-power-atlas/feed.xml>
 
 ## Features
@@ -20,6 +25,10 @@ Interactive 3D Earth observatory tracking **where global AI power is shifting ri
 ```bash
 # 1. Run live scrapers & generate public GeoJSON/JSON/RSS bundle (Python 3.12 stdlib only)
 python3 scripts/run_pipeline.py --mode full
+
+# Rebuild the stack bundle (add --offline to use the committed cache)
+python3 scripts/build_stack.py
+python3 -m unittest discover tests
 
 # 2. Install frontend deps & run locally
 npm install

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>News map | AI Power Atlas</title>
+    <meta
+      name="description"
+      content="Daily AI news, data centers, power and chip sites on a world map of AI use, with sources."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238a2560'/%3E%3Cpath d='M5 10q5.5-4 11 0t11 0M5 17q5.5-4 11 0t11 0M5 24q5.5-4 11 0t11 0' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <script>
+      try { const t = localStorage.getItem('atlas-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <aside id="side" class="side" aria-label="Menu"></aside>
+
+    <header class="toolbar">
+      <h1 class="vh">AI news map</h1>
+      <div class="driver-pills" role="group" aria-label="Filter power drivers">
+        <button class="driver-pill is-active" data-driver="ALL" type="button">All</button>
+        <button class="driver-pill" data-driver="COMPUTE_INFRA" type="button">
+          <span class="dot dot--compute"></span>Compute
+        </button>
+        <button class="driver-pill" data-driver="ENERGY_GRID" type="button">
+          <span class="dot dot--energy"></span>Energy
+        </button>
+        <button class="driver-pill" data-driver="MODEL_RESEARCH" type="button">
+          <span class="dot dot--model"></span>Models
+        </button>
+        <button class="driver-pill" data-driver="STRATEGIC_POLICY" type="button">
+          <span class="dot dot--policy"></span>Policy
+        </button>
+        <button class="driver-pill" data-driver="TRENDING_USE_CASES" type="button">
+          <span class="dot dot--usecase"></span>Use cases
+        </button>
+        <button
+          id="corridors-toggle"
+          class="driver-pill is-active"
+          type="button"
+          aria-pressed="true"
+          title="Show or hide supply routes"
+        >
+          <span class="arc-swatch" aria-hidden="true"></span>Supply routes
+        </button>
+      </div>
+      <div class="toolbar-end">
+        <p id="sync-status" class="sync"></p>
+        <div class="search-wrap">
+          <input
+            id="jump-search"
+            class="jump-search"
+            type="search"
+            placeholder="Find a country or site"
+            aria-label="Find a country or site"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <a class="icon-pill" href="./feed.xml" target="_blank" rel="noopener noreferrer" title="Subscribe to RSS 2.0 feed">
+          RSS
+        </a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div id="map-stage" class="map-stage stage">
+        <div id="globe-map" class="globe-map" aria-label="Interactive 3D Earth AI Power Globe"></div>
+
+        <div id="hub-labels" class="hub-labels" role="group" aria-label="Key countries"></div>
+
+        <div id="kpi-strip" class="telemetry-ribbon" aria-label="Global atlas summary"></div>
+
+        <div id="map-tooltip" class="map-tooltip" role="status" hidden></div>
+
+        <div class="map-legend">
+          <div class="legend-title">
+            <span id="legend-quarter-title">People using AI (Q2 2026)</span>
+            <span class="legend-sub">Microsoft AI Economy Institute · Epoch AI</span>
+          </div>
+          <div class="legend-scale">
+            <span>0%</span>
+            <div class="scale-bar" aria-hidden="true">
+              <i class="sw sw-1"></i>
+              <i class="sw sw-2"></i>
+              <i class="sw sw-3"></i>
+              <i class="sw sw-4"></i>
+              <i class="sw sw-5"></i>
+            </div>
+            <span>75%+</span>
+          </div>
+          <div class="legend-pins"><span><i class="dot" style="background:var(--us)"></i>US</span><span><i class="dot" style="background:var(--china)"></i>China</span><span><i class="dot" style="background:var(--europe)"></i>Europe</span><span><i class="dot" style="background:var(--asia)"></i>Asia-Pacific</span><span><i class="dot" style="background:var(--mideast)"></i>Middle East</span><span><i class="dot" style="background:var(--americas)"></i>Americas</span><span><i class="dot" style="background:var(--africa)"></i>Africa</span></div>
+          <div class="legend-pins">
+            <span><i class="dot dot--compute"></i>Data center</span>
+            <span><i class="dot dot--energy"></i>Power</span>
+            <span><i class="dot dot--policy"></i>Chips and policy</span>
+            <span><i class="arc-swatch"></i>Supply routes</span>
+            <span><i class="dot dot--pulse"></i>News</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="drawer" aria-label="Insight drawer">
+        <div class="drawer-tabs" role="tablist">
+          <button id="tab-brief" class="drawer-tab is-active" type="button" role="tab" aria-selected="true">
+            Daily brief
+          </button>
+          <button id="tab-profile" class="drawer-tab" type="button" role="tab" aria-selected="false">
+            Profile
+          </button>
+          <button id="tab-assets" class="drawer-tab" type="button" role="tab" aria-selected="false">
+            Sites
+          </button>
+        </div>
+
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </main>
+
+    <footer class="timeline-bar" aria-label="Quarterly adoption timeline playback">
+      <button id="play-btn" class="play-btn" type="button" aria-label="Play adoption timeline">Play</button>
+      <div class="timeline-meta">
+        <span class="tl-label">AI use in</span>
+        <strong id="active-quarter-label">Q2 2026</strong>
+      </div>
+      <div id="quarter-steps" class="quarter-steps" role="group" aria-label="Select quarter"></div>
+      <div class="median-pill">
+        <span id="global-median-stat" class="median-text">Median 15.4%</span>
+        <span id="global-spark" class="global-spark" aria-hidden="true"></span>
+      </div>
+      <div class="timeline-note" id="timeline-note">147 economies · share of people aged 15 to 64 using AI</div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

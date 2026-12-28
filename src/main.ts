@@ -1,6 +1,9 @@
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import './kit.css';
 import './style.css';
+import { setTheme, setupShell, theme, token as kitToken } from './kit';
+import { REGIONS, toneOf } from './regions';
 import type {
   AssetProps,
   AtlasSummary,
@@ -18,11 +21,6 @@ import {
   renderKpiStrip,
   type AssetFilter,
 } from './ui';
-
-const CHOROPLETH_RAMPS: Record<'dark' | 'light', string[]> = {
-  dark: ['#0f1a2b', '#162944', '#1d4ed8', '#0284c7', '#38bdf8', '#7dd3fc'],
-  light: ['#edeae2', '#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a'],
-};
 
 const COUNTRY_COORDS: Record<string, [number, number, number]> = {
   USA: [-98, 39, 3.2],
@@ -76,11 +74,9 @@ const CORRIDOR_LINKS: Array<[[number, number], [number, number], string]> = [
   [[17.43, 68.44], [2.35, 48.86], 'Nordic Hydro -> EU Compute'],
 ];
 
-type ThemeMode = 'dark' | 'light';
 type DrawerTab = 'brief' | 'profile' | 'assets';
 
 const state = {
-  theme: 'dark' as ThemeMode,
   tab: 'brief' as DrawerTab,
   driver: 'ALL' as PowerDriver,
   assetFilter: 'ALL' as AssetFilter,
@@ -111,8 +107,6 @@ const dom = {
   tabBrief: document.getElementById('tab-brief') as HTMLButtonElement,
   tabProfile: document.getElementById('tab-profile') as HTMLButtonElement,
   tabAssets: document.getElementById('tab-assets') as HTMLButtonElement,
-  themeToggle: document.getElementById('theme-toggle') as HTMLButtonElement,
-  themeLabel: document.getElementById('theme-label')!,
   corridorsToggle: document.getElementById('corridors-toggle') as HTMLButtonElement,
   jumpSearch: document.getElementById('jump-search') as HTMLInputElement,
   searchResults: document.getElementById('search-results')!,
@@ -139,26 +133,25 @@ function adoptionFieldForQuarter(q: QuarterMeta): string {
   return `adoption_${q.key}`;
 }
 
-function buildFillColorExpr(q: QuarterMeta, theme: ThemeMode): maplibregl.ExpressionSpecification {
+/** The globe sits on the kit's dark stage, so it reads the stage's tokens. */
+const token = (name: string): string => kitToken(name, document.getElementById('map-stage')!);
+
+/** Blend an ink into the land, so a place glows brighter as more of its people use AI. */
+function blend(ink: string, share: number): string {
+  const [a, b] = [ink, token('--land')].map((c) => c.match(/\d+/g)!.map(Number));
+  return `rgb(${a.map((v, i) => Math.round(v * share + b[i] * (1 - share))).join(', ')})`;
+}
+
+function buildFillColorExpr(q: QuarterMeta): maplibregl.ExpressionSpecification {
   const field = adoptionFieldForQuarter(q);
-  const r = CHOROPLETH_RAMPS[theme];
-  return [
-    'case',
-    ['==', ['get', field], null],
-    r[0],
-    [
-      'step',
-      ['get', field],
-      r[1],
-      12,
-      r[2],
-      25,
-      r[3],
-      40,
-      r[4],
-      55,
-      r[5],
-    ],
+  const codes = (state.countriesGeo?.features ?? []).map((f) => String(f.properties?.iso3));
+  const steps = (tone: string): unknown => {
+    const [a, b, c, d, e] = [0.22, 0.4, 0.58, 0.78, 1].map((share) => blend(token(tone), share));
+    return ['step', ['get', field], a, 12, b, 25, c, 40, d, 55, e];
+  };
+  const groups = REGIONS.map(([tone]) => [tone, codes.filter((iso) => toneOf(iso) === tone)] as const).filter(([, list]) => list.length);
+  return ['case', ['==', ['get', field], null], token('--land'),
+    groups.reduceRight<unknown>((rest, [tone, list]) => ['case', ['in', ['get', 'iso3'], ['literal', list]], steps(tone), rest], token('--land'))
   ] as unknown as maplibregl.ExpressionSpecification;
 }
 
@@ -216,8 +209,8 @@ function buildCorridorsGeo(): GeoJSON.FeatureCollection {
   };
 }
 
-function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
-  const isDark = theme === 'dark';
+function buildAtlasStyle(): maplibregl.StyleSpecification {
+  const isDark = theme() === 'dark';
   const q = currentQuarter();
   const eventGeo: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
@@ -232,10 +225,10 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
     version: 8,
     projection: { type: 'globe' },
     sky: {
-      'sky-color': isDark ? '#060a10' : '#dde5ef',
-      'horizon-color': isDark ? '#152540' : '#f5f2eb',
+      'sky-color': token('--bg'),
+      'horizon-color': token('--hover'),
       'sky-horizon-blend': 0.52,
-      'atmosphere-blend': 0.65,
+      'atmosphere-blend': 0,
     },
     sources: {
       graticule: { type: 'geojson', data: buildGraticule() },
@@ -258,7 +251,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         id: 'ocean-bg',
         type: 'background',
         paint: {
-          'background-color': isDark ? '#0a1524' : '#dce4ef',
+          'background-color': token('--sea'),
         },
       },
       {
@@ -266,7 +259,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         type: 'line',
         source: 'graticule',
         paint: {
-          'line-color': isDark ? 'rgba(56, 189, 248, 0.1)' : 'rgba(17, 24, 39, 0.08)',
+          'line-color': token('--line'),
           'line-width': 0.7,
         },
       },
@@ -275,7 +268,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         type: 'fill',
         source: 'countries',
         paint: {
-          'fill-color': buildFillColorExpr(q, theme),
+          'fill-color': buildFillColorExpr(q),
           'fill-opacity': 0.92,
         },
       },
@@ -284,7 +277,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         type: 'line',
         source: 'countries',
         paint: {
-          'line-color': isDark ? 'rgba(148, 163, 184, 0.34)' : 'rgba(100, 116, 139, 0.38)',
+          'line-color': token('--coast'),
           'line-width': 0.8,
         },
       },
@@ -294,7 +287,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         source: 'countries',
         filter: ['==', ['get', 'iso3'], state.selectedIso3],
         paint: {
-          'line-color': isDark ? '#7dd3fc' : '#1e3a8a',
+          'line-color': token('--text'),
           'line-width': 2.4,
         },
       },
@@ -306,7 +299,7 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
           visibility: state.showCorridors ? 'visible' : 'none',
         },
         paint: {
-          'line-color': isDark ? 'rgba(251, 191, 36, 0.48)' : 'rgba(14, 116, 144, 0.44)',
+          'line-color': token('--muted'),
           'line-width': 1.35,
           'line-dasharray': [3, 2.5],
         },
@@ -334,10 +327,10 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
             'match',
             ['get', 'assetClass'],
             'ENERGY_GRID',
-            '#10b981',
+            token('--cat-site'),
             'STRATEGIC_POLICY',
-            '#c084fc',
-            '#f59e0b',
+            token('--cat-site'),
+            token('--cat-compute'),
           ],
           'circle-opacity': isDark ? 0.36 : 0.24,
           'circle-blur': 0.75,
@@ -366,14 +359,14 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
             'match',
             ['get', 'assetClass'],
             'ENERGY_GRID',
-            '#10b981',
+            token('--bg'),
             'STRATEGIC_POLICY',
-            '#c084fc',
-            isDark ? '#fde68a' : '#d97706',
+            token('--cat-site'),
+            token('--cat-compute'),
           ],
           'circle-opacity': 0.94,
-          'circle-stroke-width': 1.2,
-          'circle-stroke-color': isDark ? '#0b0f14' : '#ffffff',
+          'circle-stroke-width': ['match', ['get', 'assetClass'], 'ENERGY_GRID', 2.2, 1.2],
+          'circle-stroke-color': ['match', ['get', 'assetClass'], 'ENERGY_GRID', token('--cat-site'), token('--bg')],
         },
       },
       {
@@ -383,10 +376,11 @@ function buildAtlasStyle(theme: ThemeMode): maplibregl.StyleSpecification {
         filter: state.driver === 'ALL' ? true : ['==', ['get', 'powerDriver'], state.driver],
         paint: {
           'circle-radius': 4,
-          'circle-color': isDark ? '#fb7185' : '#e11d48',
+          'circle-color': token('--cat-news'),
           'circle-opacity': 0.88,
           'circle-stroke-width': 4,
-          'circle-stroke-color': 'rgba(251, 113, 133, 0.26)',
+          'circle-stroke-color': token('--cat-news'),
+          'circle-stroke-opacity': 0.2,
         },
       },
     ],
@@ -482,6 +476,7 @@ function computeMedians(atlas: AtlasSummary): void {
       .map((c) => getAdoptionForQuarter(c, k))
       .filter((v): v is number => v !== null)
       .sort((a, b) => a - b);
+    if (!vals.length) continue;
     const mid = Math.floor(vals.length / 2);
     const med = vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
     state.mediansByQuarter[k] = Number(med.toFixed(1));
@@ -490,10 +485,10 @@ function computeMedians(atlas: AtlasSummary): void {
 
 function updateQuarterVisuals(): void {
   const q = currentQuarter();
-  const med = state.mediansByQuarter[q.key] ?? 15.4;
+  const med = state.mediansByQuarter[q.key] ?? null;
   dom.activeQuarterLabel.textContent = q.label;
-  dom.legendQuarterTitle.textContent = `GenAI Population Adoption (${q.label})`;
-  dom.globalMedianStat.textContent = `Median ${med.toFixed(1)}%`;
+  dom.legendQuarterTitle.textContent = `People using AI (${q.label})`;
+  dom.globalMedianStat.textContent = med === null ? '' : `Median ${med.toFixed(1)}%`;
   if (state.atlas) {
     renderKpiStrip(dom.kpiStrip, state.atlas, med);
   }
@@ -501,7 +496,7 @@ function updateQuarterVisuals(): void {
     btn.classList.toggle('is-active', btn.getAttribute('data-qkey') === q.key);
   }
   if (map.isStyleLoaded() && map.getLayer('countries-fill')) {
-    map.setPaintProperty('countries-fill', 'fill-color', buildFillColorExpr(q, state.theme));
+    map.setPaintProperty('countries-fill', 'fill-color', buildFillColorExpr(q));
   }
   renderActiveDrawer();
 }
@@ -636,15 +631,6 @@ function togglePlayback(): void {
   }, 1500);
 }
 
-function setTheme(theme: ThemeMode): void {
-  state.theme = theme;
-  document.documentElement.setAttribute('data-theme', theme);
-  dom.themeLabel.textContent = theme === 'dark' ? 'Paper' : 'Obsidian';
-  if (map) {
-    map.setStyle(buildAtlasStyle(theme));
-  }
-}
-
 function showTooltip(point: { x: number; y: number }, title: string, metric: string, sub: string): void {
   dom.mapTooltip.textContent = '';
   const t = document.createElement('div');
@@ -732,26 +718,38 @@ function setupSearch(): void {
   });
 }
 
+const QUARTERS = ([['h1_2025', 'H1 2025'], ['h2_2025', 'H2 2025'], ['q1_2026', 'Q1 2026'], ['q2_2026', 'Q2 2026']] as const).map(([key, label]) => ({ key, label })) as unknown as QuarterMeta[];
+
+/** Fill gaps in the daily summary from the country file, which carries the same figures. */
+function complete(part: Partial<AtlasSummary>, geo: GeoJSON.FeatureCollection): AtlasSummary {
+  const countries = part.countries ?? geo.features.map((f) => ({ bottleneck: '', programs: '', caveat: '', tickers: '', scores: {}, tracked_mw: 0, campus_count: 0, recent_events: 0, ...f.properties }) as unknown as CountryProfileProps);
+  const top = (value: (c: CountryProfileProps) => number): CountryProfileProps[] => [...countries].filter((c) => value(c) > 0).sort((a, b) => value(b) - value(a)).slice(0, 12);
+  const sum = (value: (c: CountryProfileProps) => number): number => countries.reduce((t, c) => t + (value(c) || 0), 0);
+  const events = part.events ?? [];
+  return {
+    as_of_ts: part.as_of_ts ?? '', quarters: part.quarters?.length ? part.quarters : QUARTERS, watchlist: part.watchlist ?? [], countries, events,
+    topAdoption: part.topAdoption ?? top((c) => c.adoption_q2_2026 ?? 0),
+    topCompute: part.topCompute ?? top((c) => c.tracked_mw),
+    stats: part.stats ?? { adoptionEconomies: countries.filter((c) => typeof c.adoption_q2_2026 === 'number').length, epochCampuses: sum((c) => c.campus_count), strategicNodes: 0, totalTrackedMw: sum((c) => c.tracked_mw), recentEvents: events.length },
+  };
+}
+
 async function bootstrap(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
   const qTheme = params.get('theme');
   const qTab = params.get('tab');
   const qFocus = params.get('focus');
 
-  if (qTheme === 'light' || qTheme === 'dark') {
-    state.theme = qTheme;
-    document.documentElement.setAttribute('data-theme', qTheme);
-    dom.themeLabel.textContent = qTheme === 'dark' ? 'Paper' : 'Obsidian';
-  }
+  if (qTheme === 'light' || qTheme === 'dark') setTheme(qTheme);
+  setupShell('map', () => map?.setStyle(buildAtlasStyle()));
 
-  const [atlasRes, countriesRes, assetsRes] = await Promise.all([
-    fetch('./data/atlas.json'),
-    fetch('./data/countries.geojson'),
-    fetch('./data/assets.geojson'),
-  ]);
-  const atlas = (await atlasRes.json()) as AtlasSummary;
-  const countriesGeo = (await countriesRes.json()) as GeoJSON.FeatureCollection;
-  const assetsGeo = (await assetsRes.json()) as GeoJSON.FeatureCollection;
+  // The globe needs at least the country shapes. Anything else that is missing leaves a gap, not a blank page.
+  const load = <T>(name: string, empty: T): Promise<T> =>
+    fetch(`./data/${name}`).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json() as Promise<T>; }).catch((err) => { console.error(err); return empty; });
+  const none = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
+  const [summary, countriesGeo, assetsGeo] = await Promise.all([load<Partial<AtlasSummary>>('atlas.json', {}), load('countries.geojson', none()), load('assets.geojson', none())]);
+  if (!summary.countries && !countriesGeo.features.length) throw new Error('No country data');
+  const atlas = complete(summary, countriesGeo);
 
   state.atlas = atlas;
   state.countriesGeo = countriesGeo;
@@ -766,12 +764,12 @@ async function bootstrap(): Promise<void> {
   computeMedians(atlas);
 
   const syncDate = new Date(atlas.as_of_ts);
-  dom.syncStatus.textContent = `PIT ${syncDate.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
-  dom.timelineNote.textContent = `${atlas.stats.adoptionEconomies} economies · Ages 15–64 GenAI share`;
+  dom.syncStatus.textContent = !atlas.as_of_ts ? '' : `Updated ${syncDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+  dom.timelineNote.textContent = `${atlas.stats.adoptionEconomies} economies · share of people aged 15 to 64 using AI`;
 
   const q = currentQuarter();
-  const med = state.mediansByQuarter[q.key] ?? 15.4;
-  dom.globalMedianStat.textContent = `Median ${med.toFixed(1)}%`;
+  const med = state.mediansByQuarter[q.key] ?? null;
+  dom.globalMedianStat.textContent = med === null ? '' : `Median ${med.toFixed(1)}%`;
   dom.globalSpark.textContent = '';
   dom.globalSpark.appendChild(
     buildGlobalMedianSpark([
@@ -779,7 +777,7 @@ async function bootstrap(): Promise<void> {
       state.mediansByQuarter.h2_2025,
       state.mediansByQuarter.q1_2026,
       state.mediansByQuarter.q2_2026,
-    ])
+    ].filter((v) => v !== undefined))
   );
   renderKpiStrip(dom.kpiStrip, atlas, med);
   setupQuarterButtons();
@@ -791,7 +789,7 @@ async function bootstrap(): Promise<void> {
 
   map = new maplibregl.Map({
     container: 'globe-map',
-    style: buildAtlasStyle(state.theme),
+    style: buildAtlasStyle(),
     center: [startCoord[0], startCoord[1]],
     zoom: startCoord[2],
     attributionControl: false,
@@ -866,7 +864,6 @@ async function bootstrap(): Promise<void> {
   dom.tabBrief.addEventListener('click', () => setActiveTab('brief'));
   dom.tabProfile.addEventListener('click', () => setActiveTab('profile'));
   dom.tabAssets.addEventListener('click', () => setActiveTab('assets'));
-  dom.themeToggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
   dom.playBtn.addEventListener('click', togglePlayback);
 
   dom.corridorsToggle.addEventListener('click', () => {
@@ -899,5 +896,6 @@ async function bootstrap(): Promise<void> {
 }
 
 bootstrap().catch((err) => {
-  dom.syncStatus.textContent = `Load error: ${err instanceof Error ? err.message : String(err)}`;
+  console.error(err);
+  dom.syncStatus.textContent = 'The map data could not be loaded. Reload to try again.';
 });

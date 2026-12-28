@@ -92,6 +92,7 @@ def _build_llms_txt(out_path: Path, summary: dict) -> None:
         f"Recent cited events: {summary['stats']['recentEvents']}",
         "",
         "## Public Machine-Readable Endpoints",
+        "- `./data/stack.json`: Growth, headline metrics, supplier concentration and source freshness for each layer of the AI stack.",
         "- `./data/atlas.json`: Summary KPIs, adoption vs. compute rankings, cited daily shifts, watchlist.",
         "- `./data/countries.geojson`: 147+ countries joined with quarterly AI adoption (%) & power profiles.",
         "- `./data/assets.geojson`: Tracked hyperscale campuses, nuclear PPAs, semiconductor fabs & sovereign hubs.",
