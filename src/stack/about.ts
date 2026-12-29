@@ -108,7 +108,7 @@ const TERMS: [string, [string, string, string, string?][]][] = [
     ['facility', 'Facility power', 'Everything a site draws: computers, cooling and losses. It is about 1.3 times IT power. The layers and share charts use this figure.', 'campuses'],
     ['gw', 'Megawatt and gigawatt (MW, GW)', 'Rates of power use. 1 GW is 1,000 MW, about the output of one large nuclear reactor.', 'gigawatt'],
     ['twh', 'Terawatt-hour (TWh)', 'An amount of electricity over time. 1 GW running all year uses 8.76 TWh.', 'energy'],
-    ['announced', 'Announced', 'Planned by the owner but not running yet. Dashed rings and engraved lines mark it. Plans slip and change.', 'powers'],
+    ['announced', 'Announced', 'Planned by the owner but not running yet. Dashed rings and engraved lines mark it. Plans slip and change, so a plan whose date has passed is shown as due and is not counted until the source confirms it.', 'powers'],
     ['ixp', 'Internet exchange', 'A place where networks meet to swap traffic. Its capacity shows how fast the public internet grows.', 'network']]],
   ['Models and use', [
     ['frontier', 'Frontier model', 'One of the most capable AI models at a given time.', 'models'],

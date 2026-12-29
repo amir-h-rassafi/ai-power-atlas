@@ -27,7 +27,7 @@ const disc = (mw: number): number => Math.max(2.4, Math.sqrt(mw) / 3.6);
 const METRICS: Record<Metric, { label: string; low: string; show: (v: number) => string; weight: (v: number) => number; note: string }> = {
   adoption: { label: 'AI use', low: 'Fewer people using AI', show: (v) => `${fmt(v)}%`, weight: (v) => v / 70, note: 'Share of working-age people using generative AI, mid 2026. Microsoft AI Economy Institute.' },
   chips: { label: 'AI chips', low: 'Fewer AI chips', show: fmt, weight: (v) => log(v, 300, 2e7), note: 'H100-equivalents received since 2022, log scale. The source gives the European Union one total, not split by country, and has no figure for Taiwan. Epoch AI; figures outside the US are rough.' },
-  mw: { label: 'AI campuses', low: 'Less campus power', show: (v) => `${power(v)} of IT power`, weight: (v) => log(v, 8, 14_000), note: 'IT power of tracked AI campuses, log scale: what reaches the computers, about three quarters of what the site draws. Epoch AI, Frontier Data Centers. Triangles are the largest other known clusters outside the US and China, to mid 2025, from Epoch AI, GPU Clusters; they are not in the totals.' },
+  mw: { label: 'AI campuses', low: 'Less campus power', show: (v) => `${power(v)} of IT power`, weight: (v) => log(v, 8, 14_000), note: 'IT power of tracked AI campuses, log scale: what reaches the computers, about three quarters of what the site draws. Epoch AI, Frontier Data Centers. Triangles are the largest other known clusters outside the US and China, to mid 2025, from Epoch AI, GPU Clusters; they are not in the totals. Running power includes many of Epoch AI\'s own estimates.' },
   twh: { label: 'Electricity', low: 'Less electricity', show: (v) => `${fmt(v)} TWh`, weight: (v) => log(v, 3, 10_600), note: 'Electricity generated in a year, log scale. Countries that have not reported the latest year show an earlier one, from 2023 on. Our World in Data.' }
 };
 
@@ -83,7 +83,8 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
   // Time. Each measure has its own dates, taken from its source.
   const today = b.generatedAt.slice(0, 10);
   const steps = new Map(Object.entries(b.campusSteps ?? {}));
-  const sized = (name: string, when: string): number => { let v = 0; for (const [d, mw] of steps.get(name) ?? []) { if (d > when) break; v = mw; } return v; };
+  const sized = (name: string, when: string): number => { let v = 0; for (const [d, mw] of steps.get(name) ?? []) { if (d > when) break; v = mw; } const late = b.campusDue?.[name]; if (late && when > today && !(steps.get(name) ?? []).some(([d]) => d > today && d <= when)) v = late[1]; return v; };
+  const lateNow = everyCampus.filter((s) => b.campusDue?.[s.name]);
   const moments: Record<Metric, Moment[]> = {
     adoption: ([['adoption_h1_2025', 'Early 2025'], ['adoption_h2_2025', 'Late 2025'], ['adoption_q1_2026', 'Q1 2026'], ['adoption_q2_2026', 'Q2 2026']] as const).map(([key, label]) => {
       const col = new Map(world.map(({ properties: p }) => [p.iso3, num(p[key])]));
@@ -114,7 +115,7 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
     if (m === 'mw') {
       const total = everyCampus.reduce((t, s) => t + sized(s.name, x.date), 0);
       const text = `${everyCampus.filter((s) => sized(s.name, x.date) > 0).length} campuses, ${power(total)} of IT power, ${share(x.read('USA'), total)} in the US.`;
-      return x.period.planned ? `${text} Dashed rings are announced sizes. Later years look flat because few projects are announced that far ahead, not because building stops.` : `${text} Early growth partly reflects which sites are tracked.`;
+      return x.period.planned ? `${text} Dashed rings are announced sizes. Later years look flat because few projects are announced that far ahead, not because building stops.` : `${text}${x.date === today && lateNow.length ? ` Another ${power(lateNow.reduce((t, s) => t + b.campusDue[s.name][1] - sized(s.name, today), 0))} at ${lateNow.length} campuses was due by now but is not confirmed, so it is not counted.` : ''} Early growth partly reflects which sites are tracked.`;
     }
     if (m === 'twh') { const total = b.electricity.world[x.date]; return `World output ${total.toLocaleString('en-US', { maximumFractionDigits: 0 })} TWh. China made ${share(x.read('CHN'), total)}, the US ${share(x.read('USA'), total)}.`; }
     const top = col.sort((p, q) => q[1] - p[1])[0];
@@ -154,7 +155,7 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
       const [hynix, hbm] = grip('High-bandwidth memory');
       return {
         scene: { ...by('chips'), marks: [...wedges, ...campuses.map((s) => mark(s))], calls: [
-          { at: [-98, 39], box: [-164, 33], big: split('AI campus power', 'us'), text: 'of AI campus power is in the US', href: '#powers', tone: '--us' },
+          { at: [-98, 39], box: [-164, 33], big: split('AI campus power', 'us'), text: 'of tracked AI campus power is in the US', href: '#powers', tone: '--us' },
           { at: [5.4, 51.4], box: [-60, 44], big: euv, text: `of the machines that print advanced chips: ${asml}`, href: '#chips', tone: '--europe' },
           { at: [104, 35], box: [56, -8], big: split('Electricity', 'china'), text: 'of world electricity is made in China', href: '#powers', tone: '--china' },
           { at: [127.4, 36.6], box: MEM, big: hbm, text: `of the fastest memory: ${hynix}`, href: '#blockers', tone: '--asia' },

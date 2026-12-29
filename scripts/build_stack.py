@@ -19,6 +19,7 @@ from pathlib import Path
 
 from config import COUNTRY_NAME_TO_ISO3
 from market import LABS, latest_power, market, problems as market_problems, robots, story
+from forecasts import load as load_forecasts, remember, save as save_forecasts, settle
 from stack_sources import ABOUT, load_all, num
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,18 +94,24 @@ def clean_owner(raw: str) -> str:
 
 # ---------- derived series ----------
 
-def campus_power(timeline: list[dict], today: str) -> tuple[Points, Points, dict[str, float]]:
-    """Total power of tracked campuses: operating to date, announced after, and current MW by site."""
-    by_site: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    for r in timeline:
-        mw = num(r["mw"])
-        if mw is not None and r["date"]:
-            by_site[r["dc"]].append((r["date"], mw))
-    for steps in by_site.values():
-        steps.sort()
+def campus_power(timeline: list[dict], today: str, ran: list[dict] | None = None) -> tuple[Points, Points, dict[str, float]]:
+    """Total power of tracked campuses: operating to date, announced after, and current MW by site.
+
+    `ran` holds the steps that count as running (see forecasts.py); without it, every step dated up to today does.
+    """
+    def group(table: list[dict]) -> dict[str, list[tuple[str, float]]]:
+        out: dict[str, list[tuple[str, float]]] = defaultdict(list)
+        for r in sorted(table, key=lambda r: r["date"]):
+            mw = num(r["mw"])
+            if mw is not None and r["date"]:
+                out[r["dc"]].append((r["date"], mw))
+        return out
+
+    by_site, running = group(timeline), group(timeline if ran is None else ran)
 
     def at(when: str) -> dict[str, float]:
-        return {s: next((mw for d, mw in reversed(steps) if d <= when), 0.0) for s, steps in by_site.items()}
+        book = running if when <= today else by_site
+        return {s: next((mw for d, mw in reversed(book.get(s, [])) if d <= when), 0.0) for s in by_site}
 
     first = date(2023, 1, 1)
     last = max(d for steps in by_site.values() for d, _ in steps)
@@ -216,14 +223,21 @@ def pct(m: float) -> str:
     return f"{m:.1f}× a year" if m >= 2 else f"{(m - 1) * 100:.0f}% a year"
 
 
-def build(data: dict, status: dict, curated: dict, adoption: list | None, today: str, countries_ai: list | None = None) -> dict:
+def build(data: dict, status: dict, curated: dict, adoption: list | None, today: str, countries_ai: list | None = None, ledger: dict | None = None) -> dict:
     energy, bls, bench = data["owid_energy"], data["bls_ppi"], data["epoch_bench"]
     yearly = lambda key: [[f"{r['year']}-12-31", num(r["value"])] for r in energy[key] if num(r["value"])]  # noqa: E731
     generation, solar, wind = yearly("generation"), yearly("solar"), yearly("wind")
     wind_at = dict(map(tuple, wind))
     renewables = [[d, v + wind_at[d]] for d, v in solar if d in wind_at]
 
-    actual, planned, by_site = campus_power(data["epoch_dc"]["timeline"], today)
+    timeline = data["epoch_dc"]["timeline"]
+    ran, late = settle(timeline, today, load_forecasts() if ledger is None else ledger)
+    actual, planned, by_site = campus_power(timeline, today, ran)
+    in_it = lambda table: [{**r, "mw": r["it"]} for r in table]  # noqa: E731
+    it_by_site = campus_power(in_it(timeline), today, in_it(ran))[2]
+    due = {r["dc"]: [r["date"], round(num(r["it"]) or 0, 1)] for r in sorted(late, key=lambda r: r["date"])}
+    due = {k: v for k, v in due.items() if abs(v[1] - it_by_site.get(k, 0)) >= 1}
+    due_gw = sum(v[1] - it_by_site.get(k, 0) for k, v in due.items()) / 1000
     sites = {s["name"]: s for s in data["epoch_dc"]["sites"]}
     by_country: dict[str, float] = defaultdict(float)
     by_owner: dict[str, float] = defaultdict(float)
@@ -233,7 +247,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         by_owner[clean_owner(site.get("owner", "")) or "Undisclosed"] += mw
     campus_total = sum(by_site.values())
     # Same campuses, counting only what reaches the computers; this is the figure the globe shows.
-    it_total = sum(campus_power([{**r, "mw": r["it"]} for r in data["epoch_dc"]["timeline"]], today)[2].values())
+    it_total = sum(it_by_site.values())
 
     flt = fleet(data["epoch_chips"])
     hw = [r for r in data["epoch_hardware"] if r["date"] and r["date"] <= today]
@@ -356,7 +370,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
              chart("bandwidth", "Fastest memory on one accelerator", "TB/s", "epoch_chips", [{"name": "Record", "points": [p for p in bandwidth if p[0] >= "2016"]}], step=True)]},
         {"id": "storage", "name": "Storage", "value": (storage_yoy - 1) * 100, "unit": "%", "label": "change in US storage-device producer prices over 12 months",
          "asOf": storage[-1][0], "growth": None, "signed": True,
-         "headline": (f"Storage prices are up {(storage_yoy - 1) * 100:.0f}% in a year" if storage_yoy > 1 else f"Storage prices are down {(1 - storage_yoy) * 100:.0f}% in a year"),
+         "headline": (f"US storage prices are up {(storage_yoy - 1) * 100:.0f}% in a year" if storage_yoy > 1 else f"US storage prices are down {(1 - storage_yoy) * 100:.0f}% in a year"),
          "body": "No open feed counts AI storage shipped, so price is the signal. The long-run $/TB series stops in 2023, before the current squeeze.",
          "charts": [
              chart("ppi", "Producer price index, storage devices", "index", "bls_ppi", [{"name": "Storage devices", "points": storage}], area=True),
@@ -372,7 +386,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         {"id": "campuses", "name": "AI campuses", "value": campus_total / 1000, "unit": "GW", "label": f"facility power running across {sum(v > 0 for v in by_site.values())} tracked campuses",
          "asOf": today, "growth": g["campuses"],
          "headline": f"{us_share:.0f}% of tracked AI campus power is in the United States",
-         "body": f"About {it_total / 1000:.1f} GW of that reaches the computers; the rest is mostly cooling and losses. Announced schedules take the same campuses to {end_plan[1]:.0f} GW by {end_plan[0][:4]}. Epoch tracks the largest sites, not every data centre, and early growth partly reflects coverage.",
+         "body": f"About {it_total / 1000:.1f} GW of that reaches the computers; the rest is mostly cooling and losses. " + (f"Another {due_gw:.1f} GW at {len(due)} campuses was due by now, but Epoch has not confirmed it, so it is not counted. " if due else "") + f"Announced schedules take the same campuses to {end_plan[1]:.0f} GW by {end_plan[0][:4]}. Epoch tracks the largest sites, not every data centre, and early growth partly reflects coverage.",
          "charts": [
              chart("campus", "Facility power of tracked AI campuses", "GW", "epoch_dc", [{"name": "Running", "points": actual}, {"name": "Announced", "points": planned, "projected": True}], area=True),
              chart("bycountry", "Running now, by country", "MW", "epoch_dc", [], bars=top(by_country, 5)),
@@ -418,7 +432,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     tight = {x["id"]: x["points"][-1][1] for x in mk["squeeze"]["series"]}
     answers = [
         {"q": "Who is ahead?", "href": "#powers", "pace": None,
-         "a": f"The US, with {us_share:.0f}% of AI campus power" + (f". China's best model is {lag_months:.0f} months behind" if lag_months else "")},
+         "a": f"The US, with {us_share:.0f}% of tracked AI campus power" + (f". China's best model is {lag_months:.0f} months behind" if lag_months else "")},
         {"q": "What is blocking growth?", "href": "#blockers", "pace": "behind",
          "a": f"Memory: four chip designers take {tight['hbm']:.0f}% of the fastest kind. Electricity grows just {grid['text']}"},
         {"q": "Who has the leverage?", "href": "#chips", "pace": None,
@@ -438,7 +452,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
                         "asOf": {k: r["year"] for k, r in latest_power(energy["by_country"]).items()},
                         "world": {r["year"]: num(r["value"]) for r in energy["generation"] if r["year"] >= "2020"},
                         "history": {y: {r["code"]: sig(num(r["value"]), 4) for r in energy["by_country"] if r["year"] == y} for y in sorted({r["year"] for r in energy["by_country"]})}},
-        "campusSteps": campus_steps(data["epoch_dc"]["timeline"]),
+        "campusSteps": campus_steps([*ran, *(r for r in timeline if r["date"] > today)]), "campusDue": due,
         "clusters": clusters(data["epoch_clusters"]),
         "designers": {**{k: v for k, v in curated["designers"].items() if k != "_readme"}, "reviewDue": curated["designers"]["reviewBy"] < today},
         "robots": robots(curated["robots"], data["hf_robots"], today),
@@ -529,6 +543,8 @@ def main() -> int:
     if adoption:
         status["microsoft"] = {"name": "Microsoft AI Economy Institute, AI Diffusion", "url": "https://github.com/microsoft/ai-diffusion-report",
                                "license": "see source", "fetchedAt": json.loads((ROOT / "public/data/atlas.json").read_text())["as_of_ts"], "status": "live", "error": None}
+    if status["epoch_dc"]["status"] == "live":
+        save_forecasts(remember(data["epoch_dc"]["timeline"], today, load_forecasts()))
     curated = json.loads((ROOT / "data" / "stack" / "curated.json").read_text(encoding="utf-8"))
     atlas = ROOT / "public" / "data" / "atlas.json"
     countries_ai = json.loads(atlas.read_text(encoding="utf-8")).get("countries", []) if atlas.exists() else []

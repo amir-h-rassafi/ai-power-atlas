@@ -51,6 +51,7 @@ flowchart LR
 | `scripts/` | Fetching, checking and deriving (Python standard library only) | people |
 | `data/cache/`, `data/stack/cache/` | Last good copy of every source | data jobs |
 | `data/stack/curated.json` | Facts with no open feed, each with a source and review date | people |
+| `data/stack/forecasts.json` | Campus steps seen while still in the future, so a passed date is not mistaken for running capacity (`scripts/forecasts.py`) | data jobs |
 | `data/history/`, `data/stack/history/` | Daily snapshots | data jobs |
 | `public/data/`, `public/feed.xml`, `public/llms.txt` | What the site and other programs read | data jobs |
 | `src/`, `*.html` | The site; shared design kit in `src/kit.css` and `src/kit.ts` | people |

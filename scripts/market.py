@@ -215,8 +215,8 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
                     "body": f"Nvidia, Google, Amazon and AMD took {first[1]:.0f}% in early 2024. Advanced packaging peaked at {peak[1]:.0f}% and is now {now['packaging']:.0f}%. Leading-edge wafers are not the limit: AI uses {now['logic']:.0f}%."},
         "flows": {**flow, "history": [flows(data["epoch_owners"], q) for q in sorted({r["end"] for r in data["epoch_owners"]}) if FLOWS_SINCE <= q <= flow["asOf"]], "usShare": round(held / flow["total"] * 100, 1), "chinaShare": round(china / flow["total"] * 100, 1),
                   "headline": f"{len({o for _, o, _ in flow['links']} & US_OWNERS)} US companies own {held / flow['total'] * 100:.0f}% of tracked AI compute. China owns {china / flow['total'] * 100:.0f}%."},
-        "labs": labs, "usage": {**topics, "headline": "People ask AI to write. Software asks it to work." if max(topics["rows"], key=lambda r: r["from"])["name"].startswith("Content")
-                  else "What people ask AI for is not what software asks for."},
+        "labs": labs, "usage": {**topics, "headline": "People ask Claude to write. Software asks it to work." if max(topics["rows"], key=lambda r: r["from"])["name"].startswith("Content")
+                  else "What people ask Claude for is not what software asks for."},
         "domains": {**apps, "headline": f"Coding is the biggest market. {fastest[0]} grows fastest outside it."},
         "openings": [
             {"title": f"Crowded: {code[0].lower()}", "text": f"${code[1]:.0f}bn a year and up {code[2]}×, but Claude Code and Codex take {apps['labsShareOfCoding']}% of it."},
@@ -270,17 +270,17 @@ def story(m: dict, countries: list[dict], campus_gw: list, plan_gw: list, yearly
                  "body": f"China makes {grid['china'] / grid['us']:.1f}× as much electricity as the US, but receives about 1/{chips['us'] / chips['china']:.0f} as many AI chips.",
                  "chips": {"us": chips["us"], "china": chips["china"]}, "power": {"us": grid["us"], "china": grid["china"]}},
         "use": {"headline": f"The country building AI ranks {ordinal(rank['USA'])} in using it." if rank["USA"] > 1 else "The US builds the most AI, and uses it most.",
-                "body": f"{'The ' if users[0][0].startswith('United') else ''}{users[0][0]} leads at {users[0][2]:.0f}% of working-age people. The US is at {next(c[2] for c in users if c[1] == 'USA'):.0f}%"
+                "body": f"{'The ' if users[0][0].startswith('United') else ''}{users[0][0]} leads with {users[0][2]:.0f}% of working-age people, Microsoft estimates. The US is at {next(c[2] for c in users if c[1] == 'USA'):.0f}%"
                         + (f", and China is {ordinal(rank['CHN'])} at {next(c[2] for c in users if c[1] == 'CHN'):.0f}%." if "CHN" in rank else "."),
                 "countries": [list(c) for c in users]},
         "wall": {"headline": "AI cannot keep growing like this." if wait and wait < 6 else "Power is keeping up with AI, for now.", "now": round(now, 2), "limit": limit, "years": round(wait, 1) if wait else None,
-                 "body": f"AI campuses use {now:.1f}% of the world's electricity. At today's pace they would need {limit:.0f}% in {wait:.1f} years. Announced plans reach {share(last[1]):.1f}% by then." if wait else "",
+                 "body": f"At full power, tracked AI campuses would use {now:.1f}% of the world's electricity. At today's pace of growth they would need {limit:.0f}% in {wait:.1f} years. Announced plans reach {share(last[1]):.1f}% by then." if wait else "",
                  "series": [{"name": "So far", "points": [[d, round(share(v), 4)] for d, v in campus_gw]}, {"name": "If the pace held", "points": held, "projected": True},
                             {"name": "Announced", "points": [[d, round(share(v), 4)] for d, v in plan_gw if not held or d <= held[-1][0]], "projected": True}]},
-        "price": {"headline": "AI got cheaper. The bill went up." if cheaper > 1 and apps["totalBn"] > apps["previousBn"] else "The price of AI and what companies spend.", "cheaper": round(cheaper), "since": task_cost[0][0], "spend": round(apps["totalBn"] / apps["previousBn"], 1),
-                  "body": f"The same reasoning task costs {cheaper:.0f}× less than in {date.fromisoformat(task_cost[0][0]):%B %Y}. Companies now spend {apps['totalBn'] / apps['previousBn']:.0f}× as much on AI products as a year ago."},
-        "gap": {"headline": f"Buyers want {left['name'].lower()} AI. Founders are leaving it." if left else "Where buyers and founders disagree.",
-                "body": f"Spending on {left['name'].lower()} AI grew {left['demand']}× in a year, while its share of new startups fell from {left['before']}% to {left['now']}%. That gap is the opening." if left else "",
+        "price": {"headline": "AI got cheaper. The bill went up." if cheaper > 1 and apps["totalBn"] > apps["previousBn"] else "The price of AI and what companies spend.", "cheaper": round(cheaper), "since": task_cost[0][0], "spend": round(apps["totalBn"] / apps["previousBn"], 1), "spendBn": [apps["previousBn"], apps["totalBn"]],
+                  "body": f"The same reasoning task costs {cheaper:.0f}× less than in {date.fromisoformat(task_cost[0][0]):%B %Y}. Menlo Ventures estimates that companies spend {apps['totalBn'] / apps['previousBn']:.0f}× as much on AI products as a year ago."},
+        "gap": {"headline": f"Buyers want {left['name'].lower()} AI. Fewer Y Combinator startups build it." if left else "Where buyers and founders disagree.",
+                "body": f"Spending on {left['name'].lower()} AI grew {left['demand']}× in a year, while its share of new Y Combinator startups fell from {left['before']}% to {left['now']}%. That gap is the opening." if left else "",
                 "before": y0, "now": y1, "rows": gap},
     }
 

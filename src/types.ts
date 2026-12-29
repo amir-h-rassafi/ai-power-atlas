@@ -43,8 +43,8 @@ export interface AssetProps {
   users?: string;
   chipTypes?: string;
   energyPartners?: string;
-  powerSource: string;
-  cooling: string;
+  powerSource?: string;
+  cooling?: string;
   stage: string;
   tickers?: string;
   sourceUrl: string;
@@ -54,7 +54,11 @@ export interface AssetProps {
     powerMw: number | null;
     h100e: number | null;
     status: string;
+    /** past: Epoch recorded it. due: its date passed but it is not confirmed. planned: still ahead. */
+    state?: 'past' | 'due' | 'planned';
   }>;
+  statusText?: string;
+  statusDate?: string;
   lat: number;
   lon: number;
 }

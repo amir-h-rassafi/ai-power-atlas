@@ -83,7 +83,7 @@ function gap(s: Story['gap']): void {
       svg('text', { x: x(0) + 14, y: H - M.b - 14, class: 'tick' }, narrow ? '' : 'Founders joining'));
     for (let g = 2; g < top; g += 2) root.append(svg('line', { x1: M.l, x2: W - M.r, y1: y(g), y2: y(g), class: 'grid' }), svg('text', { x: M.l - 8, y: y(g) + 4, 'text-anchor': 'end', class: 'tick' }, `${g}×`));
     for (const v of [-50, 0]) root.append(svg('text', { x: x(v), y: H - 34, 'text-anchor': 'middle', class: 'tick' }, v ? `${v}%` : 'No change'));
-    root.append(svg('text', { x: M.l, y: 16, class: 'tick' }, 'Growth in spending, one year'), svg('text', { x: W - M.r, y: H - 10, 'text-anchor': 'end', class: 'tick' }, `Change in share of new startups, ${s.before} to ${s.now}`));
+    root.append(svg('text', { x: M.l, y: 16, class: 'tick' }, 'Growth in spending, one year'), svg('text', { x: W - M.r, y: H - 10, 'text-anchor': 'end', class: 'tick' }, `Change in share of Y Combinator startups, ${s.before} to ${s.now}`));
     const names: { l: number; r: number; y: number }[] = [];
     for (const r of s.rows) dot(r);
     function dot(r: Gap): void {
@@ -133,7 +133,9 @@ export function renderStory(b: Bundle): void {
     };
     $('price-chart').append(
       half('taskcost', `${s.price.cheaper}×`, `cheaper for the same reasoning task since ${month(s.price.since)}`, 'var(--lead)'),
-      half('revenue', `${fmt(s.price.spend)}×`, 'more spent by companies on AI products in a year', 'var(--ahead)'));
+      el('div', {}, el('p', { class: 'big' }, el('b', {}, `${fmt(s.price.spend)}×`), ' as much spent by companies on AI products as a year earlier'),
+        el('p', { class: 'src' }, `Yearly spending rate, estimated by Menlo Ventures, ${month(b.market.domains.asOf)}`),
+        el('div', { class: 'spend' }, ...s.price.spendBn.map((v, i) => { const bar = el('i'); bar.style.width = `${(v / Math.max(...s.price.spendBn)) * 100}%`; return el('div', {}, el('span', {}, i ? 'Now' : 'A year earlier'), el('b', {}, `$${fmt(v)}bn`), bar); }))));
   });
   part('gap', () => {
     scene('gap', s.gap.headline, s.gap.body, cite(b.market.domains.source, b.market.domains.url), src('yc'), note('Startup counts are small: one accelerator, not the whole market.'));

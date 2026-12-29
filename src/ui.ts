@@ -231,7 +231,7 @@ export function renderBriefTab(
   const divCard = el('article', 'divergence-card');
   divCard.append(
     el('span', 'divergence-kicker', `Who uses AI, ${quarter.label}`),
-    el('h2', 'divergence-title', 'Small digital hubs use AI most. The US holds most of the compute.'),
+    el('h2', 'divergence-title', 'Small digital hubs use AI most. The US has most of the tracked AI power.'),
     el(
       'p',
       'divergence-copy',
@@ -453,13 +453,13 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   const specs = el('div', 'card');
   specs.appendChild(el('h3', 'section-heading', 'Site details'));
   const rows: Array<[string, string]> = [
-    [asset.assetClass === 'COMPUTE_INFRA' && asset.id.startsWith('dc-') ? 'IT power' : 'Power capacity', asset.powerMw ? `${asset.powerMw} MW` : 'Strategic Fab / Policy'],
+    [asset.assetClass === 'COMPUTE_INFRA' && asset.id.startsWith('dc-') ? 'IT power' : 'Power capacity', asset.powerMw ? `${asset.powerMw} MW` : asset.id.startsWith('dc-') ? 'None yet' : 'Not a power site'],
     ['H100 Equivalents', asset.h100e ? `${asset.h100e.toLocaleString()}` : '—'],
     ['Capex Est.', asset.capexUsdB ? `$${asset.capexUsdB}B USD` : '—'],
     ['Operator', asset.operator || '—'],
-    ['Power Source', asset.powerSource || '—'],
-    ['Cooling', asset.cooling || '—'],
   ];
+  if (asset.powerSource) rows.push(['Power Source', asset.powerSource]);
+  if (asset.cooling) rows.push(['Cooling', asset.cooling]);
   if (asset.chipTypes) rows.push(['Chip Types', asset.chipTypes]);
   if (asset.energyPartners) rows.push(['Energy Partner', asset.energyPartners]);
 
@@ -471,14 +471,20 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   if (asset.tickers) specs.appendChild(buildTickerChips(asset.tickers));
   if (asset.notes) specs.appendChild(el('p', 'card-desc', asset.notes));
   body.appendChild(specs);
+  if (asset.statusText) {
+    const now = el('div', 'card');
+    now.append(el('h3', 'section-heading', `Latest status from Epoch AI, ${asset.statusDate}`), el('p', 'card-desc', asset.statusText));
+    body.appendChild(now);
+  }
 
   if (asset.timeline && asset.timeline.length > 0) {
     const tl = el('div', 'card');
-    tl.appendChild(el('h3', 'section-heading', 'Build history, IT power, Epoch AI'));
+    tl.appendChild(el('h3', 'section-heading', 'Build history and plans, IT power, Epoch AI'));
+    const words = { past: '', due: 'Was due, not confirmed: ', planned: 'Expected: ' };
     for (const step of asset.timeline) {
       const r = el('div', 'tag-row');
       r.append(
-        el('span', undefined, `${step.date} · ${step.status || 'Update'}`),
+        el('span', undefined, `${step.date} · ${words[step.state ?? 'past']}${step.status || 'Update'}`),
         el('span', 'rank-val is-compute', step.powerMw ? `${step.powerMw} MW` : '—')
       );
       tl.appendChild(r);

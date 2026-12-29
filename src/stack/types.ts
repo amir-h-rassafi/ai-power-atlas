@@ -55,7 +55,7 @@ export interface Story {
   race: Finding & { chips: { us: number; china: number }; power: { us: number; china: number } };
   use: Finding & { countries: [string, string, number][] };
   wall: Finding & { now: number; limit: number; years: number | null; series: Series[] };
-  price: Finding & { cheaper: number; since: string; spend: number };
+  price: Finding & { cheaper: number; since: string; spend: number; spendBn: [number, number] };
   gap: Finding & { before: string; now: string; rows: Gap[] };
 }
 export interface Hub { place: string; iso3: string; lat: number; lon: number; who: string; kind: string; url: string }
@@ -65,7 +65,7 @@ export interface Robots {
 }
 export interface Cluster { name: string; iso3: string; country: string; h100e: number; owner: string; since: string; likely: boolean; lat: number | null; lon: number | null }
 export interface Bundle {
-  designers: Designers; robots: Robots; clusters: Cluster[]; campusSteps: Record<string, Point[]>;
+  designers: Designers; robots: Robots; clusters: Cluster[]; campusSteps: Record<string, Point[]>; campusDue: Record<string, Point>;
   story: Story;
   market: Market;
   generatedAt: string; base: string; headline: string; answers: Answer[]; electricity: { year: string; twh: Record<string, number>; asOf: Record<string, string>; world: Record<string, number>; history: Record<string, Record<string, number>> }; divergence: Lane[]; layers: Layer[]; control: Control[];

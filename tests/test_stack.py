@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_stack as b  # noqa: E402
+import forecasts as fc  # noqa: E402
 import market as mk  # noqa: E402
 import stack_sources as src  # noqa: E402
 
@@ -189,13 +190,36 @@ class Market(unittest.TestCase):
         energy = next(x for x in bundle["layers"] if x["id"] == "energy")
         self.assertEqual((energy["unit"], energy["growth"]), ("TWh", next(d for d in bundle["divergence"] if d["id"] == "grid")["growth"]))
 
-    def test_campus_steps_match_the_map(self):
-        bundle = json.loads((ROOT / "public/data/stack.json").read_text())
-        day = bundle["generatedAt"][:10]
-        sites = {f["properties"]["name"]: f["properties"]["powerMw"] for f in json.loads((ROOT / "public/data/assets.geojson").read_text())["features"] if f["properties"]["id"].startswith("dc-")}
-        self.assertEqual(set(bundle["campusSteps"]) - set(sites), set())
-        now = sum(next((v for d, v in reversed(steps) if d <= day), 0) for steps in bundle["campusSteps"].values())
-        self.assertAlmostEqual(now, sum(sites.values()), delta=0.03 * now)
+    def test_moving_the_clock_never_creates_capacity(self):
+        rows = json.loads((ROOT / "data/stack/cache/epoch_dc.json").read_text())["data"]["timeline"]
+        day = json.loads((ROOT / "public/data/stack.json").read_text())["generatedAt"][:10]
+        ledger = fc.remember(rows, day, fc.load())
+
+        def running(when):
+            return sum(b.campus_power(rows, when, fc.settle(rows, when, ledger)[0])[2].values())
+        for days in (3, 30, 365, 1500):
+            later = (src.date.fromisoformat(day) + src.timedelta(days=days)).isoformat()
+            self.assertAlmostEqual(running(later), running(day), places=3, msg=later)
+
+    def test_a_due_step_counts_once_the_source_changes_it(self):
+        row = lambda d, it, mark: {"dc": "A", "date": d, "it": it, "mark": mark}  # noqa: E731
+        plan = [row("2026-01-01", "10", "x"), row("2026-06-01", "50", "planned")]
+        ledger = fc.remember(plan, "2026-05-01", {})
+        ran, due = fc.settle(plan, "2026-07-01", ledger)
+        self.assertEqual(([r["it"] for r in ran], [r["it"] for r in due]), (["10"], ["50"]))
+        ledger = fc.remember(plan, "2026-07-01", ledger)
+        self.assertEqual(len(fc.settle([plan[0], row("2026-06-01", "50", "seen")], "2026-07-01", ledger)[1]), 0)
+        self.assertEqual(len(fc.settle([*plan, row("2026-06-20", "55", "seen")], "2026-07-01", ledger)[1]), 0)
+
+    def test_no_campus_status_comes_from_the_future(self):
+        atlas = json.loads((ROOT / "public/data/atlas.json").read_text())["as_of_ts"][:10]
+        for f in json.loads((ROOT / "public/data/assets.geojson").read_text())["features"]:
+            p = f["properties"]
+            if p["id"].startswith("dc-"):
+                self.assertLessEqual(p["statusDate"], atlas, p["name"])
+                self.assertIn(p["stage"], ("Running", "Running, estimated", "Not running yet"))
+                self.assertNotIn("cooling", p, "Epoch gives no cooling field: do not fill it in")
+                self.assertEqual(p["stage"].startswith("Running"), float(p["powerMw"] or 0) > 0, p["name"])
 
 
 if __name__ == "__main__":

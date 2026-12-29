@@ -24,6 +24,23 @@ A push to `main` deploys the public site. Ask the owner before pushing. Commit m
 6. **Do not mix units:** IT power with facility power, revenue with run rate, downloads with users, shares by units with shares by compute.
 7. When a source starts or stops covering something, update the chart note, the glossary and this file together.
 
+## Dates and forecasts
+
+Epoch AI dates campus steps that have not happened yet, and its own "current power" follows those dates. So a date that has passed is **not** proof that anything is running.
+
+- `scripts/forecasts.py` keeps every step we saw while it was still ahead in `data/stack/forecasts.json`. When its date passes it becomes "due, not confirmed" and is not counted, until Epoch changes that step or records a later one. Never delete that file or edit it by hand.
+- Limit: the record starts on 2026-12-28. Steps dated before then count as running because the source says so, and some of those were estimates too.
+- A test moves the clock 3, 30, 365 and 1,500 days ahead with the same data. Running capacity must not change. Apply the same test to any new series that contains future dates.
+
+## Claim check, before each release
+
+Tests cover code and totals. They cannot tell whether a sentence is true. Read every headline with its chart and ask:
+
+1. Does the chart show the same measure, from the same source and period, as the sentence?
+2. Is it an estimate, a plan or a single company's view? Then the sentence must say so.
+3. Would it still be true if the data stayed the same and the date moved on?
+4. Open at least one campus, one country and one company profile, and read all the text, not only the numbers.
+
 ## What each source leaves out
 
 | Chart | What it counts | What it misses |
@@ -47,6 +64,9 @@ A push to `main` deploys the public site. Ask the owner before pushing. Commit m
 - **IT and facility power were mixed.** The map uses IT power; the layers and share charts use facility power.
 - **News carried the time of the scrape.** Feed tags are lowercased, so look up `pubdate`.
 - **Bursts get refused.** npm answered 429 when asked for many packages at once, and the build quietly used its cached copy. Use `get_paced` for per-item calls, and read the `cached:` list the build prints.
+- **Plans turned into facts.** 56 of 101 campus profiles took their status from a future entry, and capacity was about to jump 2 GW on 31 December 2026 because ten steps share that date.
+- **A chart did not show its headline.** Company spending (Menlo) was drawn with OpenAI and Anthropic revenue.
+- **Fixed text posed as data.** Every campus showed the same made-up power source and cooling type. A value that is identical everywhere is a warning sign.
 - **Scores had no source.** Country scores were removed. Do not bring them back.
 
 ## Review by hand

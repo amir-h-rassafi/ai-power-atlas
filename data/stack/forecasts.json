@@ -1,0 +1,422 @@
+{
+"AWS Berwick|2027-08-01": [
+169.0,
+"05291a8c98"
+],
+"AWS New Albany|2027-07-01": [
+338.0,
+"f79ce972f1"
+],
+"Amazon Madison Mega Site|2027-03-01": [
+284.0,
+"42286545e0"
+],
+"Amazon Madison Mega Site|2028-03-15": [
+683.0,
+"06830cfc63"
+],
+"Amazon Ridgeland|2027-02-09": [
+284.0,
+"9e10129dc6"
+],
+"Amazon Ridgeland|2028-09-29": [
+840.0,
+"b0e13bea4c"
+],
+"Anthropic Abernathy|2026-12-31": [
+168.0,
+"48e2fb8b5c"
+],
+"Anthropic Barber Lake|2026-12-30": [
+168.0,
+"cb74c7f603"
+],
+"Anthropic Barber Lake|2027-04-30": [
+207.0,
+"c010230b70"
+],
+"Anthropic Lake Mariner|2027-03-31": [
+378.0,
+"4a00154977"
+],
+"Anthropic River Bend|2027-09-30": [
+61.0,
+"cd27acf4ac"
+],
+"Anthropic River Bend|2027-12-31": [
+245.0,
+"bd176047f4"
+],
+"Anthropic-Amazon New Carlisle|2028-03-17": [
+1925.0,
+"dba58df5ac"
+],
+"China Mobile Horinger|2027-01-01": [
+216.0,
+"73768a059a"
+],
+"China Mobile Horinger|2027-04-01": [
+269.0,
+"32f24f38b2"
+],
+"China Mobile Horinger|2027-07-01": [
+360.0,
+"b56748f944"
+],
+"China Mobile Horinger|2028-01-01": [
+451.0,
+"942fdaa5d6"
+],
+"China Mobile Horinger|2029-07-01": [
+754.0,
+"e4fdd1ad08"
+],
+"China Unicom Hohhot|2026-12-31": [
+147.0,
+"ad3dfd077f"
+],
+"China Unicom Hohhot|2027-08-15": [
+413.0,
+"4c13465e19"
+],
+"Colossus 2|2027-02-05": [
+1511.0,
+"ba34f0c292"
+],
+"Colossus 2|2027-03-05": [
+1776.0,
+"f748e7cb62"
+],
+"CoreWeave Chester VA|2027-06-30": [
+113.0,
+"df8597034d"
+],
+"CoreWeave Denton TX|2027-05-31": [
+282.0,
+"94005a677c"
+],
+"CoreWeave Ellendale ND|2026-12-31": [
+88.0,
+"e0f8870cec"
+],
+"CoreWeave Ellendale ND|2027-06-01": [
+400.0,
+"d14f17daaa"
+],
+"CoreWeave Lancaster Greenfield site|2027-06-30": [
+92.0,
+"4e17ff1b32"
+],
+"CoreWeave Muskogee OK|2026-12-31": [
+70.0,
+"64efe819e7"
+],
+"CoreWeave Muskogee OK|2027-12-31": [
+153.0,
+"5b05dd8bab"
+],
+"Coreweave Helios|2028-01-01": [
+396.0,
+"899b4943d2"
+],
+"Coreweave Helios|2029-01-01": [
+528.0,
+"4ae4cb6a86"
+],
+"Crusoe Abilene Expansion|2027-09-17": [
+336.0,
+"638db9a90c"
+],
+"Crusoe Abilene Expansion|2027-11-11": [
+672.0,
+"9cd424c6d0"
+],
+"EcoDataCenter 2|2027-06-30": [
+24.0,
+"d0d9406be8"
+],
+"EcoDataCenter 2|2028-06-30": [
+48.0,
+"65d9f99f42"
+],
+"Envision Galaxy Ulanqab|2027-07-01": [
+235.0,
+"2787269a21"
+],
+"Envision Galaxy Ulanqab|2027-12-01": [
+470.0,
+"33836a088c"
+],
+"Goodnight|2027-03-15": [
+103.0,
+"657c163059"
+],
+"Goodnight|2027-05-15": [
+206.0,
+"31db022f73"
+],
+"Goodnight|2027-10-01": [
+1006.0,
+"a24f5e0df1"
+],
+"Google Cedar Rapids|2026-12-31": [
+145.0,
+"c5d5484cb3"
+],
+"Google Cedar Rapids|2027-08-28": [
+291.0,
+"bbe23f2a3a"
+],
+"Google Cedar Rapids|2027-12-26": [
+436.0,
+"ac35e14b36"
+],
+"Google Cedar Rapids|2029-03-23": [
+582.0,
+"2edd917ca7"
+],
+"Google Columbus|2027-07-01": [
+386.0,
+"117b5e9eea"
+],
+"Google Fort Wayne|2027-03-31": [
+345.0,
+"85a1844d65"
+],
+"Google Fort Wayne|2027-08-28": [
+518.0,
+"d8f5e3d915"
+],
+"Google Fort Wayne|2028-01-25": [
+690.0,
+"b4201ed0cb"
+],
+"Google Fort Wayne|2028-06-23": [
+863.0,
+"40d6c1494f"
+],
+"Google Lincoln|2027-10-01": [
+283.0,
+"c2c7ff527e"
+],
+"Google Omaha|2028-01-23": [
+316.0,
+"56176abcfb"
+],
+"Google Omaha|2028-07-23": [
+395.0,
+"b43933bbc4"
+],
+"Google Storey County|2027-06-30": [
+300.0,
+"65a821d567"
+],
+"Huawei Horinger|2028-02-17": [
+351.1,
+"f0e2b20a2b"
+],
+"Huawei Wuhu|2026-12-31": [
+360.0,
+"ac640dfe60"
+],
+"Huawei Wuhu|2027-12-01": [
+453.0,
+"d26adba184"
+],
+"Meta Bowling Green|2027-02-01": [
+86.0,
+"73dff8edc0"
+],
+"Meta Bowling Green|2027-04-01": [
+163.0,
+"f3ca84ef81"
+],
+"Meta Bowling Green|2028-01-01": [
+422.0,
+"7a42204698"
+],
+"Meta Cheyenne|2027-02-15": [
+207.0,
+"aa6a44ecf7"
+],
+"Meta Hyperion|2028-12-31": [
+1117.0,
+"e2fe344ca1"
+],
+"Meta Hyperion|2029-12-31": [
+2064.0,
+"2bac5562c5"
+],
+"Meta Los Lunas|2028-01-01": [
+218.0,
+"dbad2bb380"
+],
+"Meta Montgomery|2027-02-02": [
+204.0,
+"72a428357f"
+],
+"Meta Montgomery|2027-02-23": [
+358.0,
+"40bf5811c2"
+],
+"Meta Prometheus|2027-01-15": [
+897.0,
+"bd9680a982"
+],
+"Meta Prometheus|2027-02-28": [
+995.0,
+"2c3f6f3bd9"
+],
+"Meta Prometheus|2027-04-15": [
+1059.0,
+"dbd03acb45"
+],
+"Meta Prometheus|2027-05-06": [
+1213.0,
+"46c8e98cf8"
+],
+"Meta Prometheus|2027-07-14": [
+1277.0,
+"613c422ac3"
+],
+"Meta Prometheus|2027-09-30": [
+1421.0,
+"49c21b524f"
+],
+"Meta Prometheus|2028-07-01": [
+1421.0,
+"7dca3c6e29"
+],
+"Microsoft Fairwater Wisconsin|2028-09-01": [
+737.0,
+"50295862aa"
+],
+"Microsoft Fairwater Wisconsin|2029-02-01": [
+1657.0,
+"d39078464a"
+],
+"Microsoft Fairwater Wisconsin|2030-03-30": [
+2347.0,
+"e2b810cdef"
+],
+"Microsoft Narvik Norway|2026-12-31": [
+92.0,
+"76674bff40"
+],
+"Nebius Mantsala|2027-12-31": [
+145.0,
+"8f9fd9c136"
+],
+"Nscale Keflavik|2026-12-31": [
+10.2,
+"d32561df8c"
+],
+"OpenAI Stargate Lordstown|2027-03-01": [
+214.0,
+"7d48669c5e"
+],
+"OpenAI Stargate Michigan|2028-12-31": [
+988.0,
+"04af63c4e0"
+],
+"OpenAI Stargate Milam|2028-12-31": [
+857.0,
+"d29ff875b5"
+],
+"OpenAI Stargate New Mexico|2028-12-31": [
+1750.0,
+"769f9439e0"
+],
+"OpenAI Stargate Shackelford|2027-08-15": [
+140.0,
+"c7e59d2c6c"
+],
+"OpenAI Stargate Shackelford|2027-10-19": [
+280.0,
+"65e4e8c827"
+],
+"OpenAI Stargate Shackelford|2027-11-18": [
+420.0,
+"dcd77de718"
+],
+"OpenAI Stargate Shackelford|2028-02-11": [
+560.0,
+"f78df2c937"
+],
+"OpenAI Stargate Shackelford|2028-03-08": [
+700.0,
+"3ac07a78b0"
+],
+"OpenAI Stargate Shackelford|2028-04-04": [
+840.0,
+"3ff1d9f8ce"
+],
+"OpenAI Stargate Shackelford|2028-05-12": [
+980.0,
+"a739dba516"
+],
+"OpenAI Stargate Shackelford|2028-10-17": [
+1120.0,
+"fb4e20b7cc"
+],
+"OpenAI Stargate Shackelford|2028-10-18": [
+1260.0,
+"cc8dd7f50c"
+],
+"OpenAI Stargate Shackelford|2028-11-11": [
+1400.0,
+"e9dfa53530"
+],
+"OpenAI Stargate UAE|2028-01-01": [
+1000.0,
+"e2a4c1defe"
+],
+"OpenAI Stargate Wisconsin|2028-12-31": [
+902.0,
+"1c598786a5"
+],
+"QTS Cedar Rapids|2026-12-31": [
+448.0,
+"f92954ec93"
+],
+"QTS Cedar Rapids|2027-11-15": [
+1133.0,
+"79ffb242cd"
+],
+"QTS Eagle Mountain|2026-12-31": [
+203.0,
+"5a4cac5786"
+],
+"QTS Eagle Mountain|2027-07-01": [
+304.0,
+"5786808550"
+],
+"QTS Richmond 3|2027-02-13": [
+240.0,
+"79f7de923b"
+],
+"STACK Infrastructure NVA02|2028-01-01": [
+348.0,
+"f1ff6ec4e6"
+],
+"Start Campus Sines Data Campus|2027-09-30": [
+233.0,
+"b53ca9647b"
+],
+"Stream Phoenix|2030-01-01": [
+220.0,
+"4a09216313"
+],
+"VNET Bayin Ulanqab|2027-09-01": [
+700.0,
+"bcfa0671b0"
+],
+"Vantage TX1|2027-08-31": [
+128.0,
+"15b7a22d3d"
+],
+"YTL Johor|2028-08-01": [
+284.0,
+"6a253cd4a3"
+]
+}

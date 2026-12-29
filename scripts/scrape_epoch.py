@@ -6,9 +6,11 @@ import csv
 import hashlib
 import io
 import json
+import re
 import urllib.request
 import zipfile
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 from config import (
@@ -18,6 +20,7 @@ from config import (
     EPOCH_LOCATION_RULES,
     USER_AGENT,
 )
+from forecasts import fingerprint, load, remember, save, settle
 
 
 def _float_or_none(val: str) -> float | None:
@@ -74,6 +77,15 @@ def geocode_campus(name: str, country: str, address: str, cache: dict[str, dict]
     return coords
 
 
+# Epoch words an inference differently from an observation; keep that difference on the badge.
+ESTIMATE = re.compile(r"\b(we think|we assume|assum\w+|estimat\w+|project(?:ed|ion)|expect\w*|likely|probably|on track|should be)\b", re.I)
+
+
+def plain(text: str) -> str:
+    """Markdown links read as their words."""
+    return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+
+
 def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
     """Fetch Epoch AI data_centers.zip (CC BY 4.0) and parse campuses + MW timelines."""
     req = urllib.request.Request(
@@ -90,6 +102,8 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
         except json.JSONDecodeError:
             cache = {}
 
+    ledger, today = load(), datetime.now(timezone.utc).date().isoformat()
+    raw: list[dict[str, str]] = []
     timelines_by_dc: dict[str, list[dict[str, object]]] = defaultdict(list)
 
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
@@ -106,15 +120,23 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                 date = (row.get("Date") or "").strip()
                 status = (row.get("Construction status") or "").strip()
                 if date:
+                    raw.append({"dc": dc_name, "date": date, "it": row.get("IT power (MW)") or "0", "mark": fingerprint(row.get("Construction status") or ""),
+                                "h100e": row.get("H100 equivalents") or "", "capex": row.get("Total capital cost (2025 USD billions)") or ""})
                     timelines_by_dc[dc_name].append(
                         {
                             "date": date,
                             "powerMw": round(mw, 1) if mw is not None else None,
                             "h100e": round(h100) if h100 is not None else None,
-                            "status": status,
+                            "status": plain(status),
                         }
                     )
 
+        # Steps we only ever saw as forecasts do not count as running when their date passes.
+        ledger = remember(raw, today, ledger)
+        save(ledger)
+        ran, due = settle(raw, today, ledger)
+        latest = {r["dc"]: r for r in sorted(ran, key=lambda r: r["date"])}
+        late = {(r["dc"], r["date"]) for r in due}
         campuses: list[dict[str, object]] = []
         with zf.open("data_centers.csv") as df:
             d_reader = csv.DictReader(io.TextIOWrapper(df, encoding="utf-8-sig"))
@@ -126,12 +148,15 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                 address = (row.get("Address") or "").strip()
                 iso3 = COUNTRY_NAME_TO_ISO3.get(country.lower())
                 geo = geocode_campus(name, country, address, cache)
-                mw = _float_or_none(row.get("Current power (MW)", "")) or 0.0
-                h100 = _float_or_none(row.get("Current H100 equivalents", "")) or 0.0
-                capex = _float_or_none(row.get("Current total capital cost (2025 USD billions)", ""))
+                step = latest.get(name, {})
+                mw = _float_or_none(step.get("it", "")) or 0.0
+                h100 = _float_or_none(step.get("h100e", "")) or 0.0
+                capex = _float_or_none(step.get("capex", ""))
 
                 tl = sorted(timelines_by_dc.get(name, []), key=lambda x: str(x["date"]))
-                latest_status = tl[-1]["status"] if tl and tl[-1].get("status") else "Tracked"
+                for entry in tl:
+                    entry["state"] = "planned" if str(entry["date"]) > today else "due" if (name, entry["date"]) in late else "past"
+                now = next((x for x in reversed(tl) if x["state"] == "past" and x["status"]), None)
 
                 campuses.append(
                     {
@@ -152,9 +177,9 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                         "users": _clean_tag_list(row.get("Users", "")),
                         "chipTypes": _clean_tag_list(row.get("Current chip types", "")),
                         "energyPartners": _clean_tag_list(row.get("Energy companies", "")),
-                        "stage": latest_status,
-                        "powerSource": "Grid / Dedicated PPA",
-                        "cooling": "Liquid / Cooling Towers",
+                        "stage": ("Running, estimated" if now and ESTIMATE.search(str(now["status"])) else "Running") if mw else "Not running yet",
+                        "statusText": now["status"] if now else "",
+                        "statusDate": now["date"] if now else "",
                         "sourceUrl": "https://epoch.ai/data/data-centers",
                         "timeline": tl,
                     }
