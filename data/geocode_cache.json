@@ -36,10 +36,10 @@
     "precision": "city"
   },
   "Anthropic Barber Lake": {
-    "city": "United States",
-    "lat": 38.6441,
-    "lon": -95.6771,
-    "precision": "country"
+    "city": "Colorado City, TX",
+    "lat": 32.3882,
+    "lon": -100.8646,
+    "precision": "city"
   },
   "Anthropic Lake Mariner": {
     "city": "Barker, NY",
@@ -186,10 +186,10 @@
     "precision": "city"
   },
   "Google Arcola": {
-    "city": "United States",
-    "lat": 38.6194,
-    "lon": -95.7371,
-    "precision": "country"
+    "city": "Sterling / Arcola, VA",
+    "lat": 39.0062,
+    "lon": -77.4286,
+    "precision": "city"
   },
   "Google Bristow": {
     "city": "Bristow (Northern VA), VA",
@@ -228,9 +228,9 @@
     "precision": "city"
   },
   "Google Lancaster": {
-    "city": "Lancaster, PA",
-    "lat": 40.0776,
-    "lon": -76.2349,
+    "city": "Lancaster, OH",
+    "lat": 39.7137,
+    "lon": -82.5993,
     "precision": "city"
   },
   "Google Lincoln": {
@@ -294,10 +294,10 @@
     "precision": "city"
   },
   "Google Waltham Cross": {
-    "city": "United Kingdom",
-    "lat": 52.4229,
-    "lon": -1.6288,
-    "precision": "country"
+    "city": "Waltham Cross / Cheshunt, UK",
+    "lat": 51.702,
+    "lon": -0.035,
+    "precision": "city"
   },
   "Huawei Horinger": {
     "city": "Horinger / Hohhot, CN",
@@ -402,10 +402,10 @@
     "precision": "city"
   },
   "Meta-QTS Hillsboro 2": {
-    "city": "United States",
-    "lat": 38.6159,
-    "lon": -95.5076,
-    "precision": "country"
+    "city": "Hillsboro, OR",
+    "lat": 45.5229,
+    "lon": -122.9898,
+    "precision": "city"
   },
   "Microsoft Fairwater Atlanta": {
     "city": "Atlanta Metro (Fayetteville), GA",
@@ -450,9 +450,9 @@
     "precision": "city"
   },
   "Microsoft-Nebius New Jersey": {
-    "city": "Lincoln, NE",
-    "lat": 40.8403,
-    "lon": -96.7026,
+    "city": "Vineland, NJ",
+    "lat": 39.4615,
+    "lon": -75.0763,
     "precision": "city"
   },
   "Mistral Bruy\u00e8res-le-Ch\u00e2tel": {
@@ -504,9 +504,9 @@
     "precision": "city"
   },
   "OpenAI Stargate Shackelford": {
-    "city": "Abilene, TX",
-    "lat": 32.4348,
-    "lon": -99.7663,
+    "city": "Shackelford County, TX",
+    "lat": 32.724,
+    "lon": -99.333,
     "precision": "city"
   },
   "OpenAI Stargate UAE": {
@@ -516,9 +516,9 @@
     "precision": "city"
   },
   "OpenAI Stargate Wisconsin": {
-    "city": "Mount Pleasant, WI",
-    "lat": 42.7164,
-    "lon": -87.9147,
+    "city": "Port Washington, WI",
+    "lat": 43.3872,
+    "lon": -87.8756,
     "precision": "city"
   },
   "Oracle Batam": {
