@@ -1,6 +1,6 @@
 # Architecture — AI Power Atlas
 
-**AI Power Atlas** is a standalone, zero-backend static Earth observatory and point-in-time (PIT) intelligence pipeline tracking how global AI power shifts across **population AI adoption**, **hyperscale compute**, **energy infrastructure**, **model research**, and **sovereign policy**.
+**AI Power Atlas** is a standalone, zero-backend open-data world atlas and point-in-time (PIT) intelligence pipeline tracking how global AI power shifts across **population AI adoption**, **hyperscale compute**, **energy infrastructure**, **model research**, and **sovereign policy**.
 
 It is completely separate from [`frontier-rss-reader`](https://github.com/amir-h-rassafi/frontier-rss-reader). Its only downstream integration point is publishing a clean public RSS 2.0 feed (`public/feed.xml`) that Chrome RSS readers can subscribe to.
 

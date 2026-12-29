@@ -1,6 +1,6 @@
 # AI Power Atlas
 
-> Interactive 3D Earth observatory tracking global AI adoption (%), compute campuses, energy infrastructure, model research, and sovereign policy.
+> Open-data world atlas tracking global AI adoption (%), compute campuses, energy infrastructure, chips, models, and sovereign policy.
 
 Snapshot as_of_ts: 2026-12-29T00:47:00.821943+00:00
 Countries with GenAI adoption telemetry: 147

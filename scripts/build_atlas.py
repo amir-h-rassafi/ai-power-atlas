@@ -84,7 +84,7 @@ def _build_llms_txt(out_path: Path, summary: dict) -> None:
     lines = [
         "# AI Power Atlas",
         "",
-        "> Interactive 3D Earth observatory tracking global AI adoption (%), compute campuses, energy infrastructure, model research, and sovereign policy.",
+        "> Open-data world atlas tracking global AI adoption (%), compute campuses, energy infrastructure, chips, models, and sovereign policy.",
         "",
         f"Snapshot as_of_ts: {summary['as_of_ts']}",
         f"Countries with GenAI adoption telemetry: {summary['stats']['adoptionEconomies']}",
