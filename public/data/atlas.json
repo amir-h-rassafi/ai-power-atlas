@@ -1,5 +1,5 @@
 {
-  "as_of_ts": "2026-12-29T13:00:49.079328+00:00",
+  "as_of_ts": "2026-12-29T14:14:05.630051+00:00",
   "quarters": [
     {
       "key": "h1_2025",
@@ -36,7 +36,7 @@
       "adoption_delta": 13.9,
       "tracked_mw": 200.0,
       "campus_count": 1,
-      "recent_events": 0,
+      "recent_events": 1,
       "bottleneck": "Balanced",
       "programs": "Stargate UAE Mega-Cluster, G42 Sovereign AI, UAE AI 2031 Strategy",
       "caveat": "#1 global working-age GenAI diffusion (73.3%) paired with low-cost energy & state capital.",
@@ -84,7 +84,7 @@
       "adoption_delta": 8.7,
       "tracked_mw": 31.0,
       "campus_count": 1,
-      "recent_events": 13,
+      "recent_events": 14,
       "bottleneck": "Export & Grid Pace",
       "programs": "Nuclear-Backed AI Compute Corridors, Mistral / Hugging Face Open Ecosystem, EU Gigafactories Bid",
       "caveat": "Highest large-EU adoption rate (49.6%) supported by abundant low-carbon nuclear power.",
@@ -148,7 +148,7 @@
       "adoption_delta": 7.3,
       "tracked_mw": 88.0,
       "campus_count": 1,
-      "recent_events": 8,
+      "recent_events": 1,
       "bottleneck": "Power-Gated",
       "programs": "UK AI Safety Institute (AISI), Culham AI Growth Zone, Sovereign Compute Expansion",
       "caveat": "Deep London frontier talent (43.7% adoption); domestic scale constrained by grid queue delays.",
@@ -278,7 +278,7 @@
       "adoption_delta": 6.7,
       "tracked_mw": 13552.3,
       "campus_count": 79,
-      "recent_events": 40,
+      "recent_events": 42,
       "bottleneck": "Power-Gated",
       "programs": "Stargate Texas/US, CHIPS Act Fabs, DOE Grid & Nuclear Restarts, BIS Export Controls",
       "caveat": null,
@@ -310,7 +310,7 @@
       "adoption_delta": 2.1,
       "tracked_mw": 1098.4,
       "campus_count": 7,
-      "recent_events": 7,
+      "recent_events": 9,
       "bottleneck": "Chip-Gated",
       "programs": "East Data West Compute Hubs, Fast 3-6m Grid Permitting, Domestic Open-Weight MoE Ecosystem",
       "caveat": "External web telemetry (17.5%) significantly undercounts domestic mobile/WeChat/Baidu/Qwen usage.",
@@ -326,7 +326,7 @@
       "adoption_delta": 13.9,
       "tracked_mw": 200.0,
       "campus_count": 1,
-      "recent_events": 0,
+      "recent_events": 1,
       "bottleneck": "Balanced",
       "programs": "Stargate UAE Mega-Cluster, G42 Sovereign AI, UAE AI 2031 Strategy",
       "caveat": "#1 global working-age GenAI diffusion (73.3%) paired with low-cost energy & state capital.",
@@ -342,7 +342,7 @@
       "adoption_delta": 7.3,
       "tracked_mw": 88.0,
       "campus_count": 1,
-      "recent_events": 8,
+      "recent_events": 1,
       "bottleneck": "Power-Gated",
       "programs": "UK AI Safety Institute (AISI), Culham AI Growth Zone, Sovereign Compute Expansion",
       "caveat": "Deep London frontier talent (43.7% adoption); domestic scale constrained by grid queue delays.",
@@ -438,7 +438,7 @@
       "adoption_delta": 8.7,
       "tracked_mw": 31.0,
       "campus_count": 1,
-      "recent_events": 13,
+      "recent_events": 14,
       "bottleneck": "Export & Grid Pace",
       "programs": "Nuclear-Backed AI Compute Corridors, Mistral / Hugging Face Open Ecosystem, EU Gigafactories Bid",
       "caveat": "Highest large-EU adoption rate (49.6%) supported by abundant low-carbon nuclear power.",
@@ -504,7 +504,7 @@
       "adoption_delta": 6.7,
       "tracked_mw": 13552.3,
       "campus_count": 79,
-      "recent_events": 40,
+      "recent_events": 42,
       "bottleneck": "Power-Gated",
       "programs": "Stargate Texas/US, CHIPS Act Fabs, DOE Grid & Nuclear Restarts, BIS Export Controls",
       "caveat": null,
@@ -1032,7 +1032,7 @@
       "adoption_delta": 8.7,
       "tracked_mw": 31.0,
       "campus_count": 1,
-      "recent_events": 13,
+      "recent_events": 14,
       "bottleneck": "Export & Grid Pace",
       "programs": "Nuclear-Backed AI Compute Corridors, Mistral / Hugging Face Open Ecosystem, EU Gigafactories Bid",
       "caveat": "Highest large-EU adoption rate (49.6%) supported by abundant low-carbon nuclear power.",
@@ -1624,7 +1624,7 @@
       "adoption_delta": 13.9,
       "tracked_mw": 200.0,
       "campus_count": 1,
-      "recent_events": 0,
+      "recent_events": 1,
       "bottleneck": "Balanced",
       "programs": "Stargate UAE Mega-Cluster, G42 Sovereign AI, UAE AI 2031 Strategy",
       "caveat": "#1 global working-age GenAI diffusion (73.3%) paired with low-cost energy & state capital.",
@@ -2024,7 +2024,7 @@
       "adoption_delta": 0.4,
       "tracked_mw": 0.0,
       "campus_count": 0,
-      "recent_events": 0,
+      "recent_events": 1,
       "bottleneck": "Developing",
       "programs": "",
       "caveat": "",
@@ -2376,7 +2376,7 @@
       "adoption_delta": 2.1,
       "tracked_mw": 1098.4,
       "campus_count": 7,
-      "recent_events": 7,
+      "recent_events": 9,
       "bottleneck": "Chip-Gated",
       "programs": "East Data West Compute Hubs, Fast 3-6m Grid Permitting, Domestic Open-Weight MoE Ecosystem",
       "caveat": "External web telemetry (17.5%) significantly undercounts domestic mobile/WeChat/Baidu/Qwen usage.",
@@ -2440,7 +2440,7 @@
       "adoption_delta": 7.3,
       "tracked_mw": 88.0,
       "campus_count": 1,
-      "recent_events": 8,
+      "recent_events": 1,
       "bottleneck": "Power-Gated",
       "programs": "UK AI Safety Institute (AISI), Culham AI Growth Zone, Sovereign Compute Expansion",
       "caveat": "Deep London frontier talent (43.7% adoption); domestic scale constrained by grid queue delays.",
@@ -2845,7 +2845,7 @@
       "lat": 37.6056,
       "lon": 127.0039,
       "event_ts": "2026-12-28T21:46:35+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-6cc9bb2385",
@@ -2860,7 +2860,7 @@
       "lat": 42.4076,
       "lon": -71.0537,
       "event_ts": "2026-12-28T20:03:10+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-184d8ac01d",
@@ -2875,7 +2875,7 @@
       "lat": 42.4152,
       "lon": -71.178,
       "event_ts": "2026-12-28T17:04:21+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-7fe856b1bc",
@@ -2890,7 +2890,7 @@
       "lat": 37.478,
       "lon": -122.109,
       "event_ts": "2026-12-28T16:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-2a711a5836",
@@ -2905,22 +2905,7 @@
       "lat": 39.8755,
       "lon": 116.3806,
       "event_ts": "2026-12-28T11:00:06+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-437a20e944",
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.5692,
-      "lon": -0.1045,
-      "event_ts": "2026-12-27T14:50:31+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-800611a46d",
@@ -2935,7 +2920,7 @@
       "lat": 37.4264,
       "lon": -122.3538,
       "event_ts": "2026-12-27T12:25:25+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-05a4a3836a",
@@ -2950,7 +2935,7 @@
       "lat": 37.353,
       "lon": -122.414,
       "event_ts": "2026-12-27T11:54:04+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-97e87e4d2a",
@@ -2965,7 +2950,7 @@
       "lat": 37.4076,
       "lon": -122.4328,
       "event_ts": "2026-12-27T10:05:56+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-c020cbb9b7",
@@ -2980,7 +2965,7 @@
       "lat": 37.4057,
       "lon": -122.5335,
       "event_ts": "2026-12-26T05:10:47+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-30e4565725",
@@ -2995,7 +2980,7 @@
       "lat": 40.83,
       "lon": -73.9886,
       "event_ts": "2026-12-25T17:00:02+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-ee56aca7b2",
@@ -3010,7 +2995,7 @@
       "lat": 37.3775,
       "lon": -122.4121,
       "event_ts": "2026-12-25T15:45:33+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-da99260f4d",
@@ -3025,7 +3010,7 @@
       "lat": 37.4142,
       "lon": -122.3754,
       "event_ts": "2026-12-25T11:31:54+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-bd8aab833c",
@@ -3040,7 +3025,7 @@
       "lat": 37.4377,
       "lon": -122.3086,
       "event_ts": "2026-12-25T08:57:27+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-f02bed76bb",
@@ -3055,7 +3040,7 @@
       "lat": 37.4151,
       "lon": -122.3688,
       "event_ts": "2026-12-24T22:58:15+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-8e6bb8af89",
@@ -3070,7 +3055,7 @@
       "lat": 38.79,
       "lon": -77.0637,
       "event_ts": "2026-12-24T14:52:44+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-8699658ad4",
@@ -3085,7 +3070,7 @@
       "lat": 40.637,
       "lon": -74.1044,
       "event_ts": "2026-12-24T14:00:03+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-c754e4bdf5",
@@ -3100,7 +3085,7 @@
       "lat": 39.9018,
       "lon": 116.4785,
       "event_ts": "2026-12-24T10:51:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-54e4a238e0",
@@ -3115,7 +3100,7 @@
       "lat": 35.6531,
       "lon": 139.7091,
       "event_ts": "2026-12-24T10:47:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-8b80aab346",
@@ -3130,7 +3115,7 @@
       "lat": 38.8672,
       "lon": -76.9649,
       "event_ts": "2026-12-24T09:23:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-0b7551ed4b",
@@ -3145,7 +3130,7 @@
       "lat": 37.3728,
       "lon": -122.35,
       "event_ts": "2026-12-23T23:55:15+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-c05da9b255",
@@ -3160,7 +3145,7 @@
       "lat": 42.45,
       "lon": -71.0885,
       "event_ts": "2026-12-23T20:26:49+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-9ee8902f62",
@@ -3175,7 +3160,7 @@
       "lat": 38.8201,
       "lon": -77.1353,
       "event_ts": "2026-12-23T16:01:45+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-5f110d9f5e",
@@ -3190,7 +3175,7 @@
       "lat": 31.8721,
       "lon": -99.9729,
       "event_ts": "2026-12-23T15:34:13+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-4d731a5699",
@@ -3205,7 +3190,7 @@
       "lat": 52.5741,
       "lon": 13.461,
       "event_ts": "2026-12-23T15:16:40+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-dc54b92ccf",
@@ -3220,7 +3205,7 @@
       "lat": 24.652,
       "lon": 46.5581,
       "event_ts": "2026-12-23T15:06:54+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-0f88c66a8b",
@@ -3235,7 +3220,7 @@
       "lat": 40.8159,
       "lon": -74.0752,
       "event_ts": "2026-12-23T15:00:02+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-6fae35f2c2",
@@ -3250,7 +3235,7 @@
       "lat": 38.822,
       "lon": -77.0091,
       "event_ts": "2026-12-23T12:50:43+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-f8eddcbedc",
@@ -3265,7 +3250,7 @@
       "lat": -33.7733,
       "lon": 151.2154,
       "event_ts": "2026-12-23T12:22:49+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-caeb3af820",
@@ -3280,7 +3265,7 @@
       "lat": 39.9762,
       "lon": 116.3928,
       "event_ts": "2026-12-23T11:46:02+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-24ef680869",
@@ -3295,7 +3280,7 @@
       "lat": -23.4907,
       "lon": -46.6375,
       "event_ts": "2026-12-23T11:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-e4a4693781",
@@ -3310,7 +3295,7 @@
       "lat": 37.4556,
       "lon": -122.5147,
       "event_ts": "2026-12-23T10:29:47+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-419b70cab5",
@@ -3325,7 +3310,7 @@
       "lat": 51.3726,
       "lon": 5.3075,
       "event_ts": "2026-12-23T09:59:34+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-b8db9f7af6",
@@ -3340,7 +3325,7 @@
       "lat": 37.7716,
       "lon": -122.417,
       "event_ts": "2026-12-23T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-77d701e993",
@@ -3355,7 +3340,7 @@
       "lat": 37.7293,
       "lon": -122.3785,
       "event_ts": "2026-12-23T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-63226f9951",
@@ -3370,7 +3355,7 @@
       "lat": 37.481,
       "lon": -122.3651,
       "event_ts": "2026-12-22T23:58:27+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-a6b7522d11",
@@ -3385,7 +3370,7 @@
       "lat": 37.5648,
       "lon": -122.4234,
       "event_ts": "2026-12-22T23:57:20+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-c3bda4bd0d",
@@ -3400,7 +3385,7 @@
       "lat": 42.2749,
       "lon": -71.0697,
       "event_ts": "2026-12-22T19:00:23+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-84e64b8c45",
@@ -3415,7 +3400,7 @@
       "lat": 37.7227,
       "lon": -122.4538,
       "event_ts": "2026-12-22T19:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-84b10b809b",
@@ -3430,7 +3415,7 @@
       "lat": 42.3201,
       "lon": -70.9634,
       "event_ts": "2026-12-22T18:21:20+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-45ce9d7fee",
@@ -3445,7 +3430,7 @@
       "lat": 38.8559,
       "lon": -77.0543,
       "event_ts": "2026-12-22T17:51:27+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-e7917b2fbe",
@@ -3460,7 +3445,7 @@
       "lat": 38.8183,
       "lon": -77.0562,
       "event_ts": "2026-12-22T17:21:21+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-b2405f52c3",
@@ -3475,7 +3460,7 @@
       "lat": 38.8616,
       "lon": -77.011,
       "event_ts": "2026-12-22T16:48:45+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-7f079fc8f9",
@@ -3490,7 +3475,7 @@
       "lat": 32.0632,
       "lon": -99.8769,
       "event_ts": "2026-12-22T16:17:09+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-52c3834abe",
@@ -3505,7 +3490,7 @@
       "lat": 52.5092,
       "lon": 13.5118,
       "event_ts": "2026-12-22T15:35:32+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-728d51c317",
@@ -3520,7 +3505,7 @@
       "lat": 50.7454,
       "lon": 4.4416,
       "event_ts": "2026-12-22T14:38:53+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-bfeae0816a",
@@ -3535,22 +3520,7 @@
       "lat": 38.8427,
       "lon": -77.0553,
       "event_ts": "2026-12-22T14:32:44+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-3dfa03991d",
-      "title": "Bringing real-time security oversight to AI agents",
-      "excerpt": "An early assessment of Google DeepMind\u2019s built-in security oversight agent.",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "powerDriver": "TRENDING_USE_CASES",
-      "trendCategory": "Agent Harnesses",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.4704,
-      "lon": -0.0198,
-      "event_ts": "2026-12-22T14:02:46+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-2ed14a23c2",
@@ -3565,7 +3535,22 @@
       "lat": 59.4173,
       "lon": 17.9514,
       "event_ts": "2026-12-22T12:05:38+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-41c378d804",
+      "title": "An update on OpenAI\u2019s approach to safety cases",
+      "excerpt": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/openai-safety-cases-update",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Evals & Safety",
+      "countryIso": "USA",
+      "city": "San Francisco, US",
+      "lat": 37.8318,
+      "lon": -122.3728,
+      "event_ts": "2026-12-22T12:00:00+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-aa017aafc2",
@@ -3580,7 +3565,7 @@
       "lat": 41.0134,
       "lon": 29.0899,
       "event_ts": "2026-12-22T10:42:21+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-b1d8e2fc81",
@@ -3595,7 +3580,22 @@
       "lat": 43.7591,
       "lon": -79.3065,
       "event_ts": "2026-12-22T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-e52158aa67",
+      "title": "Hardening Neural Networks for Space",
+      "excerpt": "With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile\u2026",
+      "sourceName": "Berkeley AI Research",
+      "sourceUrl": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "USA",
+      "city": "Berkeley, US",
+      "lat": 37.922,
+      "lon": -122.3579,
+      "event_ts": "2026-12-21T21:30:00+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-7d88de92a2",
@@ -3610,7 +3610,7 @@
       "lat": 48.8335,
       "lon": 2.3244,
       "event_ts": "2026-12-21T18:12:39+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-0c400399be",
@@ -3625,7 +3625,7 @@
       "lat": 48.8138,
       "lon": 2.3611,
       "event_ts": "2026-12-21T17:08:49+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-ea5cd8a241",
@@ -3640,7 +3640,7 @@
       "lat": 39.9498,
       "lon": 116.3674,
       "event_ts": "2026-12-21T13:44:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-c84186a4f5",
@@ -3655,7 +3655,7 @@
       "lat": 48.8382,
       "lon": 2.3997,
       "event_ts": "2026-12-21T12:51:44+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-34bc9ded61",
@@ -3670,7 +3670,7 @@
       "lat": -34.6343,
       "lon": -58.4254,
       "event_ts": "2026-12-21T11:57:16+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-0922dd64e5",
@@ -3685,7 +3685,7 @@
       "lat": 24.8218,
       "lon": 120.9501,
       "event_ts": "2026-12-18T15:23:36+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-40f1f9e5d5",
@@ -3700,7 +3700,7 @@
       "lat": 60.1045,
       "lon": 25.0546,
       "event_ts": "2026-12-18T12:16:10+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-1cb0481141",
@@ -3715,7 +3715,7 @@
       "lat": 39.7889,
       "lon": 116.4907,
       "event_ts": "2026-12-18T10:57:46+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-bd02d047a2",
@@ -3730,7 +3730,7 @@
       "lat": 48.8354,
       "lon": 2.3414,
       "event_ts": "2026-12-18T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-ee648e07b2",
@@ -3745,7 +3745,7 @@
       "lat": 48.7724,
       "lon": 2.236,
       "event_ts": "2026-12-17T19:24:18+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-5482f6c502",
@@ -3760,7 +3760,7 @@
       "lat": 48.9606,
       "lon": 2.3376,
       "event_ts": "2026-12-17T17:52:43+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-4612526b02",
@@ -3775,7 +3775,7 @@
       "lat": 59.2808,
       "lon": 18.1792,
       "event_ts": "2026-12-17T13:56:40+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-16878707f3",
@@ -3790,7 +3790,7 @@
       "lat": 39.9094,
       "lon": 116.5189,
       "event_ts": "2026-12-17T11:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-02f8206eb5",
@@ -3805,7 +3805,7 @@
       "lat": 48.8806,
       "lon": 2.3216,
       "event_ts": "2026-12-17T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-13bea05a42",
@@ -3820,22 +3820,7 @@
       "lat": 48.7978,
       "lon": 2.4223,
       "event_ts": "2026-12-17T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-078ad3d70f",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.6408,
-      "lon": -0.0104,
-      "event_ts": "2026-12-16T20:03:38+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-a6062f3a68",
@@ -3850,22 +3835,7 @@
       "lat": 52.2866,
       "lon": 21.1134,
       "event_ts": "2026-12-16T16:31:21+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-2b3a80b64c",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.6351,
-      "lon": -0.2156,
-      "event_ts": "2026-12-16T16:00:35+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-0dc695fb32",
@@ -3880,7 +3850,7 @@
       "lat": 48.9041,
       "lon": 2.3414,
       "event_ts": "2026-12-16T12:20:44+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-588ba285b0",
@@ -3895,37 +3865,7 @@
       "lat": 48.7677,
       "lon": 2.4656,
       "event_ts": "2026-12-16T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-cbdb601d84",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "powerDriver": "TRENDING_USE_CASES",
-      "trendCategory": "Essays & Notes",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.5137,
-      "lon": -0.2024,
-      "event_ts": "2026-12-15T18:01:30+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-243cbc46da",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.6332,
-      "lon": -0.033,
-      "event_ts": "2026-12-15T17:53:30+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-f2cc550cf5",
@@ -3940,7 +3880,7 @@
       "lat": 48.9022,
       "lon": 2.2793,
       "event_ts": "2026-12-15T15:47:52+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-d027c1ff9c",
@@ -3955,7 +3895,7 @@
       "lat": 48.8947,
       "lon": 2.2906,
       "event_ts": "2026-12-15T15:13:08+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-723c04e3fc",
@@ -3970,22 +3910,7 @@
       "lat": 51.4853,
       "lon": -0.1339,
       "event_ts": "2026-12-15T14:34:07+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
-    },
-    {
-      "id": "ev-dc1210b83c",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "excerpt": "",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-      "powerDriver": "MODEL_RESEARCH",
-      "trendCategory": "Major Releases & Labs",
-      "countryIso": "GBR",
-      "city": "London, UK",
-      "lat": 51.5015,
-      "lon": -0.0076,
-      "event_ts": "2026-12-15T09:55:26+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-8f57464107",
@@ -4000,7 +3925,7 @@
       "lat": 48.7648,
       "lon": 2.3555,
       "event_ts": "2026-12-15T00:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-e24919dcad",
@@ -4015,7 +3940,7 @@
       "lat": 37.6039,
       "lon": -122.1611,
       "event_ts": "2026-12-14T17:00:41+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "ev-ec9f8e84a6",
@@ -4030,7 +3955,82 @@
       "lat": 40.0242,
       "lon": 116.3599,
       "event_ts": "2026-12-14T13:46:03+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-69371abc7c",
+      "title": "The case against a zero-sum AI race",
+      "excerpt": "A winner-take-all AI contest between the U.S. and China can slow global adoption, hamper open model innovation, and make the technology less safe for everyone.",
+      "sourceName": "Rest of World",
+      "sourceUrl": "https://restofworld.org/2026/us-china-ai-race-safety/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+      "powerDriver": "TRENDING_USE_CASES",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "CHN",
+      "city": "Beijing / Hangzhou",
+      "lat": 39.9028,
+      "lon": 116.486,
+      "event_ts": "2026-12-10T11:00:00+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-6db5c1b27d",
+      "title": "Russia Wants to Protect Its Data Centers From Drone Attacks",
+      "excerpt": "In October, a wave of Ukrainian drone strikes hit five Russian data centers in five regions, disrupting operations and forcing two of internet giant Yandex\u2019s facilities\u2026",
+      "sourceName": "IEEE Spectrum Robotics",
+      "sourceUrl": "https://spectrum.ieee.org/russian-data-centers-drone-attacks",
+      "powerDriver": "COMPUTE_INFRA",
+      "trendCategory": "Inference & Systems",
+      "countryIso": "UKR",
+      "city": "Kyiv, Ukraine",
+      "lat": 50.3593,
+      "lon": 30.505,
+      "event_ts": "2026-12-08T13:00:01+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-f64dc39574",
+      "title": "The Gulf is putting AI models to the test on local customs and language",
+      "excerpt": "The UAE, Qatar, and Saudi Arabia have started setting exams for chatbots that work in Arabic, and the marks are shaping what the region builds next.",
+      "sourceName": "Rest of World",
+      "sourceUrl": "https://restofworld.org/2026/gulf-labs-arabic-ai-chatbots/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+      "powerDriver": "TRENDING_USE_CASES",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "ARE",
+      "city": "Abu Dhabi, UAE",
+      "lat": 24.3894,
+      "lon": 54.3138,
+      "event_ts": "2026-12-07T11:00:00+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-f3230ef9ef",
+      "title": "BAIR at NeurIPS 2026",
+      "excerpt": "--> The Conference on Neural Information Processing Systems (NeurIPS) takes place December 6\u201312, 2026, in Sydney, Australia, with satellite sites in Atlanta and Paris\u2026",
+      "sourceName": "Berkeley AI Research",
+      "sourceUrl": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "FRA",
+      "city": "Paris, France",
+      "lat": 48.8006,
+      "lon": 2.38,
+      "event_ts": "2026-12-04T09:00:00+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
+    },
+    {
+      "id": "ev-ed4e3a84f5",
+      "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+      "excerpt": "Florian Brand and Nathan Lambert are now podcasting once a month for Interconnects.",
+      "sourceName": "Interconnects",
+      "sourceUrl": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+      "powerDriver": "MODEL_RESEARCH",
+      "trendCategory": "Essays & Notes",
+      "countryIso": "CHN",
+      "city": "Beijing / Hangzhou",
+      "lat": 39.9593,
+      "lon": 116.2921,
+      "event_ts": "2026-12-02T19:56:47+00:00",
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "fr-dbb146f5ff",
@@ -4045,7 +4045,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-11-19T12:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "fr-5bb6ca9890",
@@ -4060,7 +4060,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-07-14T12:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "fr-3fe5d120c6",
@@ -4075,7 +4075,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-02-17T12:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "fr-ffed4e07bd",
@@ -4090,7 +4090,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2026-01-20T12:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     },
     {
       "id": "fr-ff3065dc8d",
@@ -4105,7 +4105,7 @@
       "lat": 38.8951,
       "lon": -77.0364,
       "event_ts": "2025-12-31T12:00:00+00:00",
-      "as_of_ts": "2026-12-29T13:00:49.079328+00:00"
+      "as_of_ts": "2026-12-29T14:14:05.630051+00:00"
     }
   ],
   "watchlist": [
@@ -4142,5 +4142,7 @@
       "focusIso3": "ARE"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "Google DeepMind: not well-formed (invalid token): line 1, column 0"
+  ]
 }
