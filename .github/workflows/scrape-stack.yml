@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: Publish even if a headline moved more than the plausibility limit
+        description: Accept a large move or a much smaller source table, after checking it
         type: boolean
         default: false
 

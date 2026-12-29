@@ -5,10 +5,10 @@ from __future__ import annotations
 import csv
 import io
 import json
-import urllib.request
 from pathlib import Path
 
-from config import COUNTRY_NAME_TO_ISO3, MICROSOFT_ADOPTION_CSV_URL, USER_AGENT
+from config import COUNTRY_NAME_TO_ISO3, MICROSOFT_ADOPTION_CSV_URL
+from net import get
 
 
 def parse_pct(val: str) -> float | None:
@@ -23,12 +23,7 @@ def parse_pct(val: str) -> float | None:
 
 def scrape_adoption(out_path: Path) -> dict[str, object]:
     """Download and normalize all 147 economies from Microsoft AI Diffusion CSV."""
-    req = urllib.request.Request(
-        MICROSOFT_ADOPTION_CSV_URL,
-        headers={"User-Agent": USER_AGENT},
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read()
+    raw = get(MICROSOFT_ADOPTION_CSV_URL, timeout=25)
 
     # Official CSV contains cp1252 punctuation bytes (e.g. 0x9f); fall back cleanly
     try:

@@ -67,7 +67,23 @@ Tests cover code and totals. They cannot tell whether a sentence is true. Read e
 - **Plans turned into facts.** 56 of 101 campus profiles took their status from a future entry, and capacity was about to jump 2 GW on 31 December 2026 because ten steps share that date.
 - **A chart did not show its headline.** Company spending (Menlo) was drawn with OpenAI and Anthropic revenue.
 - **Fixed text posed as data.** Every campus showed the same made-up power source and cooling type. A value that is identical everywhere is a warning sign.
+- **Street names moved campuses.** "S Lincoln Ave, Vineland, New Jersey" was drawn in Lincoln, Nebraska. Places now match whole words and the US state. When a run lists "Campuses without a town", add them to `EPOCH_PLACE_OVERRIDES`.
+- **A lost digit would have been published.** Only layer totals were compared between builds. Add any new key figure to `watched` in `scripts/build_stack.py`, with room for a normal new quarter (compute +25%, task length +45%).
+- **A failed source was shown as live.** Microsoft's status was fixed text. Status and dates must come from the fetch itself.
 - **Scores had no source.** Country scores were removed. Do not bring them back.
+
+## Known problems, not fixed yet
+
+Found in the audit of 2026-12-29:
+
+- Over half of the campus power counted as running has a status that Epoch words as an estimate; the headline does not say so.
+- The 14 sites in `STRATEGIC_NON_DC_ASSETS` have power, capex and cooling without a source. This breaks rule 1.
+- Campus capex is close to a constant of $38M per MW of IT power, so it is modelled, not reported. Epoch's `#likely` and `#speculative` owner tags are dropped.
+- Countries without a profile get the badge "Developing", Sweden and Switzerland included.
+- `as_of_ts` of a story is rewritten on every run, so the time we first saw it is lost.
+- News: Hugging Face posts count as France, general nuclear and personal-blog posts get in, and the Federal Register query misses recent rules.
+- AI-use figures are typed into `src/main.ts`, `src/kit-page.ts` and `scripts/config.py`, and the Microsoft file name is fixed to Q2 2026.
+- `curated.json`: the earlier Databricks and ElevenLabs figures are not on the cited pages, and the robot totals are more exact than the cited page.
 
 ## Review by hand
 

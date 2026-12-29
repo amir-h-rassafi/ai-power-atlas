@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/build_stack.py [--offline] [--force]
   --offline  rebuild from data/stack/cache without touching the network
-  --force    publish even if a headline moved more than MAX_JUMP since the last build
+  --force    accept a large move or a much smaller table, after a person has checked it
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import statistics
 import sys
 from collections import defaultdict
@@ -24,7 +25,6 @@ from stack_sources import ABOUT, load_all, num
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "2024-03-31"  # first quarter in which Epoch's chip estimates cover every tracked designer
-MAX_JUMP = 0.6  # a headline moving more than this between builds is treated as a data fault
 Points = list[list]
 
 
@@ -465,6 +465,15 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     }
 
 
+def microsoft_status(path: Path, before: str) -> dict:
+    """When the AI-use table was really fetched, and whether the last try worked. Written by run_pipeline.refresh.
+
+    `before` dates copies saved before fetch times were recorded."""
+    meta = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    error = meta.get("lastError")
+    return {"fetchedAt": meta.get("fetchedAt", before), "status": "cached" if error else "live", "error": error}
+
+
 def adoption_median(atlas_path: Path) -> list | None:
     """Unweighted median across countries, from the globe's bundle."""
     if not atlas_path.exists():
@@ -477,6 +486,42 @@ def adoption_median(atlas_path: Path) -> list | None:
         if vals:
             out.append([when, statistics.median(vals)])
     return out or None
+
+
+MAX_AGE_DAYS = 14  # two weekly cycles; older copies are reported, but one dead source never stops the site
+SHARE_POINTS = 15
+
+
+def watched(bundle: dict) -> dict[str, tuple[float, float, float]]:
+    """Figures compared between builds: value, lowest and highest believable next value.
+
+    Totals to date hardly ever fall, but a new quarter can add 25% and a new model record 45%, so rises get more room."""
+    m, out = bundle["market"], {}
+    ratio = lambda v, down, up: (v, v * down, v * up)  # noqa: E731
+    for x in bundle["layers"]:
+        if not x.get("signed"):
+            out[f"layer/{x['id']}"] = ratio(x["value"], 0.8, 1.6)
+    for r in m["powers"]["rows"]:
+        for side in ("us", "china"):
+            out[f"powers/{r['name']}/{side}"] = (r[side], r[side] - SHARE_POINTS, r[side] + SHARE_POINTS)
+    for r in m["labRevenue"]:
+        out[f"revenue/{r['name']}"] = ratio(r["to"], 0.5, 4)
+    for r in [*m["developers"]["models"], *m["developers"]["rows"]]:
+        out[f"installs/{r['name']}"] = ratio(r["js"] + r["py"], 0.3, 4)
+    return out
+
+
+def moved(bundle: dict, previous: dict) -> list[str]:
+    before = watched(previous)
+    return [f"{key}: headline moved {before[key][0]:g} -> {value:g}" for key, (value, _, _) in watched(bundle).items()
+            if key in before and not before[key][1] <= value <= before[key][2]]
+
+
+def concerns(bundle: dict, previous: dict | None, today: str) -> list[str]:
+    """Worth a look, but no reason to stop: old copies and figures that disappeared."""
+    limit = (date.fromisoformat(today) - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    out = [f"{s['id']}: last good copy is from {s['fetchedAt'][:10]}" for s in bundle["sources"] if s["fetchedAt"][:10] < limit]
+    return out + ([f"{k}: missing since the last build" for k in sorted(set(watched(previous)) - set(watched(bundle)))] if previous else [])
 
 
 def validate(bundle: dict, previous: dict | None, today: str) -> list[str]:
@@ -505,13 +550,7 @@ def validate(bundle: dict, previous: dict | None, today: str) -> list[str]:
         if sum(v for _, v in c["shares"]) > 100.5:
             problems.append(f"{c['id']}: shares exceed 100%")
     if previous:
-        old = {x["id"]: x for x in previous["layers"]}
-        for layer in bundle["layers"]:
-            before = old.get(layer["id"])
-            if before and not layer.get("signed") and before["unit"] == layer["unit"] and before["value"]:
-                move = layer["value"] / before["value"] - 1
-                if abs(move) > MAX_JUMP:
-                    problems.append(f"{layer['id']}: headline moved {move:+.0%} since last build ({before['value']} -> {layer['value']})")
+        problems += moved(bundle, previous)
     return problems
 
 
@@ -538,11 +577,11 @@ def main() -> int:
     today = datetime.now(timezone.utc).date().isoformat()
     out = ROOT / "public" / "data" / "stack.json"
     print("-> Fetching stack sources..." if not args.offline else "-> Using cached stack sources...")
-    data, status = load_all(ROOT / "data" / "stack" / "cache", offline=args.offline)
+    data, status = load_all(ROOT / "data" / "stack" / "cache", offline=args.offline, force=args.force)
     adoption = adoption_median(ROOT / "public" / "data" / "atlas.json")
     if adoption:
         status["microsoft"] = {"name": "Microsoft AI Economy Institute, AI Diffusion", "url": "https://github.com/microsoft/ai-diffusion-report",
-                               "license": "see source", "fetchedAt": json.loads((ROOT / "public/data/atlas.json").read_text())["as_of_ts"], "status": "live", "error": None}
+                               "license": "see source", **microsoft_status(ROOT / "data" / "cache" / "adoption.json", json.loads((ROOT / "public/data/atlas.json").read_text())["as_of_ts"])}
     if status["epoch_dc"]["status"] == "live":
         save_forecasts(remember(data["epoch_dc"]["timeline"], today, load_forecasts()))
     curated = json.loads((ROOT / "data" / "stack" / "curated.json").read_text(encoding="utf-8"))
@@ -562,6 +601,9 @@ def main() -> int:
     due = [c["id"] for c in bundle["control"] if c["reviewDue"]] + [k for k in ("market", "robots", "designers") if bundle[k]["reviewDue"]]
     print(f"OK: {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB) | cached: {cached or 'none'} | curated due for review: {due or 'none'}")
     print("   " + bundle["headline"])
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
+    for c in concerns(bundle, previous, today):
+        print(prefix + c)
     return 0
 
 

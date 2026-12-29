@@ -22,6 +22,7 @@ from pathlib import Path
 
 from config import USER_AGENT
 from forecasts import fingerprint
+from net import get
 
 csv.field_size_limit(10**9)
 
@@ -90,14 +91,6 @@ def num(value: object) -> float | None:
         return float(str(value).strip())
     except ValueError:
         return None
-
-
-def get(url: str, data: bytes | None = None, timeout: int = 90) -> bytes:
-    headers = {"User-Agent": USER_AGENT}
-    if data:
-        headers["Content-Type"] = "application/json"
-    with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=timeout) as resp:
-        return resp.read()
 
 
 def get_paced(url: str) -> bytes:
@@ -408,7 +401,26 @@ FETCHERS: dict[str, Callable[[object], object]] = {
 }
 
 
-def load_all(cache_dir: Path, offline: bool = False) -> tuple[dict[str, object], dict[str, dict[str, object]]]:
+def sizes(data: object, path: str = "") -> dict[str, int]:
+    """Number of rows in every table of a source."""
+    if isinstance(data, list):
+        return {path: len(data)}
+    if isinstance(data, dict):
+        out = {path: len(data)}
+        for k, v in data.items():
+            if isinstance(v, (list, dict)):
+                out.update(sizes(v, f"{path}/{k}"))
+        return out
+    return {}
+
+
+def shrunk(new: object, old: object, keep: float = 0.8) -> str | None:
+    """Why a fresh response looks cut short next to the last good copy, or None. Small tables may vary."""
+    after = sizes(new)
+    return next((f"{p or 'table'} fell from {n} to {after.get(p, 0)} rows" for p, n in sizes(old).items() if n >= 20 and after.get(p, 0) < keep * n), None)
+
+
+def load_all(cache_dir: Path, offline: bool = False, force: bool = False) -> tuple[dict[str, object], dict[str, dict[str, object]]]:
     """Return (data, status) for every source, falling back to the last good copy on failure."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     def one(sid: str) -> tuple[object, dict[str, object]]:
@@ -418,6 +430,8 @@ def load_all(cache_dir: Path, offline: bool = False) -> tuple[dict[str, object],
         if not offline:
             try:
                 fresh = FETCHERS[sid](saved["data"] if saved else None)
+                if saved and not force and (why := shrunk(fresh, saved["data"])):
+                    raise ValueError(why)
                 saved = {"fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "data": fresh}
                 path.write_text(json.dumps(saved, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
             except Exception as exc:  # any upstream fault: keep the last good copy and report it

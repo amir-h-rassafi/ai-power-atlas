@@ -32,7 +32,7 @@ function lineUp(b: Bundle, all: Feed[]): void {
   const stations: [string, string, string][] = [
     ['Public sources', 'Research groups, statistics offices, open APIs and news feeds publish the numbers. A few facts have no open feed, so a person reads them and records the source.', `${auto} datasets fetched, ${all.filter((f) => f.how === 'Read and entered by hand').length} groups checked by hand`],
     ['Fetch', 'Scheduled jobs download each source on its own and keep only the columns used here. News runs every 6 hours, most datasets every day, AI use every Sunday.', `${live} of ${auto} fetched live in the last build`],
-    ['Check', 'If a source is down or changes format, its last good copy is used and marked. If a headline figure jumps by more than 60%, nothing is published until a person looks.', 'One failure never empties the site'],
+    ['Check', 'If a source is down or changes format, its last good copy is used and marked. If a source table shrinks sharply, the old copy stays. If a key figure moves more than is believable, nothing is published until a person looks.', 'One failure never empties the site'],
     ['Calculate', 'Shares, growth rates and headlines are worked out from the checked numbers, so the words change when the data does. A snapshot is kept every day.', 'Same method for every layer'],
     ['This page', 'The results are saved as open files that the map and charts read. You can download all of them.', `Built ${built} UTC`]
   ];

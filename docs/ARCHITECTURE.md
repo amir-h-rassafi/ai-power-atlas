@@ -60,7 +60,10 @@ flowchart LR
 ### When a source breaks
 
 - **Down, or its format changed:** that source falls back to its last good copy and the run logs a warning. The others still update.
-- **Suspicious data:** a table that shrinks sharply is refused and the last good copy is kept. The stack build publishes nothing if a headline moves more than 60%.
+- **Short outage:** downloads are tried three times. If a weekly baseline still fails, the next 6-hourly run fetches it again instead of waiting a week.
+- **Suspicious data:** a table that loses more than 20% of its rows is refused and the last good copy is kept. The stack build publishes nothing if a watched figure (`watched` in `scripts/build_stack.py`) leaves its believable range. After checking a genuine change, run the workflow with `force`.
+- **Old data:** a copy older than 14 days gives a warning on the run. It never stops the site.
+- **New campus in an unknown town:** it is drawn at the middle of its state or country, with that `precision`, and the run asks for an entry in `EPOCH_PLACE_OVERRIDES`.
 - **Most news feeds fail:** the stories already published stay.
 - **A test fails:** nothing is committed or deployed, and GitHub marks the run as failed.
 
@@ -74,7 +77,7 @@ flowchart LR
 
 Every scraped event separates:
 - **`event_ts`**: When the real-world shift, filing, or quarterly survey occurred.
-- **`as_of_ts`**: Exact UTC ISO-8601 timestamp when our pipeline ingested it.
+- **`as_of_ts`**: UTC ISO-8601 timestamp of the run that last fetched it. It is rewritten on each run, so it is not yet the time we first saw the story.
 
 Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the same day replace it; earlier days are never changed, so past states can be replayed without look-ahead bias.
 
@@ -103,7 +106,7 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 
 1. **Fetch** (`scripts/stack_sources.py`). Each source is independent and reduced to the columns used. A good response is saved to `data/stack/cache/`. If a source fails or renames a column, the last good copy is used and the page marks it "Last good copy".
 2. **Derive**. Every layer's figures and headline are computed here, so the text cannot drift from the data. Growth is the average annual multiple since 31 March 2024, the first quarter in which chip estimates cover every tracked designer.
-3. **Validate**. The build exits non-zero and publishes nothing if a series is empty, out of order or dated in the future, or if a headline moves more than 60% in one build. After checking a genuine jump, run the workflow with `force`.
+3. **Validate**. The build exits non-zero and publishes nothing if a series is empty, out of order or dated in the future, or if a watched figure leaves its believable range in one build. After checking a genuine jump, run the workflow with `force`.
 4. **Snapshot**. `data/stack/history/YYYY-MM-DD.json` keeps each day's headline values. The page shows the change against the newest snapshot at least a week old.
 
 `.github/workflows/scrape-stack.yml` runs this daily at 04:30 UTC, and `deploy-pages.yml` redeploys after any data job succeeds.

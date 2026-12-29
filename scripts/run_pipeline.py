@@ -47,13 +47,17 @@ def refresh(name: str, cache: Path, fetch: Callable[[Path], dict], problem: Call
         why = problem(new, old)
     except Exception as exc:  # noqa: BLE001  any failure of one source must not stop the others
         new, why = None, f"{type(exc).__name__}: {exc}"
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if why is None:
+        new = {**new, "fetchedAt": now, "lastError": None}
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(new, indent=1), encoding="utf-8")
         return new
     if old is None:
         raise RuntimeError(f"{name}: {why}, and there is no earlier copy to use")
     warnings.append(f"{name}: {why}; using the last good copy")
+    old = {**old, "lastError": why[:200]}
+    cache.write_text(json.dumps(old, indent=1), encoding="utf-8")
     return old
 
 
@@ -66,6 +70,17 @@ def keep_events(events: dict, published: Path, warnings: list[str]) -> dict:
         return events
     warnings.append(f"News: only {events['count']} stories fetched; keeping the {len(old)} already published")
     return {**events, "count": len(old), "events": old}
+
+
+def wanted(mode: str, cache: Path) -> bool:
+    """Baselines are weekly. The daily job fetches one only when it is missing or its last fetch failed."""
+    return mode == "full" or not cache.exists() or bool(json.loads(cache.read_text(encoding="utf-8")).get("lastError"))
+
+
+def unplaced(epoch: dict) -> list[str]:
+    """Campuses shown at the middle of a state or country, for a person to add to EPOCH_PLACE_OVERRIDES."""
+    names = [c["name"] for c in epoch["campuses"] if c.get("precision", "city") != "city"]
+    return [f"Campuses without a town, add them to EPOCH_PLACE_OVERRIDES in config.py: {', '.join(names)}"] if names else []
 
 
 def main() -> int:
@@ -83,13 +98,13 @@ def main() -> int:
     adoption_path, epoch_path = cache / "adoption.json", cache / "epoch_datacenters.json"
     warnings: list[str] = []
 
-    if args.mode == "full" or not adoption_path.exists():
+    if wanted(args.mode, adoption_path):
         print("-> Fetching Microsoft AI Diffusion CSV...")
         adoption_data = refresh("Microsoft AI use", adoption_path, scrape_adoption, adoption_problem, warnings)
     else:
         adoption_data = json.loads(adoption_path.read_text(encoding="utf-8"))
 
-    if args.mode == "full" or not epoch_path.exists():
+    if wanted(args.mode, epoch_path):
         print("-> Fetching Epoch AI Data Centers ZIP...")
         epoch_data = refresh("Epoch campuses", epoch_path, lambda p: scrape_epoch(p, ROOT / "data" / "geocode_cache.json"), epoch_problem, warnings)
     else:
@@ -99,7 +114,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         events_data = scrape_events(Path(tmp) / "events.json", as_of_ts)
     events_data = keep_events(events_data, ROOT / "public" / "data" / "atlas.json", warnings)
-    events_data["warnings"] = [*warnings, *events_data.get("warnings", [])]
+    events_data["warnings"] = [*warnings, *unplaced(epoch_data), *events_data.get("warnings", [])]
 
     print("-> Building public GeoJSON/JSON, daily snapshot, RSS feed.xml, and llms.txt...")
     summary = build_atlas(ROOT, adoption_data, epoch_data, events_data)

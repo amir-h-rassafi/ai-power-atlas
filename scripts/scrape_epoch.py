@@ -7,7 +7,6 @@ import hashlib
 import io
 import json
 import re
-import urllib.request
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -18,9 +17,11 @@ from config import (
     COUNTRY_NAME_TO_ISO3,
     EPOCH_DATACENTERS_ZIP_URL,
     EPOCH_LOCATION_RULES,
-    USER_AGENT,
+    EPOCH_PLACE_OVERRIDES,
+    US_STATES,
 )
 from forecasts import fingerprint, load, remember, save, settle
+from net import get
 
 
 def _float_or_none(val: str) -> float | None:
@@ -47,11 +48,29 @@ def _deterministic_jitter(name: str, scale: float = 0.08) -> tuple[float, float]
     return round(dlat, 4), round(dlon, 4)
 
 
+def _state(address: str) -> str | None:
+    """US state in an address: 'OH 43130', a trailing ', TX', or the full name."""
+    codes = [a or b for a, b in re.findall(r"\b([A-Z]{2})[, ]+\d{5}\b|,\s*([A-Z]{2})\s*(?:,|$)", address)]
+    known = [c for c in codes if c in US_STATES]
+    if known:
+        return known[-1]
+    # Longest name first, so West Virginia is not read as Virginia.
+    names = sorted(US_STATES, key=lambda c: -len(US_STATES[c][0]))
+    return next((c for c in names if re.search(rf"\b{US_STATES[c][0]}\b", address, re.I)), None)
+
+
 def geocode_campus(name: str, country: str, address: str, cache: dict[str, dict]) -> dict[str, object]:
     """Resolve deterministic city/campus coordinates without external rate-limit bottlenecks."""
-    hay = f"{name} {address} {country}".lower()
+    if name in EPOCH_PLACE_OVERRIDES:
+        city, lat, lon = EPOCH_PLACE_OVERRIDES[name]
+        cache[name] = {"city": city, "lat": lat, "lon": lon, "precision": "city"}
+        return cache[name]
+    hay, state = f"{name} {address} {country}".lower(), _state(address) if country == "United States" else None
     for needle, city_label, lat, lon in EPOCH_LOCATION_RULES:
-        if needle in hay:
+        label_state = re.search(r", ([A-Z]{2})$", city_label)
+        if state and label_state and label_state[1] != state:
+            continue
+        if re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", hay):
             dlat, dlon = _deterministic_jitter(name, 0.06)
             coords = {
                 "city": city_label,
@@ -62,7 +81,10 @@ def geocode_campus(name: str, country: str, address: str, cache: dict[str, dict]
             cache[name] = coords
             return coords
 
-    if name in cache:
+    if state:
+        label, lat, lon = US_STATES[state]
+        dlat, dlon = _deterministic_jitter(name, 0.3)
+        cache[name] = {"city": f"{label}, US", "lat": round(lat + dlat, 4), "lon": round(lon + dlon, 4), "precision": "state"}
         return cache[name]
 
     base_lat, base_lon = COUNTRY_CENTROIDS.get(country, (20.0, 0.0))
@@ -88,12 +110,7 @@ def plain(text: str) -> str:
 
 def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
     """Fetch Epoch AI data_centers.zip (CC BY 4.0) and parse campuses + MW timelines."""
-    req = urllib.request.Request(
-        EPOCH_DATACENTERS_ZIP_URL,
-        headers={"User-Agent": USER_AGENT},
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        zip_bytes = resp.read()
+    zip_bytes = get(EPOCH_DATACENTERS_ZIP_URL, timeout=30)
 
     cache: dict[str, dict] = {}
     if cache_path.exists():
@@ -170,6 +187,7 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                         "address": address,
                         "lat": geo["lat"],
                         "lon": geo["lon"],
+                        "precision": geo["precision"],
                         "powerMw": round(mw, 1),
                         "h100e": round(h100),
                         "capexUsdB": round(capex, 2) if capex is not None else None,
