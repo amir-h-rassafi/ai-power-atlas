@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-30",
+ "layers": {
+  "models": {
+   "value": 17.413,
+   "unit": "hours",
+   "asOf": "2026-04-07"
+  },
+  "economics": {
+   "value": 131.0,
+   "unit": "$bn",
+   "asOf": "2026-10-31"
+  },
+  "compute": {
+   "value": 31.654,
+   "unit": "million",
+   "asOf": "2026-06-30"
+  },
+  "memory": {
+   "value": 3.2005,
+   "unit": "EB",
+   "asOf": "2026-06-30"
+  },
+  "storage": {
+   "value": 86.178,
+   "unit": "%",
+   "asOf": "2026-11-01"
+  },
+  "network": {
+   "value": 2.8578,
+   "unit": "Pbps",
+   "asOf": "2026-12-01"
+  },
+  "campuses": {
+   "value": 21.248,
+   "unit": "GW",
+   "asOf": "2026-12-30"
+  },
+  "energy": {
+   "value": 31772.0,
+   "unit": "TWh",
+   "asOf": "2025-12-31"
+  }
+ }
+}
