@@ -4,7 +4,23 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 14:15:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 23:06:13 +0000</lastBuildDate>
+    <item>
+      <title>[TRENDING_USE_CASES · Global] Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI</title>
+      <link>https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/</link>
+      <guid isPermaLink="false">ev-3c93e8bf37</guid>
+      <category>Robotics</category>
+      <description>Anyware Robotics pairs foundation models with Instinct memory and Pixmo robots to turn 90% AI demos into reliable 99.9% industrial labor. The post Why demos don’t ship:… (Source: The Robot Report | Hub: Global | First seen: 2026-12-30T23:06:11.692596+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 21:19:04 +0000</pubDate>
+    </item>
+    <item>
+      <title>[COMPUTE_INFRA · Global] The AI boom is creating a new opportunity in urban mining</title>
+      <link>https://www.datacenterdynamics.com/en/opinions/the-ai-boom-is-creating-a-new-opportunity-in-urban-mining/</link>
+      <guid isPermaLink="false">ev-7a649891a0</guid>
+      <category>Essays &amp; Notes</category>
+      <description>A product's useful life is not necessarily the end of its value (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-30T23:06:11.692596+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 15:30:45 +0000</pubDate>
+    </item>
     <item>
       <title>[COMPUTE_INFRA · USA] From coal and Bitcoins to sandwiches and AI</title>
       <link>https://www.datacenterdynamics.com/en/analysis/from-coal-and-bitcoins-to-sandwiches-and-ai/</link>
@@ -308,22 +324,6 @@
       <category>Essays &amp; Notes</category>
       <description>For better or worse (pretty sure it’s better, actually), 2026 was a somewhat less absolutely bonkers year for robotics compared to recent years. Don’t get me wrong—there’s… (Source: IEEE Spectrum Robotics | Hub: Global | First seen: 2026-12-28T21:49:23.420606+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:00:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · Global] Vodafone leverages physical AI for 4G and 5G antenna trials in Athens, Greece</title>
-      <link>https://www.datacenterdynamics.com/en/news/vodafone-leverages-physical-ai-for-4g-and-5g-antenna-trials-in-athens-greece/</link>
-      <guid isPermaLink="false">ev-12e37540ea</guid>
-      <category>Essays &amp; Notes</category>
-      <description>Network seeks to automate its antennas (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 14:49:44 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · USA] CoreWeave plans 140MW data center in Ellisville, Mississippi</title>
-      <link>https://www.datacenterdynamics.com/en/news/coreweave-plans-140mw-data-center-in-ellisville-mississippi/</link>
-      <guid isPermaLink="false">ev-9e290d454e</guid>
-      <category>Inference &amp; Systems</category>
-      <description>Will spend up to $6.1bn on the project (Source: Data Center Dynamics | Hub: Mississippi, US | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 13:14:29 +0000</pubDate>
     </item>
   </channel>
 </rss>

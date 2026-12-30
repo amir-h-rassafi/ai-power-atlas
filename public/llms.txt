@@ -2,7 +2,7 @@
 
 > Open-data world atlas tracking global AI adoption (%), compute campuses, energy infrastructure, chips, models, and sovereign policy.
 
-Snapshot as_of_ts: 2026-12-30T14:15:04.600355+00:00
+Snapshot as_of_ts: 2026-12-30T23:06:11.692596+00:00
 Countries with GenAI adoption telemetry: 147
 Epoch AI tracked campuses: 102 (16488.5 MW of IT power, 9097.2 MW of it Epoch's own estimate)
 Recent cited events: 85
