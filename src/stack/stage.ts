@@ -338,7 +338,7 @@ export async function mountStage(b: Bundle): Promise<{ stage: Stage; places: Pla
     stage: {
       show(id) {
         if (!views[id]) return;
-        // The page can be drawn again without the reader moving (a theme change, late data). Only a real move ends the tour.
+        // The page can be drawn again without the reader moving (late data). Only a real move ends the tour.
         if (id !== current) tour.close();
         else if (tour.running()) return;
         time.stop(); before = '';

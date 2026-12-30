@@ -10,14 +10,10 @@
   --side: 208px; --round: 6px;
 }
 :root {
-  --bg: #f2f5f5; --surface: #ffffff; --raised: #e9eeee; --hover: #dfe7e7; --line: #d5dfdf; --line-strong: #6b8185; --text: #0f2a30; --muted: #4a6166; --link: #ad3318; --brand: #d0401f; --on-brand: #ffffff; --soft: #fbe2db; --on-soft: #8a2812; --us: #d0401f; --china: #c78500; --rest: #c5d3d4; --on-us: #ffffff; --on-china: #1c1300; --on-rest: #0f2a30; --ahead: #d0401f; --behind: #7440a8; --lead: #1f454d; --mid: #6b8185; --n1: #6b8185; --n2: #97a9ac; --n3: #bccaca; --n4: #d9e2e2; --sea: #0f4650; --on-sea: #f3f9f9; --on-sea-soft: #b4d0d3; --shore: #2f6974; --land: #ffffff; --coast: #d3e0e1; --world: #4f8790; --r1: #e0eced; --r2: #b3d0d3; --r3: #7fb0b6; --r4: #468590; --r5: #17515c; --cat-compute: #0f2a30; --cat-site: #6b8185; --cat-news: #e2a21a;
-  color-scheme: light;
-}
-[data-theme='dark'] {
   --bg: #0b1b1f; --surface: #12272c; --raised: #1a333a; --hover: #213e45; --line: #25424a; --line-strong: #7b979c; --text: #eaf3f3; --muted: #a3babe; --link: #ff9c80; --brand: #ff7a5c; --on-brand: #1c0a05; --soft: #4f2418; --on-soft: #ffd5c8; --us: #ff7a5c; --china: #ffc53d; --rest: #3d5b62; --on-us: #1c0a05; --on-china: #1c1300; --on-rest: #eaf3f3; --ahead: #ff8a6e; --behind: #c09bff; --lead: #cfe0e2; --mid: #86a0a5; --n1: #86a0a5; --n2: #5f7a80; --n3: #44606a; --n4: #2f4a52; --sea: #0b3039; --on-sea: #eaf3f3; --on-sea-soft: #a9c4c8; --shore: #1d4c57; --land: #1a424b; --coast: #0b3039; --world: #74adb6; --r1: #1a383f; --r2: #29555e; --r3: #3f7984; --r4: #66a3ae; --r5: #b4d9de; --cat-compute: #eaf3f3; --cat-site: #86a0a5; --cat-news: #e9b44c;
   color-scheme: dark;
 }
-/* The stage: the map and everything on it. Dark in both themes, so the inks glow. Each world region has its own. */
+/* The stage: the map and everything on it. Darker than the page, so the inks glow. Each world region has its own. */
 .stage, .map {
   --surface: #0f343d; --raised: #184550; --hover: #205460; --line: #285965; --line-strong: #83aab0;
   --text: #f3f9f9; --muted: #b3cdd0; --link: #ffb09b; --soft: #6b2c1c; --on-soft: #ffe0d6; --brand: #ff6f4e; --on-brand: #1c0a05;
@@ -54,8 +50,7 @@ p { margin: 0; }
 .side nav a { padding: 8px 10px; border-radius: var(--round); color: var(--muted); font-size: 14.5px; font-weight: 500; line-height: 20px; text-decoration: none; }
 .side nav a:hover { background: var(--hover); color: var(--text); }
 .side nav a[aria-current] { background: var(--soft); color: var(--on-soft); }
-.side-foot { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 12px; }
-.repo { position: relative; display: grid; place-items: center; flex: none; width: 38px; height: 38px; color: var(--text); border-radius: var(--round); }
+.repo { position: relative; margin-top: auto; display: grid; place-items: center; flex: none; width: 38px; height: 38px; color: var(--text); border-radius: var(--round); }
 .repo svg { width: 20px; height: 20px; fill: currentcolor; }
 .repo svg + svg { position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; fill: var(--brand); stroke: var(--surface); stroke-width: 2; paint-order: stroke; transition: transform 0.3s ease-out; }
 .repo:hover { background: var(--hover); }
@@ -64,8 +59,6 @@ p { margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .repo svg + svg { animation: star-turn 0.5s 2s ease-out; } }
 @media (prefers-reduced-motion: reduce) { .repo svg + svg { transition: none; } }
 @keyframes star-turn { 50% { transform: rotate(36deg) scale(1.3); } 100% { transform: rotate(72deg); } }
-#theme { flex: 1; height: 38px; padding: 0 10px; text-align: left; font-size: 14px; color: var(--muted); background: none; border: 0; border-radius: var(--round); cursor: pointer; }
-#theme:hover { background: var(--hover); color: var(--text); }
 
 /* Controls */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -81,12 +74,10 @@ p { margin: 0; }
 @media (max-width: 900px) {
   .side { position: sticky; z-index: 20; height: auto; min-height: 100px; display: grid; grid-template-columns: 1fr auto; gap: 0; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
   .brand { padding: 12px 16px; }
-  .side-foot { grid-column: 2; grid-row: 1; gap: 0; margin: 4px 8px 0 0; padding: 0; }
-  .repo { width: 44px; height: 44px; }
+    .repo { grid-column: 2; grid-row: 1; width: 44px; height: 44px; margin: 2px 8px 0 0; }
   .repo svg + svg { right: 6px; top: 6px; }
   .side nav { grid-column: 1 / -1; display: flex; gap: 2px; padding: 0 10px 8px; overflow-x: auto; scrollbar-width: none; }
   .side nav a { flex: none; padding: 12px 11px; }
-  #theme { height: 44px; }
   .zoom button { width: 44px; height: 44px; }
   .side h2 { display: none; }
 }

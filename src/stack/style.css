@@ -144,9 +144,9 @@ figure > .src { margin-top: 12px; }
 .evidence span { display: block; font-size: 14px; }
 .evidence b { display: block; font: 650 28px/1.25 Inter, system-ui, sans-serif; letter-spacing: -0.025em; color: var(--text); }
 .sankey { overflow: visible; }
-.flow { opacity: 0.42; transition: opacity 0.15s; }
-.sankey:hover .flow { opacity: 0.25; }
-.sankey .flow:hover { opacity: 0.95; }
+.flow { opacity: 0.78; transition: opacity 0.15s; }
+.sankey:hover .flow { opacity: 0.3; }
+.sankey .flow:hover { opacity: 1; }
 .flow.us { fill: var(--us); } .flow.china { fill: var(--china); } .flow.rest { fill: var(--rest); }
 .node.us { fill: var(--us); } .node.china { fill: var(--china); } .node.rest { fill: var(--rest); }
 .node { fill: var(--lead); }
@@ -368,9 +368,6 @@ body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 .spend div { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 22px; font-size: 15px; } .spend i { grid-column: 1 / -1; height: 28px; border-radius: 4px; background: var(--n2); } .spend div:last-child i { background: var(--ahead); }
 .versus .src { margin: 2px 0 10px; }
 .zone { fill: var(--soft); opacity: 0.7; }
-[data-theme='dark'] .flow { opacity: 0.78; }
-[data-theme='dark'] .sankey:hover .flow { opacity: 0.3; }
-[data-theme='dark'] .sankey .flow:hover { opacity: 1; }
 .zone-name { fill: var(--link); font-size: 14px; font-weight: 600; }
 .opp { fill: var(--n1); } .opp.open { fill: var(--ahead); }
 .mark.big { font-size: 16px; font-weight: 600; }

@@ -15,15 +15,17 @@
 
 ## Goal
 
-Track the physical, economic, and geopolitical reality of the AI build-out from primary open data — without hype, guessed numbers, or a backend. **AI Power Atlas** pairs an engraved world map (`index.html`) across eight stack layers (`Models` → `Demand` → `Chips` → `Memory` → `Storage` → `Network` → `AI campuses` → `Energy`), robotics, and a gigawatt campus simulator with a timeline-driven **Site & News Explorer** (`atlas.html`) covering 147 economies, 101 tracked campuses, strategic chokepoints, and cited daily shifts. Automated pipelines check bounds, isolate unconfirmed campus forecasts, snapshot state daily, and fall back to last-good caches before publishing.
+Track the physical, economic, and geopolitical reality of the AI build-out from primary open data — without hype, guessed numbers, or a backend. **AI Power Atlas** pairs an engraved world map (`index.html`) across eight stack layers (`Models` → `Demand` → `Chips` → `Memory` → `Storage` → `Network` → `AI campuses` → `Energy`), robotics, and a gigawatt campus simulator with a timeline-driven **Site & News Explorer** (`atlas.html`) covering 147 economies, every AI campus Epoch AI tracks, strategic chokepoints, and cited daily shifts. Automated pipelines check bounds, isolate unconfirmed campus forecasts, snapshot state daily, and fall back to last-good caches before publishing.
 
 ## Preview
 
-| Light | Dark |
+| World map | News map |
 | :---: | :---: |
-| <img src="docs/preview-light.png" alt="AI Power Atlas, light theme" width="100%"> | <img src="docs/preview-dark.png" alt="AI Power Atlas, dark theme" width="100%"> |
+| <img src="docs/preview-map.png" alt="Overview page: an engraved world map with AI campuses and key figures" width="100%"> | <img src="docs/preview-news.png" alt="News map: a globe of AI use by country with campuses, supply routes and daily news" width="100%"> |
 
 Browse the **[Live Atlas](https://amir-h-rassafi.github.io/ai-power-atlas/)** (`index.html`), **[Site & News Explorer](https://amir-h-rassafi.github.io/ai-power-atlas/atlas.html)** (`atlas.html`), **[RSS 2.0 Feed](https://amir-h-rassafi.github.io/ai-power-atlas/feed.xml)**, or **[Machine Index (`llms.txt`)](https://amir-h-rassafi.github.io/ai-power-atlas/llms.txt)**.
+
+Find it useful? A star on this repository helps other people find it.
 
 ## Architecture
 
@@ -52,7 +54,7 @@ See [`scripts/README.md`](scripts/README.md) to run live scrapers locally (`--of
 
 | Directory / File | What's inside |
 | :--- | :--- |
-| [`docs/`](docs/) | [Architecture](docs/ARCHITECTURE.md) and light/dark preview screenshots |
+| [`docs/`](docs/) | [Architecture](docs/ARCHITECTURE.md) and preview screenshots |
 | [`scripts/`](scripts/) | [Python 3.12 stdlib scrapers, stack builder, forecast ledger, and exporter](scripts/README.md) |
 | [`.github/workflows/`](.github/workflows/) | [6-hour news, daily stack, weekly baseline syncs, and GitHub Pages deploy](.github/workflows/README.md) |
 | [`data/`](data/) | [Last-good caches, `curated.json`, `forecasts.json`, and daily PIT snapshots](data/README.md) |

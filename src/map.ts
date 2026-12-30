@@ -119,7 +119,7 @@ export function createMap(host: HTMLElement, world: Country[], onPick: (iso3: st
     return pixels[i + 3] === 255 && pixels[i + 2] === 77 && pixels[i] + pixels[i + 1] === 255 && pixels[i] < codes.length ? pixels[i] : -1;
   };
 
-  /** Everything that only changes with the view or theme: sea, ripples, bare land. */
+  /** Everything that only changes with the view: sea, ripples, bare land. */
   function drawSheet(): void {
     const dpr = devicePixelRatio || 1;
     sheetPen.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -360,7 +360,6 @@ export function createMap(host: HTMLElement, world: Country[], onPick: (iso3: st
   }
   new ResizeObserver(fit).observe(host);
   document.fonts.ready.then(paint);
-  new MutationObserver(() => { drawSheet(); redraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   return {
     show,

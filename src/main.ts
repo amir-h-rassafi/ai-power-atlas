@@ -2,7 +2,7 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './kit.css';
 import './style.css';
-import { setTheme, setupShell, theme, token as kitToken } from './kit';
+import { setupShell, token as kitToken } from './kit';
 import { ownerName } from './names';
 import { quartersOf } from './quarters';
 import { REGIONS, toneOf } from './regions';
@@ -219,7 +219,6 @@ function buildCorridorsGeo(): GeoJSON.FeatureCollection {
 }
 
 function buildAtlasStyle(): maplibregl.StyleSpecification {
-  const isDark = theme() === 'dark';
   const q = currentQuarter();
   const eventGeo: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
@@ -341,7 +340,7 @@ function buildAtlasStyle(): maplibregl.StyleSpecification {
             token('--cat-site'),
             token('--cat-compute'),
           ],
-          'circle-opacity': isDark ? 0.36 : 0.24,
+          'circle-opacity': 0.36,
           'circle-blur': 0.75,
         },
       },
@@ -749,12 +748,10 @@ function complete(part: Partial<AtlasSummary>, geo: GeoJSON.FeatureCollection): 
 
 async function bootstrap(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
-  const qTheme = params.get('theme');
   const qTab = params.get('tab');
   const qFocus = params.get('focus');
 
-  if (qTheme === 'light' || qTheme === 'dark') setTheme(qTheme);
-  setupShell('map', () => map?.setStyle(buildAtlasStyle()));
+  setupShell('map');
 
   // The globe needs at least the country shapes. Anything else that is missing leaves a gap, not a blank page.
   const load = <T>(name: string, empty: T): Promise<T> =>

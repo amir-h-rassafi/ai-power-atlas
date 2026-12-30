@@ -7,10 +7,10 @@ One idea runs through every page: **ink on a map. Colour says who; the thickness
 | `src/kit.css` | Colours, type, side menu, controls, hover card, callouts, key, and the texture as `.weave-1` to `.weave-5`. **The only file that defines a colour.** |
 | `src/engrave.ts` | The texture for canvas and SVG: engraved lines, coast ripples, and SVG fills (`url(#weave-us)`) |
 | `src/map.ts` | `createMap()`: the world map with zoom, hover, marks, threads and callouts. Give it a `Scene`; it knows nothing about the data |
-| `src/kit.ts` | Side menu, theme switch, and `token()` to read a colour from code |
+| `src/kit.ts` | Side menu, GitHub icon, and `token()` to read a colour from code |
 
 ## Inks
-The map is a dark stage in both themes, and every part of the world has its own vivid ink. The page around it stays quiet, so the map is seen first.
+The site is always dark; there is no light mode. The map is its darkest part, and every part of the world has its own vivid ink. The page around it stays quiet, so the map is seen first.
 
 | Part of the world | Token | On the map |
 | :--- | :--- | :--- |
@@ -26,13 +26,13 @@ The map is a dark stage in both themes, and every part of the world has its own 
 
 Put anything that belongs on the map inside `.stage`: it swaps the page tokens for the stage's own. Page tokens are `--bg`, `--surface`, `--raised`, `--text`, `--muted`, `--line`; pace is `--ahead` and `--behind`; rankings are `--lead` and `--n1` to `--n4`.
 
-After changing a colour, check text at 4.5:1 and shapes at 3:1 in both themes.
+After changing a colour, check text at 4.5:1 and shapes at 3:1.
 
 ## Guide
 First-time visitors are offered a one-minute tour (`src/stack/tour.ts`). It flies the map to six places, shows one number at each, then asks what brings them here and links to the matching page. On phones the invitation is the button at the top, not a card. It never starts by itself, can be skipped at any stop, is offered once, and stays available from "Take the tour". Every number is read from the data; a stop whose figure is missing is left out. People who ask their system for less motion get no flight.
 
-## Theme and GitHub icon
-Pages open in dark mode; a reader's own choice is remembered. The GitHub icon sits beside the theme switch on every page (`repoLink()` in `src/kit.ts`). A small coral star on its corner invites a star; it turns once after loading and never loops.
+## GitHub icon
+The GitHub icon closes the side menu on every page, and sits at the top right on phones (`repoLink()` in `src/kit.ts`). A small coral star on its corner invites a star; it turns once after loading and never loops.
 
 ## Texture
 - **Solid means counted. Engraved means the remainder, a projection, or an amount on the map.**
@@ -54,7 +54,7 @@ Pages open in dark mode; a reader's own choice is remembered. The GitHub icon si
 Bricolage Grotesque for headings (20 to 40px), Inter for everything else (15px, nothing under 12px). Sentence case, tabular figures. Corners are 6px. Fields and zoom buttons are at least 40px high. Motion lasts half a second and switches off when the reader asks for reduced motion.
 
 ## Quality bar
-Check these before a release, on every page, in both themes:
+Check these before a release, on every page:
 - WCAG 2.2 AA: no violations in axe-core, and the whole page usable by keyboard with a visible focus ring.
 - Lighthouse on the built site: accessibility and best practices at 100, layout shift under 0.1, largest paint under 2.5 s.
 - Touch targets on phones at least 44px high. Changing page moves focus to the new heading, so screen readers hear it.
