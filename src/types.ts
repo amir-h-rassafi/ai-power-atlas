@@ -7,17 +7,16 @@ export type PowerDriver =
   | 'TRENDING_USE_CASES';
 
 export interface QuarterMeta {
-  key: 'h1_2025' | 'h2_2025' | 'q1_2026' | 'q2_2026';
+  key: string;
   label: string;
 }
 
 export interface CountryProfileProps {
   iso3: string;
   name: string;
-  adoption_h1_2025: number | null;
-  adoption_h2_2025: number | null;
-  adoption_q1_2026: number | null;
-  adoption_q2_2026: number | null;
+  /** One figure for each survey period, such as adoption_q2_2026. */
+  [period: `adoption_${string}`]: number | null;
+  adoption_latest: number | null;
   adoption_delta: number | null;
   tracked_mw: number;
   campus_count: number;
@@ -36,15 +35,16 @@ export interface AssetProps {
   country: string;
   iso3: string | null;
   city?: string;
-  powerMw: number;
-  h100e: number | null;
-  capexUsdB: number | null;
+  /** Only campuses have these. Places chosen by hand have no sourced size or cost. */
+  powerMw?: number;
+  h100e?: number | null;
+  capexUsdB?: number | null;
   operator: string;
+  /** Epoch AI's doubt about the owner. Missing or null: confident. */
+  operatorCertainty?: 'likely' | 'speculative' | null;
   users?: string;
   chipTypes?: string;
   energyPartners?: string;
-  powerSource?: string;
-  cooling?: string;
   stage: string;
   tickers?: string;
   sourceUrl: string;
@@ -71,12 +71,16 @@ export interface ShiftEvent {
   sourceUrl: string;
   powerDriver: Exclude<PowerDriver, 'ALL'>;
   trendCategory: string;
+  /** Empty when the story names no place; then lat and lon are null and city is "Global". */
   countryIso: string;
+  countries?: string[];
   city: string;
-  lat: number;
-  lon: number;
+  lat: number | null;
+  lon: number | null;
   event_ts: string;
+  /** When we first saw the story. */
   as_of_ts: string;
+  last_seen_ts?: string;
 }
 
 export interface WatchlistItem {
@@ -91,11 +95,13 @@ export interface WatchlistItem {
 export interface AtlasSummary {
   as_of_ts: string;
   quarters: QuarterMeta[];
+  deltaSince?: string;
   stats: {
     adoptionEconomies: number;
     epochCampuses: number;
     strategicNodes: number;
     totalTrackedMw: number;
+    estimatedMw?: number;
     recentEvents: number;
   };
   topAdoption: CountryProfileProps[];

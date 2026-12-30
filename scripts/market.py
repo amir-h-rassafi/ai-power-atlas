@@ -9,6 +9,7 @@ import math
 from collections import defaultdict
 from datetime import date, timedelta
 
+import periods
 from stack_sources import FRAMEWORKS, MODEL_SDKS, num
 
 US_OWNERS = {"Google", "Microsoft", "Amazon", "Meta", "Oracle", "CoreWeave", "xAI"}
@@ -51,28 +52,40 @@ def abroad(items: list[tuple[str, float]], total: float | None = None) -> list[l
     return [[c, round(v / whole * 100, 1)] for c, v in rest[:3]]
 
 
-def powers(data: dict, campuses: dict[str, float], eci: list[dict], control: dict[str, dict]) -> list[dict]:
+def releases(eci: list[dict], keep: int) -> list[dict]:
+    """The best-scoring releases: one per lab and day, because a lab often ships several sizes of one model at once."""
+    out: dict[tuple[str, str], dict] = {}
+    for r in sorted(eci, key=lambda r: (-num(r["eci"]), r["name"])):
+        out.setdefault((r["org"], r["date"]), r)
+    return list(out.values())[:keep]
+
+
+def shared(rows: list[dict], field: str) -> list[tuple[str, float]]:
+    """One vote per model, split evenly when several labs or countries made it together."""
+    return [(name.strip(), 1 / len(names)) for r in rows for names in [r[field].split(",")] for name in names]
+
+
+def powers(data: dict, campuses: dict[str, float], eci: list[dict], control: dict[str, dict], estimate: float | None = None) -> list[dict]:
     invest = data["owid_invest"]
     year = max(r["year"] for r in invest)
     usd = {r["entity"]: num(r["usd"]) for r in invest if r["year"] == year}
     us, china = usd["United States"] / usd["World"] * 100, usd["China"] / usd["World"] * 100
     imports = data["epoch_imports"]
     cn = next(r for r in imports if r["country"] == "China")
-    top = sorted(eci, key=lambda r: -num(r["eci"]))[:50]
     grid = [(r["entity"], num(r["value"]) or 0) for r in latest_power(data["owid_energy"]["by_country"]).values()]
     world = num(data["owid_energy"]["generation"][-1]["value"])
-    models = [(r["country"].split(",")[0], 1) for r in top]
+    models = shared(releases(eci, 50), "country")
     chips = [(r["country"], num(r["h100e"])) for r in imports]
     hbm = dict(control["hbm"]["shares"])
     return [
         {"name": "Private AI investment", "note": f"{year}, ${usd['World'] / 1e9:.0f}bn worldwide", "source": "owid_invest",
          "us": round(us, 1), "china": round(china, 1), "rest": round(100 - us - china, 1),
          "others": [["Europe", round(usd["Europe"] / usd["World"] * 100, 1)]] if usd.get("Europe") else []},
-        {"name": "AI campus power", "note": "Facility power running at tracked campuses", "source": "epoch_dc", **split(list(campuses.items())), "others": abroad(list(campuses.items()))},
-        {"name": "Top 50 AI models", "note": "By score on Epoch's index", "source": "epoch_bench", **split(models), "others": abroad(models)},
+        {"name": "AI campus power", "note": "Facility power running at tracked campuses" + (f", {estimate:.0f}% of it estimated by Epoch AI" if estimate else ""), "source": "epoch_dc", **split(list(campuses.items())), "others": abroad(list(campuses.items()))},
+        {"name": "Top 50 AI models", "note": "By score on Epoch's index. One model per lab and release day; joint models are split", "source": "epoch_bench", **split(models), "others": abroad(models)},
         {"name": "AI chips received", "source": "epoch_imports", **split(chips), "others": abroad(chips),
          "note": f"By compute, to {imports[0]['quarter']}. China's estimate runs from {num(cn['low']) / 1e6:.1f}M to {num(cn['high']) / 1e6:.1f}M H100e"},
-        {"name": "AI memory makers", "note": "HBM revenue, by maker's home country", "source": None, "url": control["hbm"]["url"],
+        {"name": "AI memory makers", "note": f"{control['hbm']['basis']}, by maker's home country", "source": None, "url": control["hbm"]["url"],
          "us": hbm["Micron"], "china": 0.0, "rest": round(hbm["SK hynix"] + hbm["Samsung"], 1), "others": [["South Korea", round(hbm["SK hynix"] + hbm["Samsung"], 1)]]},
         {"name": "Electricity", "note": "Generated in a year", "source": "owid_energy", **split(grid, world), "others": abroad(grid, world)},
         {"name": "EUV chipmaking machines", "note": "ASML, in the Netherlands, is the only maker", "source": None, "url": control["euv"]["url"],
@@ -80,8 +93,8 @@ def powers(data: dict, campuses: dict[str, float], eci: list[dict], control: dic
     ]
 
 
-# Epoch follows its source and calls the lab SpaceXAI; readers know it as xAI.
-LABS = {"SpaceXAI": "xAI (SpaceXAI)", "xAI": "xAI (SpaceXAI)"}
+# Epoch calls the lab SpaceXAI, or SpaceXSI in the campus file since December 2026; readers know it as xAI.
+LABS = {"SpaceXAI": "xAI (SpaceXAI)", "SpaceXSI": "xAI (SpaceXAI)", "xAI": "xAI (SpaceXAI)"}
 FLOWS_SINCE = "2024-03-31"  # before this, Epoch covers only Nvidia and Google chips
 
 
@@ -156,6 +169,9 @@ def usage(aei: dict, keep: int = 10) -> dict:
     return {"month": aei["api"]["month"], "rows": [{"name": n, "from": chat[n], "to": api[n]} for n in sorted(names, key=lambda n: -(api[n] / chat[n]))]}
 
 
+MIN_STARTUPS = 20  # below this many in the earlier year, a change in share is mostly chance
+
+
 def startups(counts: dict[str, dict[str, int]]) -> dict:
     """Change in each field's share of Y Combinator companies over two years."""
     now = max(y for y, c in counts.items() if sum(c.values()) >= 300)
@@ -179,10 +195,10 @@ def developers(npm: dict[str, list], pypi: dict[str, list]) -> dict:
     return {"asOf": min(p[-1][0] for p in [*npm.values(), *pypi.values()]), "models": group(MODEL_SDKS), "rows": group(FRAMEWORKS)}
 
 
-def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dict, countries: list[dict], today: str) -> dict:
+def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dict, countries: list[dict], today: str, estimate: float | None = None) -> dict:
     fixed = {c["id"]: c for c in curated["control"]}
     desk = curated["market"]
-    lead = powers(data, campuses, eci, fixed)
+    lead = powers(data, campuses, eci, fixed, estimate)
     flow, tight, labs, topics, yc, dev = (flows(data["epoch_owners"]), squeeze(data["epoch_components"]), lab_compute(data["epoch_users"]),
                                           usage(data["aei"]), startups(data["yc"]), developers(data["npm"], data["pypi"]))
     now = {s["id"]: s["points"][-1][1] for s in tight["series"]}
@@ -201,18 +217,18 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
     total = {y: sum(data["yc"][y].values()) for y in (yc["now"], yc["before"])}
     part = {y: data["yc"][y].get(niche[0], 0) / total[y] * 100 for y in total}
     crowd = (f" Yet only {part[yc['now']]:.1f}% of new Y Combinator companies target it, down from {part[yc['before']]:.1f}% in {yc['before']}."
-             if 0 < part[yc["now"]] < part[yc["before"]] else "")
+             if data["yc"][yc["before"]].get(niche[0], 0) >= MIN_STARTUPS and 0 < part[yc["now"]] < part[yc["before"]] else "")
     abroad = sorted((r for r in data["epoch_imports"] if region(r["country"]) == "rest"), key=lambda r: -num(r["h100e"]))[:8]
     # French Guiana is part of France, and the globe draws it that way.
-    users = sorted((c for c in countries if c.get("adoption_q2_2026") is not None and c["iso3"] != "GUF"), key=lambda c: -c["adoption_q2_2026"])[:8]
+    users = sorted((c for c in countries if c.get("adoption_latest") is not None and c["iso3"] != "GUF"), key=lambda c: -c["adoption_latest"])[:8]
     return {
         "powers": {"rows": lead, "headline": f"The US leads China on {len(wins)} of {len(contest)} measures"
                    + (f". China leads on {' and '.join(behind)}." if behind else ".")},
         "abroad": {"asOf": data["epoch_imports"][0]["quarter"], "chips": [{"name": r["country"], "value": round(num(r["h100e"]))} for r in abroad],
                    "all": [{"name": r["country"], "value": round(num(r["h100e"]))} for r in sorted(data["epoch_imports"], key=lambda r: -num(r["h100e"])) if num(r["h100e"]) > 0],
-                   "use": [{"name": c["name"], "value": c["adoption_q2_2026"]} for c in users]},
-        "squeeze": {**tight, "headline": f"Four chip designers take {now['hbm']:.0f}% of the world's fastest memory",
-                    "body": f"Nvidia, Google, Amazon and AMD took {first[1]:.0f}% in early 2024. Advanced packaging peaked at {peak[1]:.0f}% and is now {now['packaging']:.0f}%. Leading-edge wafers are not the limit: AI uses {now['logic']:.0f}%."},
+                   "use": [{"name": c["name"], "value": c["adoption_latest"]} for c in users]},
+        "squeeze": {**tight, "headline": f"Four chip designers took {now['hbm']:.0f}% of the world's fastest memory in {quarter(tight['asOf'])}",
+                    "body": f"Nvidia, Google, Amazon and AMD took {first[1]:.0f}% in early 2024. Advanced packaging peaked at {peak[1]:.0f}% and was {now['packaging']:.0f}% in {quarter(tight['asOf'])}. Leading-edge wafers are not the limit: AI used {now['logic']:.0f}%."},
         "flows": {**flow, "history": [flows(data["epoch_owners"], q) for q in sorted({r["end"] for r in data["epoch_owners"]}) if FLOWS_SINCE <= q <= flow["asOf"]], "usShare": round(held / flow["total"] * 100, 1), "chinaShare": round(china / flow["total"] * 100, 1),
                   "headline": f"{len({o for _, o, _ in flow['links']} & US_OWNERS)} US companies own {held / flow['total'] * 100:.0f}% of tracked AI compute. China owns {china / flow['total'] * 100:.0f}%."},
         "labs": labs, "usage": {**topics, "headline": "People ask Claude to write. Software asks it to work." if max(topics["rows"], key=lambda r: r["from"])["name"].startswith("Content")
@@ -228,6 +244,11 @@ def market(data: dict, campuses: dict[str, float], eci: list[dict], curated: dic
     }
 
 
+def quarter(day: str) -> str:
+    """'2025-12-31' -> 'Q4 2025'"""
+    return f"Q{(int(day[5:7]) + 2) // 3} {day[:4]}"
+
+
 def problems(m: dict, today: str) -> list[str]:
     out = [f"powers/{p['name']}: shares sum to {p['us'] + p['china'] + p['rest']:.1f}" for p in m["powers"]["rows"] if abs(p["us"] + p["china"] + p["rest"] - 100) > 1]
     out += [f"squeeze/{s['name']}: share above 100%" for s in m["squeeze"]["series"] if any(v > 100.5 or v <= 0 for _, v in s["points"])]
@@ -237,22 +258,28 @@ def problems(m: dict, today: str) -> list[str]:
     return out
 
 
-def story(m: dict, countries: list[dict], campus_gw: list, plan_gw: list, yearly: float, world_twh: float, task_cost: list, yc: dict, today: str) -> dict:
-    """The findings on the front page. Each one crosses at least two sources."""
+def story(m: dict, countries: list[dict], campus_gw: list, plan_gw: list, yearly: float, recent: float, world_twh: float, task_cost: list, yc: dict, today: str) -> dict:
+    """The findings on the front page. Each one crosses at least two sources.
+
+    `yearly` is campus growth since the first comparable quarter, `recent` over the last twelve months."""
     rows = {r["name"]: r for r in m["powers"]["rows"]}
     chips, grid = rows["AI chips received"], rows["Electricity"]
     split_race = chips["us"] > chips["china"] and grid["china"] > grid["us"]
 
     # French Guiana is part of France, and the globe draws it that way.
-    users = sorted(((c["name"], c["iso3"], c["adoption_q2_2026"]) for c in countries if c.get("adoption_q2_2026") is not None and c["iso3"] != "GUF"), key=lambda c: -c[2])
+    users = sorted(((c["name"], c["iso3"], c["adoption_latest"]) for c in countries if c.get("adoption_latest") is not None and c["iso3"] != "GUF"), key=lambda c: -c[2])
     rank = {iso: i + 1 for i, (_, iso, _) in enumerate(users)}
+
+    names = periods.periods(countries[0]) if countries else []
+    period = periods.label(names[-1]) if names else ""
 
     share = lambda gw: gw * 8.76 / world_twh * 100  # noqa: E731  GW running all year, as a share of world output
     now = share(campus_gw[-1][1])
     limit = 10.0
-    wait = math.log(limit / now) / math.log(yearly) if yearly > 1 else None
+    until = lambda pace: math.log(limit / now) / math.log(pace) if pace > 1.05 else None  # noqa: E731
+    wait, other = until(recent), until(yearly)  # the line follows the last year; the longer average gives the other end of the range
     start = date.fromisoformat(today)
-    held = [[(start + timedelta(days=round(365.25 * wait * i / 24))).isoformat(), round(now * yearly ** (wait * i / 24), 3)] for i in range(25)] if wait else []
+    held = [[(start + timedelta(days=round(365.25 * wait * i / 24))).isoformat(), round(now * recent ** (wait * i / 24), 3)] for i in range(25)] if wait else []
     last = [p for p in plan_gw if not held or p[0] <= held[-1][0]][-1]
 
     fields = {"Coding": ["Engineering, Product and Design"], "Healthcare": ["Healthcare", "Healthcare IT", "Healthcare Services"], "Legal": ["Legal"],
@@ -260,27 +287,29 @@ def story(m: dict, countries: list[dict], campus_gw: list, plan_gw: list, yearly
     y0, y1 = m["startups"]["before"], m["startups"]["now"]
     part = lambda y, names: sum(yc[y].get(n, 0) for n in names) / sum(yc[y].values()) * 100  # noqa: E731
     demand = {d[0]: d[2] for d in m["domains"]["domains"]}
-    gap = [{"name": n, "demand": demand[n], "before": round(part(y0, f), 1), "now": round(part(y1, f), 1), "founders": round((part(y1, f) / part(y0, f) - 1) * 100)}
+    count = lambda y, names: sum(yc[y].get(n, 0) for n in names)  # noqa: E731
+    gap = [{"name": n, "from": count(y0, f), "to": count(y1, f), "few": count(y0, f) < MIN_STARTUPS, "demand": demand[n], "before": round(part(y0, f), 1), "now": round(part(y1, f), 1), "founders": round((part(y1, f) / part(y0, f) - 1) * 100)}
            for n, f in fields.items() if n in demand and part(y0, f)]
-    left = max((g for g in gap if g["founders"] < 0 and g["name"] != "Coding"), key=lambda g: g["demand"], default=None)
+    left = max((g for g in gap if g["founders"] < 0 and not g["few"] and g["name"] != "Coding"), key=lambda g: g["demand"], default=None)
     cheaper = task_cost[0][1] / task_cost[-1][1]
     apps = m["domains"]
     return {
         "race": {"headline": "America has the chips. China has the power." if split_race else "Chips and power sit in different places.",
                  "body": f"China makes {grid['china'] / grid['us']:.1f}× as much electricity as the US, but receives about 1/{chips['us'] / chips['china']:.0f} as many AI chips.",
                  "chips": {"us": chips["us"], "china": chips["china"]}, "power": {"us": grid["us"], "china": grid["china"]}},
-        "use": {"headline": f"The country building AI ranks {ordinal(rank['USA'])} in using it." if rank["USA"] > 1 else "The US builds the most AI, and uses it most.",
+        "use": {"period": period, "headline": f"The country building AI ranks {ordinal(rank['USA'])} in using it." if rank["USA"] > 1 else "The US builds the most AI, and uses it most.",
                 "body": f"{'The ' if users[0][0].startswith('United') else ''}{users[0][0]} leads with {users[0][2]:.0f}% of working-age people, Microsoft estimates. The US is at {next(c[2] for c in users if c[1] == 'USA'):.0f}%"
                         + (f", and China is {ordinal(rank['CHN'])} at {next(c[2] for c in users if c[1] == 'CHN'):.0f}%." if "CHN" in rank else "."),
                 "countries": [list(c) for c in users]},
-        "wall": {"headline": "AI cannot keep growing like this." if wait and wait < 6 else "Power is keeping up with AI, for now.", "now": round(now, 2), "limit": limit, "years": round(wait, 1) if wait else None,
-                 "body": f"At full power, tracked AI campuses would use {now:.1f}% of the world's electricity. At today's pace of growth they would need {limit:.0f}% in {wait:.1f} years. Announced plans reach {share(last[1]):.1f}% by then." if wait else "",
+        "wall": {"headline": "AI cannot keep growing like this." if wait and wait < 6 else "Power is keeping up with AI, for now.", "now": round(now, 2), "limit": limit, "years": round(wait, 1) if wait else None, "range": sorted(round(w, 1) for w in (wait, other) if w),
+                 "body": f"At full power, tracked AI campuses would use {now:.1f}% of the world's electricity. At the pace of the last twelve months, {recent:.1f}× a year, they would need {limit:.0f}% in {wait:.1f} years"
+                         + (f"; at the average pace since early 2024, {yearly:.1f}×, in {other:.1f}" if other and abs(other - wait) >= 0.3 else "") + f". Announced plans reach {share(last[1]):.1f}% by then." if wait else "",
                  "series": [{"name": "So far", "points": [[d, round(share(v), 4)] for d, v in campus_gw]}, {"name": "If the pace held", "points": held, "projected": True},
                             {"name": "Announced", "points": [[d, round(share(v), 4)] for d, v in plan_gw if not held or d <= held[-1][0]], "projected": True}]},
         "price": {"headline": "AI got cheaper. The bill went up." if cheaper > 1 and apps["totalBn"] > apps["previousBn"] else "The price of AI and what companies spend.", "cheaper": round(cheaper), "since": task_cost[0][0], "spend": round(apps["totalBn"] / apps["previousBn"], 1), "spendBn": [apps["previousBn"], apps["totalBn"]],
                   "body": f"The same reasoning task costs {cheaper:.0f}× less than in {date.fromisoformat(task_cost[0][0]):%B %Y}. Menlo Ventures estimates that companies spend {apps['totalBn'] / apps['previousBn']:.0f}× as much on AI products as a year ago."},
-        "gap": {"headline": f"Buyers want {left['name'].lower()} AI. Fewer Y Combinator startups build it." if left else "Where buyers and founders disagree.",
-                "body": f"Spending on {left['name'].lower()} AI grew {left['demand']}× in a year, while its share of new Y Combinator startups fell from {left['before']}% to {left['now']}%. That gap is the opening." if left else "",
+        "gap": {"headline": f"Spending on {left['name'].lower()} AI is growing. Its share of new startups is shrinking." if left else "Where buyers and founders disagree.",
+                "body": f"Spending on {left['name'].lower()} AI grew {left['demand']}× in a year, while its share of new Y Combinator startups fell from {left['before']}% to {left['now']}% ({left['from']} companies in {y0}, {left['to']} in {y1})." if left else f"No field with at least {MIN_STARTUPS} startups in {y0} lost share while its buyers spent more.",
                 "before": y0, "now": y1, "rows": gap},
     }
 

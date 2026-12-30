@@ -19,6 +19,7 @@
    "label": "Q2 2026"
   }
  ],
+ "deltaSince": "H1 2025",
  "count": 147,
  "records": [
   {
@@ -1345,6 +1346,6 @@
    "delta_yoy": 1.5
   }
  ],
- "fetchedAt": "2026-12-29T13:00:49+00:00",
+ "fetchedAt": "2026-12-30T11:46:31+00:00",
  "lastError": null
 }

@@ -31,6 +31,9 @@ After changing a colour, check text at 4.5:1 and shapes at 3:1 in both themes.
 ## Guide
 First-time visitors are offered a one-minute tour (`src/stack/tour.ts`). It flies the map to six places, shows one number at each, then asks what brings them here and links to the matching page. On phones the invitation is the button at the top, not a card. It never starts by itself, can be skipped at any stop, is offered once, and stays available from "Take the tour". Every number is read from the data; a stop whose figure is missing is left out. People who ask their system for less motion get no flight.
 
+## Theme and GitHub icon
+Pages open in dark mode; a reader's own choice is remembered. The GitHub icon sits beside the theme switch on every page (`repoLink()` in `src/kit.ts`). A small coral star on its corner invites a star; it turns once after loading and never loops.
+
 ## Texture
 - **Solid means counted. Engraved means the remainder, a projection, or an amount on the map.**
 - Words never sit on the texture.

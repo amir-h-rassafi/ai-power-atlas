@@ -6,7 +6,7 @@ export interface Stop { place: string; big: string; tone: string; title: string;
   /** What the map measures at this stop, and any marks and source line its legend needs. */
   metric: 'adoption' | 'chips' | 'mw' | 'twh'; dots?: string[]; note?: string }
 const KEY = 'atlas-tour';
-const PATHS: [string, string, string][] = [['#build', 'I want to build something', 'Where demand grows and founders are missing'], ['#chips', 'I follow the money and power', 'Who owns the chips, and who depends on whom'], ['#use', 'I am just curious', 'Where people use AI, and what for']];
+const PATHS: [string, string, string][] = [['#build', 'I want to build something', 'Where demand grows, and what founders start'], ['#chips', 'I follow the money and power', 'Who owns the chips, and who depends on whom'], ['#use', 'I am just curious', 'Where people use AI, and what for']];
 
 export function createTour(stops: Stop[], show: (s: Stop) => void, home: (bare: boolean) => void): { start(): void; close(): void; welcome(): void; running(): boolean } {
   const box = document.getElementById('tour')!;

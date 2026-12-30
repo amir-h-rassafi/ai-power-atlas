@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import email.utils
+import gzip
 import hashlib
 import html
 import json
@@ -12,10 +13,13 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
-from config import FEDERAL_REGISTER_API_URL, RSS_FEEDS, USER_AGENT
+from config import FEDERAL_REGISTER_API_URL, FEDERAL_REGISTER_QUERIES, FEDERAL_REGISTER_TERM, RSS_FEEDS, US_STATES
+from net import get
 
+MAX_PLACELESS = 25
+RULE_DAYS = 120  # how far back to look for US rules
 STRIP_TAGS_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
@@ -90,7 +94,15 @@ GEO_HINTS = [
     (["canada", "canadian", "toronto", "montreal"], ("CAN", "Toronto, Canada", 43.6532, -79.3832)),
 ]
 
-ON_TOPIC = ["ai", "artificial intelligence", "chip", "semiconductor", "gpu", "robot", "humanoid", "data center", "data centre", "chatbot", "llm", "machine learning", "nvidia", "openai", "robotaxi"]
+# US states come after the places above, so "Texas" keeps its own pin. Washington is left to the capital.
+GEO_HINTS += [([name.lower()], ("USA", f"{name}, US", lat, lon)) for code, (name, lat, lon) in US_STATES.items() if code != "WA"]
+NOWHERE = ("", "Global", None, None)
+AMERICA = ("USA", "United States", 39.8, -98.6)
+
+ON_TOPIC = ["ai", "artificial intelligence", "chip", "semiconductor", "gpu", "robot", "robotic", "humanoid", "data center", "data centre", "datacenter", "chatbot", "llm", "language model",
+            "machine learning", "nvidia", "openai", "anthropic", "chatgpt", "claude", "gemini", "deepseek", "robotaxi", "hyperscaler", "supercomputer", "supercomputing", "coreweave", "tsmc", "asml", "hbm", "foundry"]
+# Words that mark a presidential or energy document as relevant even if it does not say "AI".
+RULE_TOPIC = [*ON_TOPIC, "super intelligence", "superintelligence", "advanced computing", "polysilicon", "bulk-power system", "large load"]
 
 
 def _says(text: str, words: list[str]) -> bool:
@@ -138,26 +150,36 @@ def _parse_ts(date_str: str) -> str | None:
         return None
 
 
-def _classify(title: str, excerpt: str, feed: dict[str, object]) -> tuple[str, str, str, str, float, float] | None:
-    """What a story is about and where. None if a general publication's story is off topic or names no place we know."""
+def _find(text: str, words: list[str]) -> int | None:
+    """Where the first of these words stands in the text, by the same rule as _says."""
+    spots = [m.start() for w in words if (m := re.search(rf"\b{re.escape(w)}" + (r"(?:s|es)?\b" if len(w) <= 5 and w[-1].isalnum() else ""), text))]
+    return min(spots, default=None)
+
+
+def _places(title: str, excerpt: str) -> list[tuple[str, str, float, float]]:
+    """Places a story names, one per country: those in the title first, each in the order they appear."""
+    out: dict[str, tuple[str, str, float, float]] = {}
+    for text in (title, excerpt):
+        found = sorted(((at, i) for i, (needles, _) in enumerate(GEO_HINTS) if (at := _find(text.lower(), needles)) is not None))
+        for _, i in found:
+            out.setdefault(GEO_HINTS[i][1][0], GEO_HINTS[i][1])
+        # Case matters here: "us" is also a word.
+        if re.search(r"(?<!outside the )(?:\bU\.S\.|\bUSA?\b|\bUnited States\b)", text):
+            out.setdefault("USA", AMERICA)
+    return list(out.values())
+
+
+def _classify(title: str, excerpt: str, feed: dict[str, object]) -> tuple[str, str, list[tuple]] | None:
+    """What a story is about and the places it names. None for an advert, or if a general publication's story is off topic.
+
+    A personal blog must name the topic in its title: most of its posts are about other things."""
     hay = f"{title} {excerpt}".lower()
-    driver = str(feed["default_driver"])
-    for cand_driver, kws in DRIVER_RULES:
-        if _says(hay, kws):
-            driver = cand_driver
-            break
-
-    cat = "Essays & Notes"
-    for cand_cat, kws in CATEGORY_RULES:
-        if _says(hay, kws):
-            cat = cand_cat
-            break
-
-    place = next((geo for needles, geo in GEO_HINTS if _says(hay, needles)), None)
-    if feed.get("placed_only") and (place is None or not (feed.get("on_topic") or _says(hay, ON_TOPIC))):
+    if title.lower().startswith("sponsored") or feed.get("general") and not _says(title.lower() if feed.get("personal") else hay, ON_TOPIC):
         return None
-    iso3, city, lat, lon = place or (str(feed["default_iso3"]), str(feed["default_city"]), float(feed["lat"]), float(feed["lon"]))
-    return driver, cat, iso3, city, lat, lon
+    driver = next((d for d, kws in DRIVER_RULES if _says(hay, kws)), str(feed["default_driver"]))
+    cat = next((c for c, kws in CATEGORY_RULES if _says(hay, kws)), "Essays & Notes")
+    home = (feed["default_iso3"], feed["default_city"], feed["lat"], feed["lon"]) if feed.get("default_iso3") else NOWHERE
+    return driver, cat, _places(title, excerpt) or [home]
 
 
 def _local_name(tag: str) -> str:
@@ -183,6 +205,8 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
             xml_bytes = resp.read()
+        if xml_bytes[:2] == b"\x1f\x8b":  # some servers compress without being asked
+            xml_bytes = gzip.decompress(xml_bytes)
         root = ET.fromstring(xml_bytes)
     except Exception as exc:
         return [], f"{feed['name']}: {exc}"
@@ -196,7 +220,7 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
         channel = next((el for el in root if _local_name(el.tag) == "channel"), root)
         entries = [el for el in channel if _local_name(el.tag) == "item"]
 
-    for entry in entries[:30 if feed.get("placed_only") else 12]:
+    for entry in entries[:30 if feed.get("general") else 12]:
         title = _clean_text(_child_text(entry, "title"), 140)
         if not title:
             continue
@@ -220,10 +244,11 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
         found = _classify(title, excerpt, feed)
         if event_ts is None or found is None:
             continue
-        driver, cat, iso3, city, lat, lon = found
+        driver, cat, places = found
+        iso3, city, lat, lon = places[0]
         h = hashlib.sha256(safe_url.encode("utf-8")).digest()
-        jlat = round(lat + ((h[0] / 255.0) - 0.5) * 0.24, 4)
-        jlon = round(lon + ((h[1] / 255.0) - 0.5) * 0.24, 4)
+        jlat = None if lat is None else round(lat + ((h[0] / 255.0) - 0.5) * 0.24, 4)
+        jlon = None if lon is None else round(lon + ((h[1] / 255.0) - 0.5) * 0.24, 4)
 
         items.append(
             {
@@ -235,6 +260,7 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
                 "powerDriver": driver,
                 "trendCategory": cat,
                 "countryIso": iso3,
+                "countries": [p[0] for p in places if p[0]],
                 "city": city,
                 "lat": jlat,
                 "lon": jlon,
@@ -247,40 +273,44 @@ def _fetch_single_feed(feed: dict[str, object], as_of_ts: str) -> tuple[list[dic
 
 
 def _fetch_federal_register(as_of_ts: str) -> tuple[list[dict[str, object]], str | None]:
-    req = urllib.request.Request(FEDERAL_REGISTER_API_URL, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except Exception as exc:
-        return [], f"Federal Register API: {exc}"
-
-    out: list[dict[str, object]] = []
-    for doc in data.get("results", []):
-        title = _clean_text(doc.get("title", ""), 140)
-        url = _sanitize_url(doc.get("html_url", ""))
-        if not title or not url:
+    """New US rules and notices on chips, AI and power for it, newest first."""
+    since = (datetime.fromisoformat(as_of_ts) - timedelta(days=RULE_DAYS)).date().isoformat()
+    base = {"per_page": 40, "order": "newest", "conditions[term]": FEDERAL_REGISTER_TERM, "conditions[publication_date][gte]": since,
+            "fields[]": ["title", "abstract", "html_url", "publication_date"]}
+    out: dict[str, dict[str, object]] = {}
+    errors = []
+    for query in FEDERAL_REGISTER_QUERIES:
+        wanted = {k: v for k, v in query.items() if k != "topic"}
+        try:
+            docs = json.loads(get(f"{FEDERAL_REGISTER_API_URL}?{urlencode({**base, **wanted}, doseq=True)}", timeout=20)).get("results") or []
+        except Exception as exc:  # noqa: BLE001  one failed query must not lose the others
+            errors.append(str(exc))
             continue
-        abstract = _clean_text(doc.get("abstract") or "", 175)
-        pub_date = (doc.get("publication_date") or "")[:10]
-        event_ts = f"{pub_date}T12:00:00+00:00" if pub_date else as_of_ts
-        out.append(
-            {
+        for doc in docs:
+            title, abstract = _clean_text(doc.get("title") or "", 140), _clean_text(doc.get("abstract") or "", 175)
+            url, day = _sanitize_url(doc.get("html_url") or ""), (doc.get("publication_date") or "")[:10]
+            if not title or not url or not day:
+                continue
+            if query.get("topic") and not _says(f"{title} {doc.get('abstract') or ''}".lower(), RULE_TOPIC):
+                continue
+            rule = {
                 "id": "fr-" + hashlib.md5(url.encode("utf-8")).hexdigest()[:10],
                 "title": title,
-                "excerpt": abstract or "Federal Register AI, semiconductor, or energy rule notice.",
+                "excerpt": abstract,
                 "sourceName": "Federal Register",
                 "sourceUrl": url,
                 "powerDriver": "STRATEGIC_POLICY",
                 "trendCategory": "Evals & Safety",
                 "countryIso": "USA",
+                "countries": ["USA"],
                 "city": "Washington DC, US",
                 "lat": 38.8951,
                 "lon": -77.0364,
-                "event_ts": event_ts,
+                "event_ts": f"{day}T12:00:00+00:00",
                 "as_of_ts": as_of_ts,
             }
-        )
-    return out, None
+            out.setdefault(str(rule["id"]), rule)
+    return list(out.values()), f"Federal Register API: {'; '.join(errors)}" if errors else None
 
 
 def scrape_events(out_path: Path, as_of_ts: str) -> dict[str, object]:
@@ -310,12 +340,17 @@ def scrape_events(out_path: Path, as_of_ts: str) -> dict[str, object]:
     # Most feeds are American, so a plain newest-first cut would hide the rest of the world.
     # Keep recent stories from elsewhere and recent policy first, then fill up with the newest of everything.
     recent = (datetime.fromisoformat(as_of_ts) - timedelta(days=45)).isoformat()
-    abroad = [x for x in unique if x["countryIso"] != "USA" and str(x["event_ts"]) >= recent][:45]
+    abroad = [x for x in unique if x["countryIso"] not in ("USA", "") and str(x["event_ts"]) >= recent][:45]
     policy = [x for x in unique if x["powerDriver"] == "STRATEGIC_POLICY"][:8]
     chosen: dict[str, dict[str, object]] = {}
+    placeless = 0
     for item in [*abroad, *policy, *unique]:
         if len(chosen) == 85:
             break
+        if not item["countryIso"]:
+            placeless += 1
+            if placeless > MAX_PLACELESS:  # they cannot be drawn on the map
+                continue
         chosen.setdefault(str(item["id"]), item)
     combined = sorted(chosen.values(), key=lambda x: str(x["event_ts"]), reverse=True)
 

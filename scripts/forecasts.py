@@ -9,10 +9,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
 LEDGER = Path(__file__).resolve().parent.parent / "data" / "stack" / "forecasts.json"
+
+
+# Epoch words an inference differently from an observation; both pages keep that difference.
+ESTIMATE = re.compile(r"\b(we think|we assume|assum\w+|estimat\w+|project(?:ed|ion)|expect\w*|likely|probably|on track|should be)\b", re.I)
+
+
+def estimated(status: str) -> bool | None:
+    """True if Epoch words a step as its own estimate, None if it says nothing."""
+    text = (status or "").strip()
+    return bool(ESTIMATE.search(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text))) if text else None
 
 
 def fingerprint(status: str) -> str:

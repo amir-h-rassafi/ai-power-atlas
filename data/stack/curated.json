@@ -75,8 +75,8 @@
      21
     ]
    ],
-   "source": "Counterpoint Research",
-   "url": "https://counterpointresearch.com/cn/insights/hbm-share-q3-2026"
+   "source": "Counterpoint Research, reported by The Korea Times",
+   "url": "https://koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits"
   },
   {
    "id": "essd",
@@ -108,7 +108,8 @@
     ]
    ],
    "source": "TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html"
+   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html",
+   "note": "Samsung's share is calculated from the revenue and total TrendForce gives; the others are quoted"
   },
   {
    "id": "aiswitch",
@@ -254,7 +255,8 @@
     "fromBn": 4.8,
     "fromDate": "2025-12",
     "basis": "company",
-    "url": "https://www.storagenewsletter.com/2026/12/18/databricks-fiscal-3q26-financial-results/"
+    "url": "https://www.storagenewsletter.com/2026/12/18/databricks-fiscal-3q26-financial-results/",
+    "fromUrl": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-4-8b-revenue-run-rate-growing-55-year-over-year"
    },
    {
     "name": "Anduril",
@@ -301,7 +303,8 @@
     "fromBn": 0.33,
     "fromDate": "2025-12",
     "basis": "company",
-    "url": "https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/"
+    "url": "https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/",
+    "fromUrl": "https://elevenlabs.io/blog/series-d"
    },
    {
     "name": "Lovable",
@@ -366,22 +369,22 @@
   "asOf": "2025-12-31",
   "reviewBy": "2027-10-31",
   "source": "International Federation of Robotics, World Robotics 2026",
-  "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+  "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",
   "densityUrl": "https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany",
   "year": "2025",
-  "world": 603000,
-  "stock": 5000000,
+  "world": 603307,
+  "stock": 5079078,
   "worldDensity": 152,
   "installs": [
    [
     "CHN",
     "China",
-    354000
+    354226
    ],
    [
     "USA",
     "United States",
-    38500
+    38428
    ],
    [
     "JPN",
@@ -550,6 +553,18 @@
     "kind": "Factory robots",
     "url": "https://www.kuka.com/"
    }
+  ],
+  "installsUrl": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+  "rounded": [
+   "South Korea",
+   "Germany",
+   "India",
+   "Italy",
+   "Mexico",
+   "France",
+   "Spain",
+   "Brazil",
+   "Canada"
   ]
  },
  "designers": {

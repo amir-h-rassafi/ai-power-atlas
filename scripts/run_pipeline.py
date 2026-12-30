@@ -12,6 +12,7 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
+import periods
 from build_atlas import build_atlas
 from scrape_adoption import scrape_adoption
 from scrape_epoch import scrape_epoch
@@ -19,12 +20,16 @@ from scrape_events import scrape_events
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_EVENTS = 10
+SEEN_DAYS = 120  # daily snapshots searched for the first sight of a story
 
 
 def adoption_problem(new: dict, old: dict | None) -> str | None:
     """Why a fresh AI-use table should not be published, or None if it looks right."""
     # Many rows have no country code yet; build_atlas matches those by name, so do not count codes here.
-    filled = lambda d: sum(1 for r in d["records"] if r["q2_2026"] is not None)  # noqa: E731
+    last = lambda d: d["quarters"][-1]["key"]  # noqa: E731
+    filled = lambda d: sum(1 for r in d["records"] if r[last(d)] is not None)  # noqa: E731
+    if old and periods.end(last(new)) < periods.end(last(old)):
+        return f"the newest survey is {periods.label(last(new))}, but we already have {periods.label(last(old))}"
     floor = max(100, int(0.9 * filled(old))) if old else 100
     return None if filled(new) >= floor else f"only {filled(new)} economies have a figure, expected at least {floor}"
 
@@ -72,6 +77,23 @@ def keep_events(events: dict, published: Path, warnings: list[str]) -> dict:
     return {**events, "count": len(old), "events": old}
 
 
+def first_seen(events: list[dict], root: Path, run_ts: str) -> None:
+    """Give each story the time we first saw it (`as_of_ts`) and the time of this run (`last_seen_ts`).
+
+    Earlier times come from the published file and the daily snapshots, so a story that drops out and returns keeps its first date."""
+    snapshots = sorted((root / "data" / "history").glob("*.json"))[-SEEN_DAYS:]
+    seen: dict[str, str] = {}
+    for path in [*snapshots, root / "public" / "data" / "atlas.json"]:
+        if path.exists():
+            for e in json.loads(path.read_text(encoding="utf-8")).get("events", []):
+                if e.get("as_of_ts"):
+                    seen[e["id"]] = min(seen.get(e["id"], e["as_of_ts"]), e["as_of_ts"])
+    for e in events:
+        fetched = e["as_of_ts"] == run_ts  # stories kept from an earlier run were not seen now
+        e["last_seen_ts"] = run_ts if fetched else e.get("last_seen_ts", e["as_of_ts"])
+        e["as_of_ts"] = min(seen.get(e["id"], e["as_of_ts"]), e["as_of_ts"])
+
+
 def wanted(mode: str, cache: Path) -> bool:
     """Baselines are weekly. The daily job fetches one only when it is missing or its last fetch failed."""
     return mode == "full" or not cache.exists() or bool(json.loads(cache.read_text(encoding="utf-8")).get("lastError"))
@@ -114,6 +136,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         events_data = scrape_events(Path(tmp) / "events.json", as_of_ts)
     events_data = keep_events(events_data, ROOT / "public" / "data" / "atlas.json", warnings)
+    first_seen(events_data["events"], ROOT, as_of_ts)
     events_data["warnings"] = [*warnings, *unplaced(epoch_data), *events_data.get("warnings", [])]
 
     print("-> Building public GeoJSON/JSON, daily snapshot, RSS feed.xml, and llms.txt...")

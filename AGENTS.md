@@ -52,6 +52,7 @@ Tests cover code and totals. They cannot tell whether a sentence is true. Read e
 | AI use by country | Microsoft's estimate from its own usage data | Weak in China, Russia and Iran. It is not a survey. |
 | What a frontier model is used for (`#use`) | Claude only | Every other model |
 | Enterprise model spending | A survey by Menlo Ventures | Menlo invests in Anthropic; the page says so |
+| News | Named feeds and US rules | Other languages and most local press. A feed that covers more than AI must name an AI topic. |
 | AI campuses | The largest sites Epoch tracks | Smaller sites. Plans beyond two years are incomplete, so later years look flat. |
 | Startup fields | Y Combinator only | The wider market |
 
@@ -70,20 +71,22 @@ Tests cover code and totals. They cannot tell whether a sentence is true. Read e
 - **Street names moved campuses.** "S Lincoln Ave, Vineland, New Jersey" was drawn in Lincoln, Nebraska. Places now match whole words and the US state. When a run lists "Campuses without a town", add them to `EPOCH_PLACE_OVERRIDES`.
 - **A lost digit would have been published.** Only layer totals were compared between builds. Add any new key figure to `watched` in `scripts/build_stack.py`, with room for a normal new quarter (compute +25%, task length +45%).
 - **A failed source was shown as live.** Microsoft's status was fixed text. Status and dates must come from the fetch itself.
+- **Estimates counted as sightings.** Over half of the running campus power has a status that Epoch words as an expectation. `estimated()` in `scripts/forecasts.py` finds them and every total says so. Keep that share next to any new total.
+- **Hand-picked sites had invented figures.** Power, cost and cooling of 14 plants and factories had no source and were removed. A test keeps them out.
+- **A quarter was named in code.** Microsoft's file and columns are now found by pattern (`scripts/periods.py`, `src/quarters.ts`). Use `adoption_latest` for "now"; never name a quarter.
+- **"Undisclosed" ranked as the third largest owner.** It is ten unrelated sites. Unknowns go in a note, never in a ranking.
+- **Several sizes of one model filled the top 50.** Now one per lab and release day, and joint models are split.
+- **Growth from tiny counts.** "Fewer startups build sales AI" rested on 14 companies becoming 8. A field needs `MIN_STARTUPS` in the earlier year to make a headline.
+- **One growth rate looked like a fact.** The electricity finding gave one date; the pace of the last year and the longer average differ by about a year, so both are shown.
+- **Compressed feeds vanished.** DeepMind's server sometimes sends gzip without being asked, and the feed then failed to parse.
 - **Scores had no source.** Country scores were removed. Do not bring them back.
 
 ## Known problems, not fixed yet
 
-Found in the audit of 2026-12-29:
-
-- Over half of the campus power counted as running has a status that Epoch words as an estimate; the headline does not say so.
-- The 14 sites in `STRATEGIC_NON_DC_ASSETS` have power, capex and cooling without a source. This breaks rule 1.
-- Campus capex is close to a constant of $38M per MW of IT power, so it is modelled, not reported. Epoch's `#likely` and `#speculative` owner tags are dropped.
-- Countries without a profile get the badge "Developing", Sweden and Switzerland included.
-- `as_of_ts` of a story is rewritten on every run, so the time we first saw it is lost.
-- News: Hugging Face posts count as France, general nuclear and personal-blog posts get in, and the Federal Register query misses recent rules.
-- AI-use figures are typed into `src/main.ts`, `src/kit-page.ts` and `scripts/config.py`, and the Microsoft file name is fixed to Q2 2026.
-- `curated.json`: the earlier Databricks and ElevenLabs figures are not on the cited pages, and the robot totals are more exact than the cited page.
+- The text in `COUNTRY_PROFILES` (bottleneck, programmes, notes) and the notes and stages of `STRATEGIC_NON_DC_ASSETS` are written by hand without a source. They hold no figures; keep it that way.
+- A story is placed by the first place in its title. "Company X of France buys Y in Texas" lands in France; the other places are in `countries`.
+- First-seen times of stories begin on 2026-12-27, when daily snapshots started.
+- Epoch gives no reason for a "likely" or "speculative" owner. We repeat the word and still count the power for that owner; the chart note says how much.
 
 ## Review by hand
 

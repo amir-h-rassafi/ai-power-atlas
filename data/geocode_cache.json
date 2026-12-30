@@ -569,6 +569,12 @@
     "lon": 144.96,
     "precision": "city"
   },
+  "Starbase": {
+    "city": "Starbase, TX",
+    "lat": 25.997,
+    "lon": -97.156,
+    "precision": "city"
+  },
   "Start Campus Sines Data Campus": {
     "city": "Sines, PT",
     "lat": 37.9294,

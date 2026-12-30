@@ -5,7 +5,7 @@ export interface Series { name: string; points: Point[]; projected?: boolean }
 export interface Bar { name: string; value: number }
 export interface Chart {
   id: string; title: string; unit: string; source: string; series: Series[]; bars?: Bar[];
-  step?: boolean; log?: boolean; area?: boolean; stack?: boolean; fromZero?: boolean;
+  step?: boolean; log?: boolean; area?: boolean; stack?: boolean; fromZero?: boolean; note?: string;
 }
 export interface Growth { perYear: number; doublingMonths: number | null; text: string }
 export interface Layer {
@@ -24,12 +24,12 @@ export interface Simulator {
   chips: Chip[]; facilityRatio: number; buildUsdPerWatt: number; worldTwh: number;
   frontier: { name: string; org: string; flop: number };
 }
-export interface Source { id: string; name: string; url: string; license: string; fetchedAt: string; status: 'live' | 'cached'; gives?: string; how?: string; every?: string; pages?: string[] }
+export interface Source { id: string; name: string; url: string; license: string; fetchedAt: string; /** The newest figure in it. */ dataTo?: string | null; status: 'live' | 'cached'; gives?: string; how?: string; every?: string; pages?: string[] }
 export interface Change { id: string; since: string; from: number; to: number; unit: string }
 export type Region = 'us' | 'china' | 'rest';
 export interface Move { name: string; from?: number | null; to: number }
 export interface Cited { source: string; url: string; asOf: string }
-export interface Company { name: string; domain: string; usdBn: number; asOf: string; fromBn?: number; fromDate?: string; basis: 'company' | 'reported' | 'estimate'; how?: string; url: string }
+export interface Company { name: string; domain: string; usdBn: number; asOf: string; fromBn?: number; fromDate?: string; /** Page that gives the earlier figure, when the main link does not. */ fromUrl?: string; basis: 'company' | 'reported' | 'estimate'; how?: string; url: string }
 export interface Flows { asOf: string; total: number; makers: string[]; owners: { id: string; name: string; region: Region }[]; links: [string, string, number][] }
 export interface Market {
   powers: { headline: string; rows: ({ name: string; note: string; source: string | null; url?: string; others?: [string, number][] } & Record<Region, number>)[] };
@@ -49,18 +49,18 @@ export interface Market {
   startups: { now: string; before: string; companies: number; rows: Move[] };
   developers: { asOf: string; models: Tool[]; rows: Tool[] };
 }
-export interface Gap { name: string; demand: number; before: number; now: number; founders: number }
+export interface Gap { name: string; demand: number; before: number; now: number; founders: number; from: number; to: number; /** Too few startups in the earlier year for the change to mean much. */ few: boolean }
 interface Finding { headline: string; body: string }
 export interface Story {
   race: Finding & { chips: { us: number; china: number }; power: { us: number; china: number } };
-  use: Finding & { countries: [string, string, number][] };
-  wall: Finding & { now: number; limit: number; years: number | null; series: Series[] };
+  use: Finding & { period: string; countries: [string, string, number][] };
+  wall: Finding & { now: number; limit: number; years: number | null; range: number[]; series: Series[] };
   price: Finding & { cheaper: number; since: string; spend: number; spendBn: [number, number] };
   gap: Finding & { before: string; now: string; rows: Gap[] };
 }
 export interface Hub { place: string; iso3: string; lat: number; lon: number; who: string; kind: string; url: string }
 export interface Robots {
-  headline: string; body: string; source: string; url: string; densityUrl: string; year: string; world: number; stock: number; worldDensity: number; chinaShare: number;
+  headline: string; body: string; source: string; url: string; installsUrl: string; densityUrl: string; rounded: string[]; year: string; world: number; stock: number; worldDensity: number; chinaShare: number;
   installs: [string, string, number][]; density: [string, number][]; hubs: Hub[]; models: Point[]; modelsTotal: number;
 }
 export interface Cluster { name: string; iso3: string; country: string; h100e: number; owner: string; since: string; likely: boolean; lat: number | null; lon: number | null }

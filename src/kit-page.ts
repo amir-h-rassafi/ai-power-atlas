@@ -16,13 +16,15 @@ $('specimen-key').innerHTML = REGIONS.map(([t, n]) => `<span><i style="--tone:va
 
 const [land, stack] = await Promise.all(['countries.geojson', 'stack.json'].map(async (f) => (await fetch(`./data/${f}`)).json()));
 const twh = stack.electricity.twh as Record<string, number>;
+const share = (name: string, side: 'us' | 'china'): string => `${Math.round(stack.market.powers.rows.find((r: { name: string }) => r.name === name)[side])}%`;
+const euv = stack.control.find((c: { id: string }) => c.id === 'euv').shares[0][1] as number;
 const map = createMap($('specimen'), readWorld(land), (iso) => map.pick(iso));
 map.show({
   weight: (iso) => (twh[iso] ? Math.max(0.03, Math.log10(twh[iso] / 3) / 3.55) : null),
   read: (iso) => [['Electricity', twh[iso] ? `${Math.round(twh[iso]).toLocaleString('en-US')} TWh` : 'No data']],
   calls: [
-    { at: [-98, 39], box: [-168, 20], big: '82%', text: 'of tracked AI campus power', tone: '--us' },
-    { at: [104, 35], box: [66, -10], big: '33%', text: "of the world's electricity", tone: '--china' },
-    { at: [5.4, 51.4], box: [-46, 57], big: '100%', text: 'of the machines that print advanced chips', tone: '--europe' }
+    { at: [-98, 39], box: [-168, 20], big: share('AI campus power', 'us'), text: 'of tracked AI campus power', tone: '--us' },
+    { at: [104, 35], box: [66, -10], big: share('Electricity', 'china'), text: "of the world's electricity", tone: '--china' },
+    { at: [5.4, 51.4], box: [-46, 57], big: `${Math.round(euv)}%`, text: 'of the machines that print advanced chips', tone: '--europe' }
   ]
 }, 'Specimen map shaded by electricity generated');

@@ -28,9 +28,10 @@ python3 scripts/export_html.py
 | `stack_sources.py` | Independent fetchers, column minimizers, `SOURCES` licenses, and `ABOUT` lineage metadata |
 | `forecasts.py` | Records future campus expansion steps in `data/stack/forecasts.json` so unconfirmed past target dates stay separated from running capacity |
 | `build_atlas.py` | Joins adoption, campuses, assets, and events into `atlas.json`, GeoJSONs, `feed.xml`, and `llms.txt` |
-| `scrape_adoption.py` | Fetches and normalizes Microsoft AI Economy Institute quarterly GenAI adoption telemetry |
+| `scrape_adoption.py` | Finds the newest Microsoft AI Diffusion file and reads every survey period in it |
 | `scrape_epoch.py` | Downloads Epoch AI `data_centers.zip`, separates running vs. planned MW/H100e, and keeps curated strategic anchors |
-| `scrape_events.py` | Parses curated RSS/Atom feeds and Federal Register notices into bitemporal `event_ts` / `as_of_ts` shifts |
+| `scrape_events.py` | Parses curated RSS/Atom feeds and Federal Register notices into `event_ts` (when it happened) and `as_of_ts` (when we first saw it); keeps AI topics and places each story by its title |
+| `periods.py` | Reads survey periods such as `Q2 2026` from column names, so no quarter is named in code |
 | `net.py` | Shared download helper: three tries for short outages, one for very large files |
 | `config.py` | Feed definitions, keyword classifiers, geocode anchors, hand-set campus places (`EPOCH_PLACE_OVERRIDES`), US state centres, and region/country lookup tables |
 | `export_html.py` | Bundles built `dist/` pages with local JSON data into self-contained files under `local/` |

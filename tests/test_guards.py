@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_stack as b  # noqa: E402
 import forecasts as fc  # noqa: E402
+import market as mk  # noqa: E402
 import net  # noqa: E402
 import run_pipeline as p  # noqa: E402
 import scrape_epoch as e  # noqa: E402
@@ -76,6 +77,51 @@ class Plausible(unittest.TestCase):
         old["sources"][0]["fetchedAt"] = "2026-01-01"
         self.assertEqual(len(b.concerns(old, self.good, DAY)), 1)
         self.assertEqual(b.validate(old, self.good, DAY), [])
+
+
+class Claims(unittest.TestCase):
+    """Sentences that once said more than the data."""
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle = make()
+
+    def test_estimated_power_is_counted_and_said(self):
+        rows = [{"dc": "A", "date": "2026-01-01", "est": True}, {"dc": "A", "date": "2026-02-01", "est": None}, {"dc": "B", "date": "2026-01-01", "est": False}]
+        self.assertEqual(b.estimated_share(rows, {"A": 30.0, "B": 70.0}), 30.0)
+        self.assertIsNone(b.estimated_share([{"dc": "A", "date": "2026-01-01"}], {"A": 1.0}))
+        layer = next(x for x in self.bundle["layers"] if x["id"] == "campuses")
+        self.assertIn("estimated", layer["label"])
+
+    def test_unnamed_owners_are_not_one_company(self):
+        chart = next(c for x in self.bundle["layers"] for c in x["charts"] if c["id"] == "byowner")
+        self.assertNotIn("Undisclosed", [r["name"] for r in chart["bars"]])
+        self.assertIn("no named owner", chart["note"])
+
+    def test_doubt_about_an_owner_is_kept(self):
+        self.assertEqual([e.certainty(x) for x in ("Google #speculative", "Meta #confident", "QTS", "Oracle #likely, X #speculative")], ["speculative", None, None, "likely"])
+        self.assertEqual(e._named("Google DeepMind #confident, Meta #speculative"), "Google DeepMind, Meta (speculative)")
+
+    def test_one_release_and_joint_models_count_once(self):
+        row = lambda name, org, day, score, land="United States of America": {"name": name, "org": org, "date": day, "eci": score, "country": land}  # noqa: E731
+        got = mk.releases([row("Big", "A", "d1", "9"), row("Small", "A", "d1", "8"), row("Joint", "B,C", "d1", "7", "United States of America,France")], 5)
+        self.assertEqual([r["name"] for r in got], ["Big", "Joint"])
+        self.assertEqual(mk.split(mk.shared(got, "country")), {"us": 75.0, "china": 0.0, "rest": 25.0})
+
+    def test_small_startup_fields_never_make_the_headline(self):
+        gap = self.bundle["story"]["gap"]
+        for r in gap["rows"]:
+            self.assertEqual(r["few"], r["from"] < mk.MIN_STARTUPS)
+            if r["few"]:
+                self.assertNotRegex(gap["headline"], rf"(?i)\b{r['name']}\b")
+
+    def test_every_source_says_how_far_its_figures_reach(self):
+        for s in self.bundle["sources"]:
+            self.assertTrue(s["dataTo"], s["id"])
+            self.assertLessEqual(s["dataTo"][:4], DAY[:4])
+
+    def test_the_wall_gives_a_range(self):
+        wall = self.bundle["story"]["wall"]
+        self.assertTrue(1 <= len(wall["range"]) <= 2 and wall["years"] in wall["range"])
 
 
 class Tables(unittest.TestCase):

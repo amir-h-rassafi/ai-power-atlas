@@ -64,6 +64,7 @@ flowchart LR
 - **Suspicious data:** a table that loses more than 20% of its rows is refused and the last good copy is kept. The stack build publishes nothing if a watched figure (`watched` in `scripts/build_stack.py`) leaves its believable range. After checking a genuine change, run the workflow with `force`.
 - **Old data:** a copy older than 14 days gives a warning on the run. It never stops the site.
 - **New campus in an unknown town:** it is drawn at the middle of its state or country, with that `precision`, and the run asks for an entry in `EPOCH_PLACE_OVERRIDES`.
+- **A new quarter of AI use:** it is found and shown without a code change. An older survey never replaces a newer one.
 - **Most news feeds fail:** the stories already published stay.
 - **A test fails:** nothing is committed or deployed, and GitHub marks the run as failed.
 
@@ -77,7 +78,8 @@ flowchart LR
 
 Every scraped event separates:
 - **`event_ts`**: When the real-world shift, filing, or quarterly survey occurred.
-- **`as_of_ts`**: UTC ISO-8601 timestamp of the run that last fetched it. It is rewritten on each run, so it is not yet the time we first saw the story.
+- **`as_of_ts`**: when we first saw it, in UTC. Later runs keep it, also if the story drops out for a while: `first_seen` in `scripts/run_pipeline.py` looks it up in the published file and the last 120 snapshots.
+- **`last_seen_ts`**: the last run in which the feed still listed it.
 
 Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the same day replace it; earlier days are never changed, so past states can be replayed without look-ahead bias.
 
@@ -94,8 +96,8 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 
 | Dataset / Source | License / Terms | Usage in Atlas |
 | :--- | :--- | :--- |
-| **Microsoft AI Economy Institute (`ai-diffusion-report`)** | CC BY 4.0 / Research Open Data | Working-age population GenAI adoption (`%`) across 147 economies (`H1 2025` – `Q2 2026`) |
-| **Epoch AI — Frontier Data Centers** | CC BY 4.0 | 101 global AI training campuses, MW/GW power, H100 equivalents, capex & construction timelines |
+| **Microsoft AI Economy Institute (`ai-diffusion-report`)** | CC BY 4.0 / Research Open Data | Working-age population GenAI adoption (`%`) across 147 economies, from H1 2025. The newest file and its quarters are found by name |
+| **Epoch AI — Frontier Data Centers** | CC BY 4.0 | About 100 of the largest AI campuses, MW/GW power, H100 equivalents, capex & construction timelines |
 | **Federal Register API** | US Public Domain | Federal AI, semiconductor, energy, and export-control notices |
 | **Curated AI, DC & Energy RSS Feeds** | Public RSS / Atom | Cited recent shifts (`MODEL_RESEARCH`, `COMPUTE_INFRA`, `ENERGY_GRID`, `TRENDING_USE_CASES`) |
 | **Natural Earth (`ne_110m_admin_0_countries`)** | Public Domain | 110m simplified country geometries rendered via pure inline MapLibre style + projected DOM hub callouts (zero external tile API keys) |
@@ -143,7 +145,8 @@ The `market` block of the same file holds app spending, model share, venture fun
 
 ### Known limits
 - The electricity finding is arithmetic, not a forecast: tracked campuses at full power against current world output.
-- The startup gap uses Y Combinator counts, which are small for single fields (8 sales companies in 2026).
+- The startup gap uses Y Combinator counts. Fields with fewer than 20 companies in the earlier year are faded and never make the headline.
+- More than half of the running campus power is Epoch's own estimate. The label, the country table and the site explorer say so.
 
 - "Open" and "contested" categories follow growth and who leads today. They are a reading of one report, not investment advice.
 - Menlo Ventures invests in Anthropic and in several of the apps it measures. The page says so.
@@ -151,7 +154,7 @@ The `market` block of the same file holds app spending, model share, venture fun
 - Chip ownership and imports are modelled estimates. China's range is wide and is shown on the page.
 - Company revenue mixes definitions and dates, and the list is not complete.
 
-- The AI-use quarters are named in code (`scrape_adoption.py`, `adoption_q2_2026` in `src/`). When Microsoft adds a quarter, the site keeps showing Q2 2026 until those names are updated.
+- A new AI-use quarter appears by itself. If Microsoft renames its files or columns, the last good copy stays and the run warns.
 - Campus figures are **facility power** on the stack page and **IT power** on the globe. Both come from Epoch.
 - AMD, Amazon and Huawei chip counts start in 2024, so earlier totals are understated.
 - No open feed measures AI storage shipped. The layer uses US producer prices; the $/TB series ends in 2023.

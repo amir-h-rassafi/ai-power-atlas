@@ -18,8 +18,10 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import periods
 from config import COUNTRY_NAME_TO_ISO3
-from market import LABS, latest_power, market, problems as market_problems, robots, story
+from market import LABS, latest_power, market, problems as market_problems, quarter, releases, robots, shared, story
+from scrape_epoch import certainty
 from forecasts import load as load_forecasts, remember, save as save_forecasts, settle
 from stack_sources import ABOUT, load_all, num
 
@@ -125,6 +127,16 @@ def campus_power(timeline: list[dict], today: str, ran: list[dict] | None = None
     actual = [p for p in actual if p[1] > 0] + ([[today, total_now]] if months and today not in months else [])
     planned = [[today, total_now]] + [[m, sum(at(m).values()) / 1000] for m in months if m > today]
     return actual, planned, now
+
+
+def estimated_share(ran: list[dict], by_site: dict[str, float]) -> float | None:
+    """Percent of running power whose latest status Epoch words as its own estimate. None for data saved before this was kept."""
+    said: dict[str, bool] = {}
+    for r in sorted(ran, key=lambda r: r["date"]):
+        if r.get("est") is not None:
+            said[r["dc"]] = r["est"]
+    total = sum(by_site.values())
+    return sum(mw for dc, mw in by_site.items() if said.get(dc)) / total * 100 if said and total else None
 
 
 def campus_steps(timeline: list[dict]) -> dict[str, list[list]]:
@@ -241,11 +253,19 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     sites = {s["name"]: s for s in data["epoch_dc"]["sites"]}
     by_country: dict[str, float] = defaultdict(float)
     by_owner: dict[str, float] = defaultdict(float)
+    unnamed, doubtful = [], 0.0
     for name, mw in by_site.items():
         site = sites.get(name, {})
         by_country[site.get("country") or "Unknown"] += mw
-        by_owner[clean_owner(site.get("owner", "")) or "Undisclosed"] += mw
+        owner = clean_owner(site.get("owner", ""))
+        if owner and owner != "Undisclosed":
+            by_owner[LABS.get(owner, owner)] += mw
+            doubtful += mw if certainty(site["owner"]) else 0
+        elif mw > 0:
+            unnamed.append(mw)  # unrelated sites, so never one bar in a ranking
     campus_total = sum(by_site.values())
+    estimate = estimated_share(ran, by_site)
+    last_year = annual_multiple(actual, f"{int(today[:4]) - 1}{today[4:]}".replace("02-29", "02-28"))
     # Same campuses, counting only what reaches the computers; this is the figure the globe shows.
     it_total = sum(it_by_site.values())
 
@@ -281,7 +301,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     champion: dict[str, dict] = {}
     for r in sorted(eci, key=lambda r: -num(r["eci"])):
         champion.setdefault(r["org"].split(",")[0], r)
-    top20 = sorted(eci, key=lambda r: -num(r["eci"]))[:20]
+    top20 = releases(eci, 20)
     horizon = record([[r["date"], num(r["minutes"])] for r in bench["metr"] if num(r["minutes"]) and r["date"]])
 
     top_metr = max((r for r in bench["metr"] if num(r["minutes"])), key=lambda r: num(r["minutes"]))
@@ -383,14 +403,16 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
          "charts": [
              chart("ixp", "Internet exchange port capacity", "Tbps", "peeringdb", [{"name": "Capacity", "points": network}], area=True),
              chart("links", "Fastest chip-to-chip link", "TB/s", "epoch_hardware", [{"name": "Record", "points": [p for p in links if p[0] >= "2016"]}], step=True)]},
-        {"id": "campuses", "name": "AI campuses", "value": campus_total / 1000, "unit": "GW", "label": f"facility power running across {sum(v > 0 for v in by_site.values())} tracked campuses",
+        {"id": "campuses", "name": "AI campuses", "value": campus_total / 1000, "unit": "GW", "label": f"facility power running across {sum(v > 0 for v in by_site.values())} tracked campuses" + (f", {estimate:.0f}% of it estimated" if estimate else ""),
          "asOf": today, "growth": g["campuses"],
          "headline": f"{us_share:.0f}% of tracked AI campus power is in the United States",
-         "body": f"About {it_total / 1000:.1f} GW of that reaches the computers; the rest is mostly cooling and losses. " + (f"Another {due_gw:.1f} GW at {len(due)} campuses was due by now, but Epoch has not confirmed it, so it is not counted. " if due else "") + f"Announced schedules take the same campuses to {end_plan[1]:.0f} GW by {end_plan[0][:4]}. Epoch tracks the largest sites, not every data centre, and early growth partly reflects coverage.",
+         "body": f"About {it_total / 1000:.1f} GW of that reaches the computers; the rest is mostly cooling and losses. " + (f"For {estimate:.0f}% of the power, Epoch describes what it expects to be running, not what it has seen. " if estimate else "") + (f"Another {due_gw:.1f} GW at {len(due)} campus{"" if len(due) == 1 else "es"} was due by now, but Epoch has not confirmed it, so it is not counted. " if due else "") + f"Announced schedules take the same campuses to {end_plan[1]:.0f} GW by {end_plan[0][:4]}. Epoch tracks the largest sites, not every data centre, and early growth partly reflects coverage.",
          "charts": [
              chart("campus", "Facility power of tracked AI campuses", "GW", "epoch_dc", [{"name": "Running", "points": actual}, {"name": "Announced", "points": planned, "projected": True}], area=True),
              chart("bycountry", "Running now, by country", "MW", "epoch_dc", [], bars=top(by_country, 5)),
-             chart("byowner", "Running now, by owner", "MW", "epoch_dc", [], bars=top(by_owner, 5))]},
+             chart("byowner", "Running now, by named owner", "MW", "epoch_dc", [], bars=top(by_owner, 5),
+                   note=" ".join([*([f"{len(unnamed)} campuses with {sum(unnamed) / 1000:.1f} GW have no named owner and are left out."] if unnamed else []),
+                                  *([f"Epoch marks the owners of {doubtful / 1000:.1f} GW as likely or speculative."] if doubtful else [])]))]},
         {"id": "energy", "name": "Energy", "value": world, "unit": "TWh", "label": f"electricity generated worldwide in {generation[-1][0][:4]}",
          "asOf": generation[-1][0], "growth": g["grid"],
          "headline": f"The world made {gen_growth:.1f}% more electricity in {generation[-1][0][:4]}",
@@ -406,9 +428,9 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     # Storage has no volume series; a steep price rise is the evidence that supply is short.
     next(x for x in layers if x["id"] == "storage")["pace"] = "behind" if storage_yoy > 1.2 else None
 
-    orgs: dict[str, int] = defaultdict(int)
-    for r in top20:
-        orgs[r["org"].split(",")[0]] += 1
+    orgs: dict[str, float] = defaultdict(float)
+    for lab, part in shared(top20, "org"):
+        orgs[lab] += part
     computed = lambda cid, layer, name, basis, as_of, shares, source: {  # noqa: E731
         "id": cid, "layer": layer, "name": name, "basis": basis, "asOf": as_of, "computed": True, "source": status[source]["name"],
         "url": status[source]["url"], "shares": [[k, round(v, 1)] for k, v in shares[:5]]}
@@ -420,7 +442,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
                  [(k, v / campus_total * 100) for k, v in sorted(by_country.items(), key=lambda x: -x[1]) if v > 0], "epoch_dc"),
         computed("power", "energy", "Electricity, by country", f"Generation in {generation[-1][0][:4]}, or a country's latest year", generation[-1][0],
                  [(k, v / world * 100) for k, v in countries], "owid_energy"),
-        computed("frontier", "models", "Frontier models", "Share of the 20 highest-scoring models on Epoch's index", best["date"],
+        computed("frontier", "models", "Frontier models", "Share of the 20 highest-scoring releases on Epoch's index, one per lab and day", best["date"],
                  [(k, v / len(top20) * 100) for k, v in sorted(orgs.items(), key=lambda x: -x[1])], "epoch_bench"),
     ]
     for c in control:
@@ -428,13 +450,14 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
     control.sort(key=lambda c: -c["shares"][0][1])
 
     compute, grid = g["compute"], g["grid"]
-    mk = market(data, by_country, eci, curated, countries_ai or [], today)
+    newest = data_to(data, today, adoption)
+    mk = market(data, by_country, eci, curated, countries_ai or [], today, estimate)
     tight = {x["id"]: x["points"][-1][1] for x in mk["squeeze"]["series"]}
     answers = [
         {"q": "Who is ahead?", "href": "#powers", "pace": None,
          "a": f"The US, with {us_share:.0f}% of tracked AI campus power" + (f". China's best model is {lag_months:.0f} months behind" if lag_months else "")},
         {"q": "What is blocking growth?", "href": "#blockers", "pace": "behind",
-         "a": f"Memory: four chip designers take {tight['hbm']:.0f}% of the fastest kind. Electricity grows just {grid['text']}"},
+         "a": f"Memory: four chip designers took {tight['hbm']:.0f}% of the fastest kind in {quarter(mk['squeeze']['asOf'])}. Electricity grows just {grid['text']}"},
         {"q": "Who has the leverage?", "href": "#chips", "pace": None,
          "a": f"{leader}, with {leader_share:.0f}% of tracked AI compute sold; ASML and TSMC beneath it"},
         {"q": "Where is there room to build?", "href": "#build", "pace": "ahead", "a": f"{mk['niche']['name']} tools: spending is up {mk['niche']['growth']}× and startups lead"},
@@ -446,7 +469,7 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         "headline": f"AI compute grows {compute['text']}. The electricity beneath it grows {grid['text']}.",
         "answers": answers,
         "market": mk,
-        "story": story(mk, countries_ai or [], actual, planned, g["campuses"]["perYear"], world, task_cost, data["yc"], today),
+        "story": story(mk, countries_ai or [], actual, planned, g["campuses"]["perYear"], last_year, world, task_cost, data["yc"], today),
         "electricity": {"year": generation[-1][0][:4],
                         "twh": {k: sig(num(r["value"]), 4) for k, r in latest_power(energy["by_country"]).items()},
                         "asOf": {k: r["year"] for k, r in latest_power(energy["by_country"]).items()},
@@ -461,8 +484,39 @@ def build(data: dict, status: dict, curated: dict, adoption: list | None, today:
         "control": control,
         "simulator": simulator(data["epoch_chips"], data["epoch_dc"]["timeline"],
                                {"name": top_model["name"], "org": top_model["org"], "flop": num(top_model["flop"])}, world),
-        "sources": [{"id": k, **v, **(dict(zip(("gives", "how", "every", "pages"), ABOUT[k])) if k in ABOUT else {})} for k, v in status.items()],
+        "sources": [{"id": k, **v, "dataTo": newest.get(k), **(dict(zip(("gives", "how", "every", "pages"), ABOUT[k])) if k in ABOUT else {})} for k, v in status.items()],
     }
+
+
+def data_to(data: dict, today: str, adoption: list | None = None) -> dict[str, str]:
+    """The newest figure in each source. A source fetched today can still end years ago."""
+    top = lambda rows, key, ok=lambda r: True: max((str(r[key]) for r in rows if r[key] and str(r[key])[:10] <= today and ok(r)), default=None)  # noqa: E731
+    series = lambda blocks: min(b[-1][0] for b in blocks.values())  # noqa: E731
+    d = data
+    out = {
+        "epoch_dc": today,  # Epoch describes the present; planned steps are kept apart
+        "epoch_chips": top(d["epoch_chips"]["cumulative"], "end"),
+        "epoch_hardware": top(d["epoch_hardware"], "date"),
+        "epoch_models": top(d["epoch_models"], "date"),
+        "epoch_bench": min(top(d["epoch_bench"][k], "date") for k in ("eci", "metr", "arc")),
+        "epoch_companies": top(d["epoch_companies"], "date", lambda r: num(r["revenue"])),
+        "epoch_components": top(d["epoch_components"], "end", lambda r: num(r["hbm"])),
+        "epoch_owners": top(d["epoch_owners"], "end", lambda r: not r["notes"].startswith("Incomplete")),
+        "epoch_users": top(d["epoch_users"], "date"),
+        "epoch_clusters": top(d["epoch_clusters"], "date"),
+        "epoch_imports": top(d["epoch_imports"], "quarter"),
+        "bls_ppi": min(d["bls_ppi"][k][-1][0] for k in ("storage", "transformers")),
+        "owid_energy": top(d["owid_energy"]["generation"], "year"),
+        "owid_invest": top(d["owid_invest"], "year"),
+        "owid_storage": top(d["owid_storage"], "year"),
+        "peeringdb": d["peeringdb"][-1][0],
+        "npm": series(d["npm"]), "pypi": series(d["pypi"]),
+        "aei": min(d["aei"][k]["month"] for k in ("chat", "api"))[:7],
+        "yc": max(y for y, c in d["yc"].items() if sum(c.values()) >= 300),
+        "hf_open": d["hf_open"]["date"], "hf_robots": max(d["hf_robots"]),
+        "microsoft": adoption[-1][0] if adoption else None,
+    }
+    return {k: v for k, v in out.items() if v}
 
 
 def microsoft_status(path: Path, before: str) -> dict:
@@ -480,8 +534,7 @@ def adoption_median(atlas_path: Path) -> list | None:
         return None
     countries = json.loads(atlas_path.read_text(encoding="utf-8")).get("countries", [])
     out = []
-    for key, when in (("adoption_h1_2025", "2025-06-30"), ("adoption_h2_2025", "2025-12-31"),
-                      ("adoption_q1_2026", "2026-03-31"), ("adoption_q2_2026", "2026-06-30")):
+    for key, when in ((k, periods.end(k)) for k in (periods.periods(countries[0]) if countries else [])):
         vals = [c[key] for c in countries if c.get(key) is not None]
         if vals:
             out.append([when, statistics.median(vals)])

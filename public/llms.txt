@@ -2,14 +2,14 @@
 
 > Open-data world atlas tracking global AI adoption (%), compute campuses, energy infrastructure, chips, models, and sovereign policy.
 
-Snapshot as_of_ts: 2026-12-30T13:25:01.482649+00:00
+Snapshot as_of_ts: 2026-12-30T14:15:04.600355+00:00
 Countries with GenAI adoption telemetry: 147
-Epoch AI tracked campuses: 101 (16488.5 MW)
+Epoch AI tracked campuses: 102 (16488.5 MW of IT power, 9097.2 MW of it Epoch's own estimate)
 Recent cited events: 85
 
 ## Public Machine-Readable Endpoints
 - `./data/stack.json`: Growth, headline metrics, supplier concentration and source freshness for each layer of the AI stack.
 - `./data/atlas.json`: Summary KPIs, adoption vs. compute rankings, cited daily shifts, watchlist.
 - `./data/countries.geojson`: 147+ countries joined with quarterly AI adoption (%) & power profiles.
-- `./data/assets.geojson`: Tracked hyperscale campuses, nuclear PPAs, semiconductor fabs & sovereign hubs.
+- `./data/assets.geojson`: Tracked AI campuses, plus power plants, chip factories and national programmes chosen by hand.
 - `./feed.xml`: Valid RSS 2.0 stream of recent cited AI power shifts.

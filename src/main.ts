@@ -3,6 +3,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './kit.css';
 import './style.css';
 import { setTheme, setupShell, theme, token as kitToken } from './kit';
+import { ownerName } from './names';
+import { quartersOf } from './quarters';
 import { REGIONS, toneOf } from './regions';
 import type {
   AssetProps,
@@ -51,18 +53,29 @@ interface HubCallout {
   kind: 'adoption' | 'compute' | 'policy';
 }
 
-const HUB_CALLOUTS: HubCallout[] = [
-  { label: 'US', val: '13.6 GW', lon: -96.5, lat: 39.2, iso3: 'USA', kind: 'compute' },
-  { label: 'UAE', val: '73.3%', lon: 54.4, lat: 24.4, iso3: 'ARE', kind: 'adoption' },
-  { label: 'SGP', val: '64.3%', lon: 103.8, lat: 1.35, iso3: 'SGP', kind: 'adoption' },
+/** Places named on the globe. Figures come from the data; only the two factories have fixed words. */
+const HUBS: Array<Omit<HubCallout, 'val'> & { val?: string }> = [
+  { label: 'US', lon: -96.5, lat: 39.2, iso3: 'USA', kind: 'compute' },
+  { label: 'UAE', lon: 54.4, lat: 24.4, iso3: 'ARE', kind: 'adoption' },
+  { label: 'SGP', lon: 103.8, lat: 1.35, iso3: 'SGP', kind: 'adoption' },
   { label: 'TSMC', val: '3nm/CoWoS', lon: 120.28, lat: 23.11, iso3: 'TWN', kind: 'policy' },
-  { label: 'CHN', val: '1.1 GW', lon: 105.0, lat: 35.8, iso3: 'CHN', kind: 'compute' },
-  { label: 'UK', val: '43.7%', lon: -2.0, lat: 53.8, iso3: 'GBR', kind: 'adoption' },
-  { label: 'NOR', val: '49.4%', lon: 10.5, lat: 63.5, iso3: 'NOR', kind: 'adoption' },
-  { label: 'FRA', val: '49.6%', lon: 2.2, lat: 46.6, iso3: 'FRA', kind: 'adoption' },
+  { label: 'CHN', lon: 105.0, lat: 35.8, iso3: 'CHN', kind: 'compute' },
+  { label: 'UK', lon: -2.0, lat: 53.8, iso3: 'GBR', kind: 'adoption' },
+  { label: 'NOR', lon: 10.5, lat: 63.5, iso3: 'NOR', kind: 'adoption' },
+  { label: 'FRA', lon: 2.2, lat: 46.6, iso3: 'FRA', kind: 'adoption' },
   { label: 'ASML', val: 'EUV', lon: 5.41, lat: 51.41, iso3: 'NLD', kind: 'policy' },
-  { label: 'IND', val: '18.5%', lon: 78.9, lat: 21.1, iso3: 'IND', kind: 'adoption' },
+  { label: 'IND', lon: 78.9, lat: 21.1, iso3: 'IND', kind: 'adoption' },
 ];
+
+/** A hub's figure for the quarter on screen, or '' when the source has none. */
+function hubValue(hub: (typeof HUBS)[number]): string {
+  if (hub.val) return hub.val;
+  const c = state.countryMap.get(hub.iso3);
+  if (!c) return '';
+  if (hub.kind === 'compute') return c.tracked_mw > 0 ? `${(c.tracked_mw / 1000).toFixed(1)} GW` : '';
+  const use = getAdoptionForQuarter(c, currentQuarter().key);
+  return use === null ? '' : `${use.toFixed(1)}%`;
+}
 
 const CORRIDOR_LINKS: Array<[[number, number], [number, number], string]> = [
   [[5.41, 51.41], [120.28, 23.11], 'ASML EUV -> TSMC'],
@@ -81,7 +94,7 @@ const state = {
   driver: 'ALL' as PowerDriver,
   assetFilter: 'ALL' as AssetFilter,
   showCorridors: true,
-  quarterIdx: 3,
+  quarterIdx: 0,
   selectedIso3: 'ARE',
   selectedAsset: null as AssetProps | null,
   isPlaying: false,
@@ -91,7 +104,7 @@ const state = {
   assetsGeo: null as GeoJSON.FeatureCollection | null,
   assets: [] as AssetProps[],
   countryMap: new Map<string, CountryProfileProps>(),
-  mediansByQuarter: {} as Record<QuarterMeta['key'], number>,
+  mediansByQuarter: {} as Record<string, number>,
 };
 
 let map: maplibregl.Map;
@@ -120,12 +133,8 @@ const dom = {
 };
 
 function currentQuarter(): QuarterMeta {
-  const qs = state.atlas?.quarters ?? [
-    { key: 'h1_2025', label: 'H1 2025' },
-    { key: 'h2_2025', label: 'H2 2025' },
-    { key: 'q1_2026', label: 'Q1 2026' },
-    { key: 'q2_2026', label: 'Q2 2026' },
-  ];
+  const qs = state.atlas?.quarters ?? [];
+  if (!qs.length) return { key: '', label: '' };
   return qs[Math.min(state.quarterIdx, qs.length - 1)];
 }
 
@@ -214,9 +223,9 @@ function buildAtlasStyle(): maplibregl.StyleSpecification {
   const q = currentQuarter();
   const eventGeo: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
-    features: (state.atlas?.events ?? []).map((ev) => ({
+    features: (state.atlas?.events ?? []).filter((ev) => ev.lat !== null && ev.lon !== null).map((ev) => ({
       type: 'Feature',
-      geometry: { type: 'Point', coordinates: [ev.lon, ev.lat] },
+      geometry: { type: 'Point', coordinates: [ev.lon!, ev.lat!] },
       properties: { ...ev },
     })),
   };
@@ -390,7 +399,7 @@ function buildAtlasStyle(): maplibregl.StyleSpecification {
 function setupHubLabels(): void {
   dom.hubLabels.textContent = '';
   hubDomMap.clear();
-  for (const hub of HUB_CALLOUTS) {
+  for (const hub of HUBS) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `hub-tag is-${hub.kind}`;
@@ -398,7 +407,7 @@ function setupHubLabels(): void {
     nameSpan.textContent = hub.label;
     const valSpan = document.createElement('span');
     valSpan.className = 'hub-val';
-    valSpan.textContent = hub.val;
+    valSpan.textContent = hubValue(hub);
     btn.append(nameSpan, valSpan);
     btn.addEventListener('click', () => focusCountry(hub.iso3, true));
     dom.hubLabels.appendChild(btn);
@@ -417,7 +426,7 @@ function syncHubLabels(): void {
   const h = dom.mapStage.clientHeight;
   const placed: Array<{ x: number; y: number }> = [];
 
-  for (const hub of HUB_CALLOUTS) {
+  for (const hub of HUBS) {
     const el = hubDomMap.get(hub.label);
     if (!el) continue;
 
@@ -470,7 +479,7 @@ function applyDriverFilterToMap(): void {
 }
 
 function computeMedians(atlas: AtlasSummary): void {
-  const keys: Array<QuarterMeta['key']> = ['h1_2025', 'h2_2025', 'q1_2026', 'q2_2026'];
+  const keys = atlas.quarters.map((q) => q.key);
   for (const k of keys) {
     const vals = atlas.countries
       .map((c) => getAdoptionForQuarter(c, k))
@@ -488,6 +497,10 @@ function updateQuarterVisuals(): void {
   const med = state.mediansByQuarter[q.key] ?? null;
   dom.activeQuarterLabel.textContent = q.label;
   dom.legendQuarterTitle.textContent = `People using AI (${q.label})`;
+  for (const hub of HUBS) {
+    const val = hubDomMap.get(hub.label)?.querySelector('.hub-val');
+    if (val) val.textContent = hubValue(hub);
+  }
   dom.globalMedianStat.textContent = med === null ? '' : `Median ${med.toFixed(1)}%`;
   if (state.atlas) {
     renderKpiStrip(dom.kpiStrip, state.atlas, med);
@@ -555,7 +568,7 @@ function renderActiveDrawer(): void {
         if (ev.countryIso) {
           focusCountry(ev.countryIso, false);
         }
-        map.flyTo({ center: [ev.lon, ev.lat], zoom: 4.5, duration: 800 });
+        if (ev.lat !== null && ev.lon !== null) map.flyTo({ center: [ev.lon, ev.lat], zoom: 4.5, duration: 800 });
       }
     );
   } else if (state.tab === 'profile') {
@@ -568,6 +581,8 @@ function renderActiveDrawer(): void {
           dom.drawerBody,
           c,
           q,
+          state.atlas.quarters,
+          state.atlas.deltaSince ?? '',
           state.assets,
           state.atlas.events,
           (asset) => focusAsset(asset, true)
@@ -665,7 +680,7 @@ function setupSearch(): void {
       if (c.name.toLowerCase().includes(q) || c.iso3.toLowerCase() === q) {
         matches.push({
           title: c.name,
-          meta: c.adoption_q2_2026 !== null ? `${c.adoption_q2_2026}%` : c.iso3,
+          meta: typeof c.adoption_latest === 'number' ? `${c.adoption_latest}%` : c.iso3,
           onPick: () => focusCountry(c.iso3, true),
         });
       }
@@ -718,8 +733,6 @@ function setupSearch(): void {
   });
 }
 
-const QUARTERS = ([['h1_2025', 'H1 2025'], ['h2_2025', 'H2 2025'], ['q1_2026', 'Q1 2026'], ['q2_2026', 'Q2 2026']] as const).map(([key, label]) => ({ key, label })) as unknown as QuarterMeta[];
-
 /** Fill gaps in the daily summary from the country file, which carries the same figures. */
 function complete(part: Partial<AtlasSummary>, geo: GeoJSON.FeatureCollection): AtlasSummary {
   const countries = part.countries ?? geo.features.map((f) => ({ bottleneck: '', programs: '', caveat: '', tickers: '', tracked_mw: 0, campus_count: 0, recent_events: 0, ...f.properties }) as unknown as CountryProfileProps);
@@ -727,10 +740,10 @@ function complete(part: Partial<AtlasSummary>, geo: GeoJSON.FeatureCollection): 
   const sum = (value: (c: CountryProfileProps) => number): number => countries.reduce((t, c) => t + (value(c) || 0), 0);
   const events = part.events ?? [];
   return {
-    as_of_ts: part.as_of_ts ?? '', quarters: part.quarters?.length ? part.quarters : QUARTERS, watchlist: part.watchlist ?? [], countries, events,
-    topAdoption: part.topAdoption ?? top((c) => c.adoption_q2_2026 ?? 0),
+    as_of_ts: part.as_of_ts ?? '', quarters: part.quarters?.length ? part.quarters : quartersOf(countries[0]), deltaSince: part.deltaSince, watchlist: part.watchlist ?? [], countries, events,
+    topAdoption: part.topAdoption ?? top((c) => c.adoption_latest ?? 0),
     topCompute: part.topCompute ?? top((c) => c.tracked_mw),
-    stats: part.stats ?? { adoptionEconomies: countries.filter((c) => typeof c.adoption_q2_2026 === 'number').length, epochCampuses: sum((c) => c.campus_count), strategicNodes: 0, totalTrackedMw: sum((c) => c.tracked_mw), recentEvents: events.length },
+    stats: part.stats ?? { adoptionEconomies: countries.filter((c) => typeof c.adoption_latest === 'number').length, epochCampuses: sum((c) => c.campus_count), strategicNodes: 0, totalTrackedMw: sum((c) => c.tracked_mw), recentEvents: events.length },
   };
 }
 
@@ -761,6 +774,7 @@ async function bootstrap(): Promise<void> {
   for (const c of atlas.countries) {
     state.countryMap.set(c.iso3, c);
   }
+  state.quarterIdx = Math.max(0, atlas.quarters.length - 1);
   computeMedians(atlas);
 
   const syncDate = new Date(atlas.as_of_ts);
@@ -768,16 +782,13 @@ async function bootstrap(): Promise<void> {
   dom.timelineNote.textContent = `${atlas.stats.adoptionEconomies} economies · share of people aged 15 to 64 using AI`;
 
   const q = currentQuarter();
+  dom.activeQuarterLabel.textContent = q.label;
+  dom.legendQuarterTitle.textContent = `People using AI (${q.label})`;
   const med = state.mediansByQuarter[q.key] ?? null;
   dom.globalMedianStat.textContent = med === null ? '' : `Median ${med.toFixed(1)}%`;
   dom.globalSpark.textContent = '';
   dom.globalSpark.appendChild(
-    buildGlobalMedianSpark([
-      state.mediansByQuarter.h1_2025,
-      state.mediansByQuarter.h2_2025,
-      state.mediansByQuarter.q1_2026,
-      state.mediansByQuarter.q2_2026,
-    ].filter((v) => v !== undefined))
+    buildGlobalMedianSpark(atlas.quarters.map((q) => state.mediansByQuarter[q.key]).filter((v) => v !== undefined))
   );
   renderKpiStrip(dom.kpiStrip, atlas, med);
   setupQuarterButtons();
@@ -834,7 +845,7 @@ async function bootstrap(): Promise<void> {
         e.point,
         p.name,
         p.powerMw ? `${p.powerMw} MW · ${p.subType}` : p.subType,
-        p.operator || p.country
+        p.operator ? ownerName(p.operator) : p.country
       );
       return;
     }

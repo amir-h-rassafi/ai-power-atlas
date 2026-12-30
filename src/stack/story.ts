@@ -77,10 +77,10 @@ function gap(s: Story['gap']): void {
     const top = Math.ceil(Math.max(...s.rows.map((r) => r.demand))) + 0.5;
     const x = (v: number): number => M.l + ((v - lo) / (hi - lo)) * (W - M.l - M.r);
     const y = (v: number): number => H - M.b - ((v - 1) / (top - 1)) * (H - M.t - M.b);
-    const root = svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': s.rows.map((r) => `${r.name}: spending up ${r.demand} times, startup share ${r.founders}%`).join('. ') });
+    const root = svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': s.rows.map((r) => `${r.name}${r.few ? ' (few startups)' : ''}: spending up ${r.demand} times, startup share ${r.founders}%`).join('. ') });
     root.append(svg('rect', { x: M.l, y: M.t, width: x(0) - M.l, height: H - M.b - M.t, rx: 16, class: 'zone' }),
-      svg('text', { x: M.l + 16, y: H - M.b - 14, class: 'zone-name' }, narrow ? 'Founders leaving' : 'Buyers arriving, founders leaving'),
-      svg('text', { x: x(0) + 14, y: H - M.b - 14, class: 'tick' }, narrow ? '' : 'Founders joining'));
+      svg('text', { x: M.l + 16, y: H - M.b - 14, class: 'zone-name' }, narrow ? 'Losing share' : 'Buyers arriving, startup share falling'),
+      svg('text', { x: x(0) + 14, y: H - M.b - 14, class: 'tick' }, narrow ? '' : 'Startup share rising'));
     for (let g = 2; g < top; g += 2) root.append(svg('line', { x1: M.l, x2: W - M.r, y1: y(g), y2: y(g), class: 'grid' }), svg('text', { x: M.l - 8, y: y(g) + 4, 'text-anchor': 'end', class: 'tick' }, `${g}×`));
     for (const v of [-50, 0]) root.append(svg('text', { x: x(v), y: H - 34, 'text-anchor': 'middle', class: 'tick' }, v ? `${v}%` : 'No change'));
     root.append(svg('text', { x: M.l, y: 16, class: 'tick' }, 'Growth in spending, one year'), svg('text', { x: W - M.r, y: H - 10, 'text-anchor': 'end', class: 'tick' }, `Change in share of Y Combinator startups, ${s.before} to ${s.now}`));
@@ -94,8 +94,8 @@ function gap(s: Story['gap']): void {
       // Beside the dot if there is room, otherwise above it.
       const [tx, ty] = [[px + 24, py], [px - w / 2, py - 28], [px - w / 2, py + 27], [px - 24 - w, py]].find(([l, t]) => clear(l, t)) ?? [px - w / 2, py + 27];
       names.push({ l: tx, r: tx + w, y: ty });
-      const mark = svg('circle', { cx: px, cy: py, r: narrow ? 9 : 12, class: `opp ${r.founders < 0 ? 'open' : ''}` });
-      mark.addEventListener('pointermove', (e) => place(tip, e as PointerEvent, r.name, [['Spending growth', `${r.demand}×`], ['Startup share', `${r.before}% to ${r.now}%`]]));
+      const mark = svg('circle', { cx: px, cy: py, r: narrow ? 9 : 12, class: `opp ${r.founders < 0 && !r.few ? 'open' : ''}`, ...(r.few ? { opacity: 0.35 } : {}) });
+      mark.addEventListener('pointermove', (e) => place(tip, e as PointerEvent, r.name, [['Spending growth', `${r.demand}×`], ['Startup share', `${r.before}% to ${r.now}%`], ['Startups', `${r.from} to ${r.to}`]]));
       mark.addEventListener('pointerleave', () => { tip.hidden = true; });
       root.append(mark, svg('text', { x: tx + (tx < px - w ? w : tx < px ? w / 2 : 0), y: ty + 6, 'text-anchor': tx < px - w ? 'end' : tx < px ? 'middle' : 'start', class: 'mark big' }, r.name));
     }
@@ -113,7 +113,7 @@ export function renderStory(b: Bundle): void {
     race(s.race);
   });
   part('users', () => {
-    scene('users', s.use.headline, s.use.body, src('microsoft'), note('Each dot is a country. Share of working-age people, mid 2026.'));
+    scene('users', s.use.headline, s.use.body, src('microsoft'), note(`Each dot is a country. Share of working-age people, ${s.use.period}.`));
     users(s.use);
   });
   part('wall', () => {
@@ -138,7 +138,7 @@ export function renderStory(b: Bundle): void {
         el('div', { class: 'spend' }, ...s.price.spendBn.map((v, i) => { const bar = el('i'); bar.style.width = `${(v / Math.max(...s.price.spendBn)) * 100}%`; return el('div', {}, el('span', {}, i ? 'Now' : 'A year earlier'), el('b', {}, `$${fmt(v)}bn`), bar); }))));
   });
   part('gap', () => {
-    scene('gap', s.gap.headline, s.gap.body, cite(b.market.domains.source, b.market.domains.url), src('yc'), note('Startup counts are small: one accelerator, not the whole market.'));
+    scene('gap', s.gap.headline, s.gap.body, cite(b.market.domains.source, b.market.domains.url), src('yc'), note('One accelerator, not the whole market. Faded fields had fewer than 20 startups in the earlier year, so their change may be chance.'));
     gap(s.gap);
   });
 }

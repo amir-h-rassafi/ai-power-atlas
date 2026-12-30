@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
+import periods
 from config import (
     COUNTRY_NAME_TO_ISO3,
     COUNTRY_PROFILES,
@@ -61,12 +62,12 @@ def _build_rss_feed(events: list[dict], out_path: Path, as_of_ts: str) -> None:
 
     for ev in events[:40]:
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = f"[{ev['powerDriver']} · {ev['countryIso']}] {ev['title']}"
+        ET.SubElement(item, "title").text = f"[{ev['powerDriver']} · {ev['countryIso'] or 'Global'}] {ev['title']}"
         ET.SubElement(item, "link").text = str(ev["sourceUrl"])
         ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = str(ev["id"])
         ET.SubElement(item, "category").text = str(ev["trendCategory"])
         ET.SubElement(item, "description").text = (
-            f"{ev.get('excerpt', '')} (Source: {ev['sourceName']} | Hub: {ev['city']} | Logged PIT: {as_of_ts})"
+            f"{ev.get('excerpt', '')} (Source: {ev['sourceName']} | Hub: {ev['city']} | First seen: {ev.get('as_of_ts', as_of_ts)})"
         )
         try:
             dt = datetime.fromisoformat(str(ev["event_ts"]).replace("Z", "+00:00"))
@@ -88,14 +89,14 @@ def _build_llms_txt(out_path: Path, summary: dict) -> None:
         "",
         f"Snapshot as_of_ts: {summary['as_of_ts']}",
         f"Countries with GenAI adoption telemetry: {summary['stats']['adoptionEconomies']}",
-        f"Epoch AI tracked campuses: {summary['stats']['epochCampuses']} ({summary['stats']['totalTrackedMw']} MW)",
+        f"Epoch AI tracked campuses: {summary['stats']['epochCampuses']} ({summary['stats']['totalTrackedMw']} MW of IT power, {summary['stats']['estimatedMw']} MW of it Epoch's own estimate)",
         f"Recent cited events: {summary['stats']['recentEvents']}",
         "",
         "## Public Machine-Readable Endpoints",
         "- `./data/stack.json`: Growth, headline metrics, supplier concentration and source freshness for each layer of the AI stack.",
         "- `./data/atlas.json`: Summary KPIs, adoption vs. compute rankings, cited daily shifts, watchlist.",
         "- `./data/countries.geojson`: 147+ countries joined with quarterly AI adoption (%) & power profiles.",
-        "- `./data/assets.geojson`: Tracked hyperscale campuses, nuclear PPAs, semiconductor fabs & sovereign hubs.",
+        "- `./data/assets.geojson`: Tracked AI campuses, plus power plants, chip factories and national programmes chosen by hand.",
         "- `./feed.xml`: Valid RSS 2.0 stream of recent cited AI power shifts.",
     ]
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -127,9 +128,17 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
     events = events_data["events"]
     events_by_iso: dict[str, int] = {}
     for ev in events:
-        iso = ev.get("countryIso")
-        if iso:
+        for iso in ev.get("countries") or [ev.get("countryIso")]:
+            if not iso:
+                continue
             events_by_iso[iso] = events_by_iso.get(iso, 0) + 1
+
+    keys = [q["key"] for q in adoption_data["quarters"]]  # oldest first; the newest one is what "now" means
+
+    def use(ad: dict | None) -> dict[str, object]:
+        """AI use for every survey period, and the newest under a name that never changes."""
+        return {**{f"adoption_{k}": ad[k] if ad else None for k in keys}, "adoption_latest": ad[keys[-1]] if ad else None,
+                "adoption_delta": ad["delta_yoy"] if ad else None}
 
     # Build public/data/assets.geojson
     asset_features = []
@@ -174,15 +183,11 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
         c_props = {
             "iso3": iso3 or name[:3].upper(),
             "name": name,
-            "adoption_h1_2025": ad["h1_2025"] if ad else None,
-            "adoption_h2_2025": ad["h2_2025"] if ad else None,
-            "adoption_q1_2026": ad["q1_2026"] if ad else None,
-            "adoption_q2_2026": ad["q2_2026"] if ad else None,
-            "adoption_delta": ad["delta_yoy"] if ad else None,
+            **use(ad),
             "tracked_mw": tracked_mw,
             "campus_count": campuses_cnt,
             "recent_events": ev_cnt,
-            "bottleneck": prof.get("bottleneck", "Developing"),
+            "bottleneck": prof.get("bottleneck", ""),
             "programs": prof.get("programs", ""),
             "caveat": prof.get("caveat", ""),
             "tickers": prof.get("tickers", ""),
@@ -209,15 +214,11 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
         c_props = {
             "iso3": iso3,
             "name": str(ad["economy"]),
-            "adoption_h1_2025": ad["h1_2025"],
-            "adoption_h2_2025": ad["h2_2025"],
-            "adoption_q1_2026": ad["q1_2026"],
-            "adoption_q2_2026": ad["q2_2026"],
-            "adoption_delta": ad["delta_yoy"],
+            **use(ad),
             "tracked_mw": round(mw_by_iso.get(iso3, 0.0), 1),
             "campus_count": campus_count_by_iso.get(iso3, 0),
             "recent_events": events_by_iso.get(iso3, 0),
-            "bottleneck": prof.get("bottleneck", "Developing"),
+            "bottleneck": prof.get("bottleneck", ""),
             "programs": prof.get("programs", ""),
             "caveat": prof.get("caveat", ""),
             "tickers": prof.get("tickers", ""),
@@ -244,8 +245,8 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
     countries_gj = {"type": "FeatureCollection", "features": country_features}
 
     top_adoption = sorted(
-        [c for c in country_directory if c["adoption_q2_2026"] is not None],
-        key=lambda x: float(x["adoption_q2_2026"]),
+        [c for c in country_directory if c["adoption_latest"] is not None],
+        key=lambda x: float(x["adoption_latest"]),
         reverse=True,
     )[:15]
     top_compute = sorted(
@@ -253,6 +254,11 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
         key=lambda x: float(x["tracked_mw"]),
         reverse=True,
     )[:12]
+
+    since = adoption_data.get("deltaSince") or periods.label(periods.year_before(keys) or keys[0])
+    rising = max((c for c in country_directory if c["adoption_delta"] is not None), key=lambda c: float(c["adoption_delta"]), default=None)
+    leaders = ", ".join(f"{c['name']} {c['adoption_latest']:.1f}%" for c in top_adoption[:3])
+    use_now = f"Highest AI use: {leaders}" + (f". Fastest rise: {rising['name']}, {rising['adoption_delta']:+.1f} points since {since}" if rising else "")
 
     watchlist = [
         {
@@ -282,7 +288,7 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
         {
             "id": "wl-adoption-divergence",
             "title": "Adoption Leaders vs. Compute Builders Divergence",
-            "trigger": "Fastest YoY population diffusion climbs (UAE 73.3%, Singapore 64.3%, France 49.6%)",
+            "trigger": use_now,
             "tickers": "MSFT, ORCL, GOOGL",
             "horizon": "Medium (3-12m)",
             "focusIso3": "ARE",
@@ -292,11 +298,13 @@ def build_atlas(root: Path, adoption_data: dict, epoch_data: dict, events_data: 
     summary = {
         "as_of_ts": as_of_ts,
         "quarters": adoption_data["quarters"],
+        "deltaSince": since,
         "stats": {
-            "adoptionEconomies": sum(1 for c in country_directory if c["adoption_q2_2026"] is not None),
+            "adoptionEconomies": sum(1 for c in country_directory if c["adoption_latest"] is not None),
             "epochCampuses": epoch_data["count"],
             "strategicNodes": len(STRATEGIC_NON_DC_ASSETS),
             "totalTrackedMw": epoch_data["totalPowerMw"],
+            "estimatedMw": round(sum(float(c["powerMw"]) for c in epoch_data["campuses"] if c["stage"] == "Running, estimated"), 1),
             "recentEvents": len(events),
         },
         "topAdoption": top_adoption,

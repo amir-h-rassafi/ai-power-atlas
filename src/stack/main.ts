@@ -55,7 +55,7 @@ function figure(chart: Chart, layer: Layer, main: boolean, sourceName: string): 
       endLabels: chart.series.length > 1 ? (s) => withUnit(last(s), chart.unit) : undefined
     });
   }
-  host.append(el('p', { class: 'src' }, sourceName));
+  host.append(el('p', { class: 'src' }, chart.note ? `${sourceName}. ${chart.note}` : sourceName));
   return host;
 }
 
@@ -184,8 +184,8 @@ function renderData(b: Bundle): void {
 
 function offerCountries(places: Place[], year: string): void {
   $('dl-countries').addEventListener('click', () => saveCsv('ai-power-atlas-countries.csv',
-    [['iso3', 'country', 'ai_use_pct_q2_2026', 'ai_use_pct_h1_2025', 'campus_it_mw', 'campuses', 'electricity_twh', 'electricity_year'],
-      ...places.map((p) => [p.iso3, p.name, p.adoption, p.before, p.mw, p.sites, p.twh, p.twh === null ? null : p.twhYear || year])]));
+    [['iso3', 'country', 'ai_use_pct', 'ai_use_period', 'ai_use_pct_first', 'ai_use_first_period', 'campus_it_mw', 'campuses', 'electricity_twh', 'electricity_year'],
+      ...places.map((p) => [p.iso3, p.name, p.adoption, p.adoptionPeriod, p.before, p.beforePeriod, p.mw, p.sites, p.twh, p.twh === null ? null : p.twhYear || year])]));
 }
 
 function renderControl(b: Bundle): void {

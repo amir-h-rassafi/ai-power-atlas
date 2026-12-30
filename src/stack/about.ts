@@ -7,15 +7,15 @@ const PAGES: [string, string][] = [['overview', 'Overview'], ['powers', 'Countri
   ['robots', 'Robots'], ['layers', 'Eight layers'], ['gigawatt', 'Simulator'], ['news', 'News']];
 const pageName = new Map(PAGES);
 
-interface Feed extends Pick<Source, 'id' | 'name' | 'url' | 'gives' | 'how' | 'every' | 'pages' | 'license'> { state: string; live: boolean; day: string }
+interface Feed extends Pick<Source, 'id' | 'name' | 'url' | 'gives' | 'how' | 'every' | 'pages' | 'license'> { state: string; live: boolean; day: string; to: string }
 
 function feeds(b: Bundle): Feed[] {
-  const hand = (id: string, name: string, url: string, gives: string, day: string, pages: string[]): Feed => ({ id, name, url, gives, how: 'Read and entered by hand', every: 'At each review date', pages, license: 'Cited', state: 'Checked by hand', live: true, day });
+  const hand = (id: string, name: string, url: string, gives: string, day: string, pages: string[]): Feed => ({ id, name, url, gives, how: 'Read and entered by hand', every: 'At each review date', pages, license: 'Cited', state: 'Checked by hand', live: true, day: '', to: day });
   const control = (id: string): { url: string; asOf: string } => b.control.find((c) => c.id === id)!;
   return [
-    ...b.sources.map((s) => ({ ...s, state: s.status === 'live' ? 'Live' : 'Last good copy', live: s.status === 'live', day: s.fetchedAt.slice(0, 10) })),
-    { id: 'news', name: 'News feeds and the US Federal Register', url: './feed.xml', gives: 'Recent stories and rules, placed on the map', how: 'RSS feeds and a public API', every: 'Every 6 hours', pages: ['news'], license: 'Headlines link to publishers', state: 'Refreshed separately', live: true, day: '' },
-    { id: 'earth', name: 'Natural Earth', url: 'https://www.naturalearthdata.com/', gives: 'Country shapes for the map', how: 'Stored copy', every: 'When borders change', pages: PAGES.map(([id]) => id), license: 'Public domain', state: 'Stored copy', live: true, day: '' },
+    ...b.sources.map((s) => ({ ...s, state: s.status === 'live' ? 'Live' : 'Last good copy', live: s.status === 'live', day: s.fetchedAt.slice(0, 10), to: s.dataTo ?? '' })),
+    { id: 'news', name: 'News feeds and the US Federal Register', url: './feed.xml', gives: 'Recent stories and rules, placed on the map', how: 'RSS feeds and a public API', every: 'Every 6 hours', pages: ['news'], license: 'Headlines link to publishers', state: 'Refreshed separately', live: true, day: '', to: '' },
+    { id: 'earth', name: 'Natural Earth', url: 'https://www.naturalearthdata.com/', gives: 'Country shapes for the map', how: 'Stored copy', every: 'When borders change', pages: PAGES.map(([id]) => id), license: 'Public domain', state: 'Stored copy', live: true, day: '', to: '' },
     hand('trendforce', 'TrendForce', control('foundry').url, 'Shares of contract chipmaking and enterprise SSDs', control('foundry').asOf, ['overview', 'blockers', 'chips']),
     hand('counterpoint', 'Counterpoint Research', control('hbm').url, 'Shares of high-bandwidth memory', control('hbm').asOf, ['overview', 'powers', 'chips']),
     hand('delloro', "Dell'Oro Group and ASML", control('aiswitch').url, 'Shares of AI switches and chipmaking machines', control('aiswitch').asOf, ['overview', 'powers', 'chips']),
@@ -84,9 +84,9 @@ function follow(all: Feed[]): void {
 }
 
 function sourceTable(all: Feed[]): void {
-  $('source-table').append(el('tr', {}, ...['Source', 'What it gives', 'How it arrives', 'How often', 'Pages', 'Fetched, or date of figures', 'State', 'Licence'].map((h) => el('th', { scope: 'col' }, h))),
+  $('source-table').append(el('tr', {}, ...['Source', 'What it gives', 'How it arrives', 'How often', 'Pages', 'Fetched', 'Newest figure', 'State', 'Licence'].map((h) => el('th', { scope: 'col' }, h))),
     ...all.map((f) => el('tr', {}, el('td', {}, el('a', { href: f.url }, f.name)), el('td', {}, f.gives ?? ''), el('td', {}, f.how ?? ''), el('td', {}, f.every ?? ''),
-      el('td', {}, f.id === 'earth' ? 'Every map' : (f.pages ?? []).map((p) => pageName.get(p) ?? p).join(', ')), el('td', { class: 'num' }, f.day), el('td', {}, el('span', { class: `state ${f.live ? 'live' : 'cached'}` }, f.state)), el('td', {}, f.license))));
+      el('td', {}, f.id === 'earth' ? 'Every map' : (f.pages ?? []).map((p) => pageName.get(p) ?? p).join(', ')), el('td', { class: 'num' }, f.day), el('td', { class: 'num' }, f.to), el('td', {}, el('span', { class: `state ${f.live ? 'live' : 'cached'}` }, f.state)), el('td', {}, f.license))));
 }
 
 /** Group, then [id, term, meaning, page where it matters]. */
@@ -131,7 +131,7 @@ const TERMS: [string, [string, string, string, string?][]][] = [
     ['pace', 'Racing ahead, falling behind', 'Racing ahead means doubling every year or faster. Falling behind means growing less than 30% a year.', 'blockers'],
     ['others', 'Others and everyone else', 'Whatever is left after the named shares, so each bar adds up to 100%. Drawn as engraved lines.', 'chips'],
     ['lastgood', 'Last good copy', 'The source could not be read in the last build, so the previous version is shown.', 'how'],
-    ['spacexai', 'xAI (SpaceXAI)', 'The lab behind Grok. Epoch AI lists it as SpaceXAI; most readers know it as xAI.', 'chips']]]
+    ['spacexai', 'xAI (SpaceXAI)', 'The lab behind Grok. Epoch AI lists it as SpaceXAI or SpaceXSI; most readers know it as xAI.', 'chips']]]
 ];
 
 function glossary(): void {

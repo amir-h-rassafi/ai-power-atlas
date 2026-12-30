@@ -309,7 +309,7 @@ export function renderMarket(b: Bundle): void {
     dots($('companies'), m.companies.map((c) => ({ name: c.name, from: c.fromBn, to: c.usdBn })), {
       show: bn, href: (r) => firms.get(r.name)!.url,
       tail: (r) => { const c = firms.get(r.name)!; return `${c.domain}, ${when(c.asOf)}${c.how ? `, ${c.how}` : ''}${c.basis === 'reported' ? ', unconfirmed' : c.basis === 'estimate' ? ', outside estimate' : ''}`; }, log: true });
-    $('companies').append(el('p', { class: 'src' }, 'Company statements to the press unless marked. Log scale. Definitions of revenue vary, dates differ, and the list is not complete. ' + m.companiesLeftOut));
+    $('companies').append(el('p', { class: 'src' }, 'Company statements to the press unless marked. Log scale. Definitions of revenue vary, dates differ, and the list is not complete. ' + m.companiesLeftOut + ' Earlier figures from another page: ', ...m.companies.filter((c) => c.fromUrl).flatMap((c, i) => [i ? ', ' : '', el('a', { href: c.fromUrl! }, c.name)]), '.'));
   });
   part('labrevenue', () => {
     const info = new Map(m.labRevenue.map((r) => [r.name, r]));

@@ -7,6 +7,8 @@ import type {
   ShiftEvent,
 } from './types';
 
+import { ownerName } from './names';
+
 export type AssetFilter = 'ALL' | 'COMPUTE_INFRA' | 'ENERGY_GRID' | 'STRATEGIC_POLICY';
 
 const DRIVER_META: Record<Exclude<PowerDriver, 'ALL'>, { label: string; dotClass: string }> = {
@@ -53,16 +55,7 @@ export function getAdoptionForQuarter(
   country: CountryProfileProps,
   qKey: QuarterMeta['key']
 ): number | null {
-  switch (qKey) {
-    case 'h1_2025':
-      return country.adoption_h1_2025;
-    case 'h2_2025':
-      return country.adoption_h2_2025;
-    case 'q1_2026':
-      return country.adoption_q1_2026;
-    default:
-      return country.adoption_q2_2026;
-  }
+  return country[`adoption_${qKey}`] ?? null;
 }
 
 export function renderKpiStrip(
@@ -76,6 +69,7 @@ export function renderKpiStrip(
     ...(medianPct === null ? [] : [{ label: 'Global median', value: `${medianPct.toFixed(1)}%` }]),
     { label: 'Campuses', value: `${atlas.stats.epochCampuses}` },
     { label: 'Tracked IT power', value: `${(atlas.stats.totalTrackedMw / 1000).toFixed(1)} GW` },
+    ...(atlas.stats.estimatedMw ? [{ label: 'Of it estimated', value: `${((atlas.stats.estimatedMw / atlas.stats.totalTrackedMw) * 100).toFixed(0)}%` }] : []),
     { label: 'News items', value: `${atlas.stats.recentEvents}` },
   ];
   for (const it of items) {
@@ -120,7 +114,7 @@ export function buildGlobalMedianSpark(values: number[]): SVGSVGElement {
   return svg;
 }
 
-export function buildAdoptionSparkline(values: Array<number | null>): HTMLElement {
+export function buildAdoptionSparkline(values: Array<number | null>, quarters: QuarterMeta[]): HTMLElement {
   const clean = values.map((v) => (v === null ? 0 : v));
   const box = el('div', 'spark-box');
 
@@ -190,7 +184,8 @@ export function buildAdoptionSparkline(values: Array<number | null>): HTMLElemen
   }
 
   const axis = el('div', 'spark-axis');
-  axis.append(el('span', undefined, "H1 '25"), el('span', undefined, "Q2 '26"));
+  const short = (q?: QuarterMeta): string => (q ? q.label.replace(/ 20(?=\d\d$)/, " '") : '');
+  axis.append(el('span', undefined, short(quarters[0])), el('span', undefined, short(quarters[quarters.length - 1])));
   box.append(svg, axis);
   return box;
 }
@@ -220,26 +215,26 @@ export function renderBriefTab(
 
   // Editorial Divergence Hero Card
   const us = atlas.countries.find((c) => c.iso3 === 'USA');
-  const uae = atlas.countries.find((c) => c.iso3 === 'ARE');
+  const first = sortedAd[0];
   const usShare =
     us && atlas.stats.totalTrackedMw > 0
       ? ((us.tracked_mw / atlas.stats.totalTrackedMw) * 100).toFixed(1)
       : null;
-  const uaeVal = uae ? getAdoptionForQuarter(uae, quarter.key) : null;
+  const firstVal = first ? getAdoptionForQuarter(first, quarter.key) : null;
   const usVal = us ? getAdoptionForQuarter(us, quarter.key) : null;
 
   const divCard = el('article', 'divergence-card');
   divCard.append(
     el('span', 'divergence-kicker', `Who uses AI, ${quarter.label}`),
-    el('h2', 'divergence-title', 'Small digital hubs use AI most. The US has most of the tracked AI power.'),
+    el('h2', 'divergence-title', `${first?.name ?? ''} uses AI most. The US has most of the tracked AI power.`),
     el(
       'p',
       'divergence-copy',
-      `UAE (${uaeVal?.toFixed(1)}%) leads in AI use among working-age people, against the United States (${usVal?.toFixed(1)}%). The US holds ${usShare}% (${((us?.tracked_mw ?? 0) / 1000).toFixed(1)} GW) of tracked IT power.`
+      `${firstVal?.toFixed(1)}% of working-age people there use AI, Microsoft estimates, against ${usVal?.toFixed(1)}% in the United States. The US holds ${usShare}% (${((us?.tracked_mw ?? 0) / 1000).toFixed(1)} GW) of tracked IT power.`
     )
   );
   // The card makes one claim from three figures, so it needs all three.
-  if (usShare !== null && uaeVal !== null && usVal !== null) body.appendChild(divCard);
+  if (Number(usShare) > 50 && firstVal !== null && usVal !== null && first.iso3 !== 'USA') body.appendChild(divCard);
 
   // Dual Adoption vs Compute Leaderboard with inline bars
   const rankGrid = el('div', 'rank-grid');
@@ -306,7 +301,7 @@ export function renderBriefTab(
     const badge = el('span', 'badge');
     const meta = DRIVER_META[ev.powerDriver];
     badge.append(el('i', `dot ${meta.dotClass}`), el('span', undefined, meta.label));
-    tagRow.append(badge, el('span', undefined, `${ev.countryIso} · ${formatShortDate(ev.event_ts)}`));
+    tagRow.append(badge, el('span', undefined, `${ev.countryIso || 'Global'} · ${formatShortDate(ev.event_ts)}`));
 
     const title = el('h3', 'card-title');
     const safeHref = sanitizeHttpUrl(ev.sourceUrl);
@@ -330,6 +325,8 @@ export function renderCountryProfileTab(
   body: HTMLElement,
   country: CountryProfileProps,
   quarter: QuarterMeta,
+  quarters: QuarterMeta[],
+  since: string,
   assets: AssetProps[],
   events: ShiftEvent[],
   onSelectAsset: (asset: AssetProps) => void
@@ -339,7 +336,7 @@ export function renderCountryProfileTab(
   const topMeta = el('div', 'tag-row');
   topMeta.append(
     el('span', 'section-heading', `Country`),
-    el('span', 'badge', country.bottleneck || 'Tracked')
+    ...(country.bottleneck ? [el('span', 'badge', country.bottleneck)] : [])
   );
   body.append(topMeta, el('h2', 'profile-serif-title', country.name));
 
@@ -355,7 +352,7 @@ export function renderCountryProfileTab(
   );
   if (country.adoption_delta !== null) {
     const sign = country.adoption_delta >= 0 ? '+' : '';
-    numRow.appendChild(el('span', 'delta-up', `${sign}${country.adoption_delta.toFixed(1)} points in a year`));
+    numRow.appendChild(el('span', 'delta-up', `${sign}${country.adoption_delta.toFixed(1)} points${since ? ` since ${since}` : ''}`));
   }
   heroLeft.appendChild(numRow);
   heroLeft.appendChild(
@@ -367,12 +364,7 @@ export function renderCountryProfileTab(
   );
   hero.append(
     heroLeft,
-    buildAdoptionSparkline([
-      country.adoption_h1_2025,
-      country.adoption_h2_2025,
-      country.adoption_q1_2026,
-      country.adoption_q2_2026,
-    ])
+    buildAdoptionSparkline(quarters.map((q) => getAdoptionForQuarter(country, q.key)), quarters)
   );
   body.appendChild(hero);
 
@@ -403,12 +395,12 @@ export function renderCountryProfileTab(
     card.append(
       tr,
       el('h4', 'card-title', a.name),
-      el('p', 'card-desc', `${a.operator || 'Tracked operator'} · ${a.city || a.country}`)
+      el('p', 'card-desc', `${ownerName(a.operator || 'Not disclosed')} · ${a.city || a.country}`)
     );
     body.appendChild(card);
   }
 
-  const localEvents = events.filter((e) => e.countryIso === country.iso3);
+  const localEvents = events.filter((e) => (e.countries ?? [e.countryIso]).includes(country.iso3));
   if (localEvents.length > 0) {
     body.appendChild(el('h3', 'section-heading', `Recent news (${localEvents.length})`));
     for (const ev of localEvents.slice(0, 6)) {
@@ -442,7 +434,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   hero.append(el('p', 'card-desc', `${asset.city || asset.country} · Coordinates: ${asset.lat}, ${asset.lon}`));
   const href = sanitizeHttpUrl(asset.sourceUrl);
   if (href) {
-    const a = el('a', 'icon-pill', 'Source');
+    const a = el('a', 'icon-pill', asset.id.startsWith('dc-') ? 'Source' : 'Operator or agency site');
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -452,14 +444,15 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
 
   const specs = el('div', 'card');
   specs.appendChild(el('h3', 'section-heading', 'Site details'));
-  const rows: Array<[string, string]> = [
-    [asset.assetClass === 'COMPUTE_INFRA' && asset.id.startsWith('dc-') ? 'IT power' : 'Power capacity', asset.powerMw ? `${asset.powerMw} MW` : asset.id.startsWith('dc-') ? 'None yet' : 'Not a power site'],
-    ['H100 Equivalents', asset.h100e ? `${asset.h100e.toLocaleString()}` : '—'],
-    ['Capex Est.', asset.capexUsdB ? `$${asset.capexUsdB}B USD` : '—'],
-    ['Operator', asset.operator || '—'],
-  ];
-  if (asset.powerSource) rows.push(['Power Source', asset.powerSource]);
-  if (asset.cooling) rows.push(['Cooling', asset.cooling]);
+  const owner = `${ownerName(asset.operator || '—')}${asset.operatorCertainty ? `, ${asset.operatorCertainty}` : ''}`;
+  const campus = asset.id.startsWith('dc-');
+  const rows: Array<[string, string]> = campus ? [
+    ['IT power', asset.powerMw ? `${asset.powerMw} MW` : 'None yet'],
+    ['H100 equivalents', asset.h100e ? `${asset.h100e.toLocaleString()}` : '—'],
+    ['Cost, modelled by Epoch AI', asset.capexUsdB ? `$${asset.capexUsdB}B` : '—'],
+    ['Owner', owner],
+  ] : [['Operator', owner]];
+  if (asset.users) rows.push(['Users', ownerName(asset.users)]);
   if (asset.chipTypes) rows.push(['Chip Types', asset.chipTypes]);
   if (asset.energyPartners) rows.push(['Energy Partner', asset.energyPartners]);
 
@@ -470,6 +463,7 @@ export function renderAssetProfileTab(body: HTMLElement, asset: AssetProps): voi
   }
   if (asset.tickers) specs.appendChild(buildTickerChips(asset.tickers));
   if (asset.notes) specs.appendChild(el('p', 'card-desc', asset.notes));
+  if (!campus) specs.appendChild(el('p', 'card-desc', 'Chosen by hand. Power and cost are not in our sources, so they are not shown.'));
   body.appendChild(specs);
   if (asset.statusText) {
     const now = el('div', 'card');
@@ -543,7 +537,7 @@ export function renderAssetsTab(
     card.append(
       tr,
       el('h3', 'card-title', a.name),
-      el('p', 'card-desc', `${a.operator || 'Tracked'} · ${a.city || a.country}`)
+      el('p', 'card-desc', `${ownerName(a.operator || 'Not disclosed')} · ${a.city || a.country}`)
     );
     body.appendChild(card);
   }

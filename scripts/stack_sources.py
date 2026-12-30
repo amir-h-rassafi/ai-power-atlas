@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from config import USER_AGENT
-from forecasts import fingerprint
+from forecasts import estimated, fingerprint
 from net import get
 
 csv.field_size_limit(10**9)
@@ -126,7 +126,7 @@ def fetch_epoch_dc(_: object) -> object:
     timeline = pick(rows(z.read("data_center_timelines.csv")), dc="Data center", date="Date", mw="Power (MW)",
                     it="IT power (MW)", h100e="H100 equivalents", build="Construction cost (2025 USD billions)", mark="Construction status")
     return {
-        "timeline": [{**r, "mark": fingerprint(r["mark"])} for r in timeline],
+        "timeline": [{**r, "mark": fingerprint(r["mark"]), "est": estimated(r["mark"])} for r in timeline],
         "sites": pick(rows(z.read("data_centers.csv")), name="Name", country="Country", owner="Owner"),
     }
 

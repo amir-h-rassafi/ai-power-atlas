@@ -20,7 +20,7 @@ from config import (
     EPOCH_PLACE_OVERRIDES,
     US_STATES,
 )
-from forecasts import fingerprint, load, remember, save, settle
+from forecasts import estimated, fingerprint, load, remember, save, settle
 from net import get
 
 
@@ -39,6 +39,18 @@ def _clean_tag_list(val: str) -> str:
         return ""
     parts = [p.split("#")[0].strip() for p in val.split(",")]
     return ", ".join(p for p in parts if p)
+
+
+def certainty(val: str) -> str | None:
+    """How sure Epoch is of the first name in an owner or user list: None when confident or unmarked."""
+    tag = re.search(r"#(\w+)", (val or "").split(",")[0])
+    return tag[1].lower() if tag and tag[1].lower() in ("likely", "speculative") else None
+
+
+def _named(val: str) -> str:
+    """Names with Epoch's doubt kept: 'Google, Meta (speculative)'."""
+    parts = [(_clean_tag_list(p), certainty(p)) for p in (val or "").split(",")]
+    return ", ".join(n + (f" ({c})" if c else "") for n, c in parts if n)
 
 
 def _deterministic_jitter(name: str, scale: float = 0.08) -> tuple[float, float]:
@@ -97,10 +109,6 @@ def geocode_campus(name: str, country: str, address: str, cache: dict[str, dict]
     }
     cache[name] = coords
     return coords
-
-
-# Epoch words an inference differently from an observation; keep that difference on the badge.
-ESTIMATE = re.compile(r"\b(we think|we assume|assum\w+|estimat\w+|project(?:ed|ion)|expect\w*|likely|probably|on track|should be)\b", re.I)
 
 
 def plain(text: str) -> str:
@@ -192,10 +200,11 @@ def scrape_epoch(out_path: Path, cache_path: Path) -> dict[str, object]:
                         "h100e": round(h100),
                         "capexUsdB": round(capex, 2) if capex is not None else None,
                         "operator": _clean_tag_list(row.get("Owner", "")) or _clean_tag_list(row.get("Users", "")),
-                        "users": _clean_tag_list(row.get("Users", "")),
+                        "operatorCertainty": certainty(row.get("Owner", "") if _clean_tag_list(row.get("Owner", "")) else row.get("Users", "")),
+                        "users": _named(row.get("Users", "")),
                         "chipTypes": _clean_tag_list(row.get("Current chip types", "")),
                         "energyPartners": _clean_tag_list(row.get("Energy companies", "")),
-                        "stage": ("Running, estimated" if now and ESTIMATE.search(str(now["status"])) else "Running") if mw else "Not running yet",
+                        "stage": ("Running, estimated" if now and estimated(str(now["status"])) else "Running") if mw else "Not running yet",
                         "statusText": now["status"] if now else "",
                         "statusDate": now["date"] if now else "",
                         "sourceUrl": "https://epoch.ai/data/data-centers",
