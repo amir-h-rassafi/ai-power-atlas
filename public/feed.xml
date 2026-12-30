@@ -4,13 +4,61 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 04:10:03 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 13:25:03 +0000</lastBuildDate>
+    <item>
+      <title>[ENERGY_GRID · CHN] Construction of innovative Chinese nuclear project fully under way</title>
+      <link>https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way</link>
+      <guid isPermaLink="false">ev-7ad2dddcef</guid>
+      <category>Inference &amp; Systems</category>
+      <description>With the pouring of the first concrete for the nuclear island of the second Hualong One reactor at the site, all three reactors that form the initial phase of the Jiangsu… (Source: World Nuclear News | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 17:56:45 +0000</pubDate>
+    </item>
+    <item>
+      <title>[TRENDING_USE_CASES · USA] Quoting Helen Toner</title>
+      <link>https://simonwillison.net/2026/Dec/30/helen-toner/</link>
+      <guid isPermaLink="false">ev-05f2e87fce</guid>
+      <category>Essays &amp; Notes</category>
+      <description>If Google's model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 12:44:22 +0000</pubDate>
+    </item>
+    <item>
+      <title>[ENERGY_GRID · UKR] Ukraine moving ahead with deep geological repository planning</title>
+      <link>https://www.world-nuclear-news.org/articles/ukraine-moving-ahead-with-deep-geological-repository-planning</link>
+      <guid isPermaLink="false">ev-a4d53dfe2f</guid>
+      <category>Essays &amp; Notes</category>
+      <description>Ukraine, which has identified three sites as potential locations for permanently burying radioactive waste deep underground, has signed a memorandum of understanding with… (Source: World Nuclear News | Hub: Kyiv, Ukraine | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 09:11:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>[ENERGY_GRID · IDN] Indonesia gives positive preliminary assessment of floating power plant design</title>
+      <link>https://www.world-nuclear-news.org/articles/indonesia-positive-preliminary-assessment-of-floating-power-plant-design</link>
+      <guid isPermaLink="false">ev-aa37f83e26</guid>
+      <category>Inference &amp; Systems</category>
+      <description>Rosatom says a preliminary safety review carried out by Indonesia's nuclear regulator of the planned floating power plant unit with two RITM-200M small modular reactors… (Source: World Nuclear News | Hub: Jakarta, Indonesia | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 09:02:29 +0000</pubDate>
+    </item>
+    <item>
+      <title>[ENERGY_GRID · CAN] Candu exports would be worth billions for Canada, study finds</title>
+      <link>https://www.world-nuclear-news.org/articles/candu-exports-would-be-worth-billions-for-canada-study-finds</link>
+      <guid isPermaLink="false">ev-12d8c68385</guid>
+      <category>Essays &amp; Notes</category>
+      <description>Exporting a twin-unit Enhanced Candu 6 would generate CAD33.8 billion (USD23.4 billion) in GDP for Canada and support thousands of jobs during both construction and… (Source: World Nuclear News | Hub: Toronto, Canada | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 08:02:03 +0000</pubDate>
+    </item>
+    <item>
+      <title>[ENERGY_GRID · USA] Texas congressman challenges permitting process of SpaceX-linked gas plant</title>
+      <link>https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/</link>
+      <guid isPermaLink="false">ev-3a8b3791fa</guid>
+      <category>Essays &amp; Notes</category>
+      <description>Environmental groups voice concern over turbines' portable status (Source: Data Center Dynamics | Hub: Texas (ERCOT) | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 08:00:49 +0000</pubDate>
+    </item>
     <item>
       <title>[TRENDING_USE_CASES · ARE] Middle East weekly: Freelander ships first SUVs to UAE, Saudi AI startup funding hits record in 2025, Qatar Airways adds Hong Kong…</title>
       <link>https://kr-asia.com/middle-east-weekly-freelander-ships-first-suvs-to-uae-saudi-ai-startup-funding-hits-record-in-2025-qatar-airways-adds-hong-kong-flights-and-more</link>
       <guid isPermaLink="false">ev-e5d5298971</guid>
       <category>Essays &amp; Notes</category>
-      <description>A roundup of key developments across the Middle East for the week of December 20. (Source: KrASIA | Hub: Abu Dhabi, UAE | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>A roundup of key developments across the Middle East for the week of December 20. (Source: KrASIA | Hub: Abu Dhabi, UAE | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 30 Dec 2026 03:00:10 +0000</pubDate>
     </item>
     <item>
@@ -18,7 +66,7 @@
       <link>https://simonwillison.net/2026/Dec/30/jarvis/</link>
       <guid isPermaLink="false">ev-6ab88be4c3</guid>
       <category>Essays &amp; Notes</category>
-      <description>Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 30 Dec 2026 01:28:11 +0000</pubDate>
     </item>
     <item>
@@ -26,7 +74,7 @@
       <link>https://simonwillison.net/2026/Dec/30/amos-wenger/</link>
       <guid isPermaLink="false">ev-8637316a34</guid>
       <category>Essays &amp; Notes</category>
-      <description>I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 30 Dec 2026 01:19:23 +0000</pubDate>
     </item>
     <item>
@@ -34,7 +82,7 @@
       <link>https://www.therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026/</link>
       <guid isPermaLink="false">ev-6e41d30d17</guid>
       <category>Essays &amp; Notes</category>
-      <description>From Waymo and Zipline to Physical Intelligence and NEURA Robotics, 10 of the year's largest robotics funding deals each exceeded $1 billion. The post 10 robotics funding… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>From Waymo and Zipline to Physical Intelligence and NEURA Robotics, 10 of the year's largest robotics funding deals each exceeded $1 billion. The post 10 robotics funding… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 22:19:22 +0000</pubDate>
     </item>
     <item>
@@ -42,7 +90,7 @@
       <link>https://www.interconnects.ai/p/2026-interconnects-year-in-review</link>
       <guid isPermaLink="false">ev-cf3ac61842</guid>
       <category>Essays &amp; Notes</category>
-      <description>Four years writing every week about AI. (Source: Interconnects | Hub: Seattle, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Four years writing every week about AI. (Source: Interconnects | Hub: Seattle, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 21:40:05 +0000</pubDate>
     </item>
     <item>
@@ -50,23 +98,15 @@
       <link>https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/</link>
       <guid isPermaLink="false">ev-c85e0fadca</guid>
       <category>Multimodal &amp; Vision</category>
-      <description>From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 20:24:35 +0000</pubDate>
-    </item>
-    <item>
-      <title>[ENERGY_GRID · CHN] Construction of innovative Chinese nuclear project fully under way</title>
-      <link>https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way</link>
-      <guid isPermaLink="false">ev-7ad2dddcef</guid>
-      <category>Inference &amp; Systems</category>
-      <description>With the pouring of the first concrete for the nuclear island of the second Hualong One reactor at the site, all three reactors that form the initial phase of the Jiangsu… (Source: World Nuclear News | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Tue, 29 Dec 2026 17:56:45 +0000</pubDate>
     </item>
     <item>
       <title>[MODEL_RESEARCH · USA] 60 of our biggest announcements in 2026</title>
       <link>https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/</link>
       <guid isPermaLink="false">ev-aa712122c3</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
     </item>
     <item>
@@ -74,7 +114,7 @@
       <link>https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/</link>
       <guid isPermaLink="false">ev-ba3e490dc1</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>Curved arc highlighting Frontier &amp; creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue. (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Curved arc highlighting Frontier &amp; creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue. (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
     </item>
     <item>
@@ -82,7 +122,7 @@
       <link>https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/</link>
       <guid isPermaLink="false">ev-9c07751ec2</guid>
       <category>LLM Knowledge</category>
-      <description>A new technical paper titled “VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality” was published by researchers at Seoul National… (Source: Semiconductor Engineering | Hub: Seoul / Yongin | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>A new technical paper titled “VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality” was published by researchers at Seoul National… (Source: Semiconductor Engineering | Hub: Seoul / Yongin | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Mon, 28 Dec 2026 21:46:35 +0000</pubDate>
     </item>
     <item>
@@ -90,7 +130,7 @@
       <link>https://www.therobotreport.com/10-most-popular-robotics-stories-of-2026/</link>
       <guid isPermaLink="false">ev-6cc9bb2385</guid>
       <category>Robotics</category>
-      <description>From major acquisitions to advances in humanoids, here are the 10 most-read stories on The Robot Report in 2026. The post 10 most popular robotics stories of 2026 appeared… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>From major acquisitions to advances in humanoids, here are the 10 most-read stories on The Robot Report in 2026. The post 10 most popular robotics stories of 2026 appeared… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Mon, 28 Dec 2026 20:03:10 +0000</pubDate>
     </item>
     <item>
@@ -98,7 +138,7 @@
       <link>https://www.therobotreport.com/robotics-summit-2027-opens-call-for-speakers/</link>
       <guid isPermaLink="false">ev-184d8ac01d</guid>
       <category>Essays &amp; Notes</category>
-      <description>The Robotics Summit &amp; Expo returns to Boston June 2-3, 2027 with deepened coverage, an expanded expo floor, and more. The post Robotics Summit 2027 call for speakers ends… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>The Robotics Summit &amp; Expo returns to Boston June 2-3, 2027 with deepened coverage, an expanded expo floor, and more. The post Robotics Summit 2027 call for speakers ends… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Mon, 28 Dec 2026 17:04:21 +0000</pubDate>
     </item>
     <item>
@@ -106,7 +146,7 @@
       <link>https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/</link>
       <guid isPermaLink="false">ev-7fe856b1bc</guid>
       <category>Essays &amp; Notes</category>
-      <description>Animation with varying color backgrounds and "2027". Instead of the 0 there are different products, one at a time, and a Google search bar over each product (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Animation with varying color backgrounds and "2027". Instead of the 0 there are different products, one at a time, and a Google search bar over each product (Source: Google AI Blog | Hub: Mountain View, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Mon, 28 Dec 2026 16:00:00 +0000</pubDate>
     </item>
     <item>
@@ -114,7 +154,7 @@
       <link>https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=feeds</link>
       <guid isPermaLink="false">ev-2a711a5836</guid>
       <category>Inference &amp; Systems</category>
-      <description>As economy slows, traditional businesses from toys to textiles are loading up on debt to chase the computing boom, risking wasted capital and unused hardware capacity. (Source: Rest of World | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>As economy slows, traditional businesses from toys to textiles are loading up on debt to chase the computing boom, risking wasted capital and unused hardware capacity. (Source: Rest of World | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Mon, 28 Dec 2026 11:00:06 +0000</pubDate>
     </item>
     <item>
@@ -122,7 +162,7 @@
       <link>https://simonwillison.net/2026/Dec/27/git-repos-static/</link>
       <guid isPermaLink="false">ev-800611a46d</guid>
       <category>Essays &amp; Notes</category>
-      <description>Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Sun, 27 Dec 2026 12:25:25 +0000</pubDate>
     </item>
     <item>
@@ -130,7 +170,7 @@
       <link>https://simonwillison.net/2026/Dec/27/endings-and-beginnings/</link>
       <guid isPermaLink="false">ev-05a4a3836a</guid>
       <category>Essays &amp; Notes</category>
-      <description>Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Sun, 27 Dec 2026 11:54:04 +0000</pubDate>
     </item>
     <item>
@@ -138,7 +178,7 @@
       <link>https://simonwillison.net/2026/Dec/27/hn-51072289/</link>
       <guid isPermaLink="false">ev-97e87e4d2a</guid>
       <category>Agent Harnesses</category>
-      <description>My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Sun, 27 Dec 2026 10:05:56 +0000</pubDate>
     </item>
     <item>
@@ -146,7 +186,7 @@
       <link>https://simonwillison.net/2026/Dec/26/sholto-douglas/</link>
       <guid isPermaLink="false">ev-c020cbb9b7</guid>
       <category>Essays &amp; Notes</category>
-      <description>5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Sat, 26 Dec 2026 05:10:47 +0000</pubDate>
     </item>
     <item>
@@ -154,7 +194,7 @@
       <link>https://spectrum.ieee.org/video-friday-christmas-robot-2026</link>
       <guid isPermaLink="false">ev-30e4565725</guid>
       <category>Robotics</category>
-      <description>Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Fri, 25 Dec 2026 17:00:02 +0000</pubDate>
     </item>
     <item>
@@ -162,7 +202,7 @@
       <link>https://simonwillison.net/2026/Dec/25/pelican-brass-band/</link>
       <guid isPermaLink="false">ev-ee56aca7b2</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Fri, 25 Dec 2026 15:45:33 +0000</pubDate>
     </item>
     <item>
@@ -170,7 +210,7 @@
       <link>https://simonwillison.net/2026/Dec/25/building-datasette-plugins/</link>
       <guid isPermaLink="false">ev-da99260f4d</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Fri, 25 Dec 2026 11:31:54 +0000</pubDate>
     </item>
     <item>
@@ -178,7 +218,7 @@
       <link>https://simonwillison.net/2026/Dec/25/datasette-sparklines/</link>
       <guid isPermaLink="false">ev-bd8aab833c</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Fri, 25 Dec 2026 08:57:27 +0000</pubDate>
     </item>
     <item>
@@ -186,7 +226,7 @@
       <link>https://simonwillison.net/2026/Dec/24/dbshare-town/</link>
       <guid isPermaLink="false">ev-f02bed76bb</guid>
       <category>Essays &amp; Notes</category>
-      <description>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 22:58:15 +0000</pubDate>
     </item>
     <item>
@@ -194,7 +234,7 @@
       <link>https://www.utilitydive.com/news/doe-draft-rules-for-foreign-grid-parts-avoid-blanket-restrictions-lack-det/886777/</link>
       <guid isPermaLink="false">ev-8e6bb8af89</guid>
       <category>Inference &amp; Systems</category>
-      <description>One attorney called the proposal “half-baked.” The National Electrical Manufacturers Association said “it’s clear the details will really matter” in the final rule. The… (Source: Utility Dive | Hub: US Grid &amp; Utilities | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>One attorney called the proposal “half-baked.” The National Electrical Manufacturers Association said “it’s clear the details will really matter” in the final rule. The… (Source: Utility Dive | Hub: US Grid &amp; Utilities | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 14:52:44 +0000</pubDate>
     </item>
     <item>
@@ -202,7 +242,7 @@
       <link>https://spectrum.ieee.org/wheeled-humanoid-robot</link>
       <guid isPermaLink="false">ev-8699658ad4</guid>
       <category>Robotics</category>
-      <description>The promise of fully humanoid robots is that by replicating the human form, they will rapidly be able to integrate into all sorts of jobs that humans do now. So far, this… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>The promise of fully humanoid robots is that by replicating the human form, they will rapidly be able to integrate into all sorts of jobs that humans do now. So far, this… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 14:00:03 +0000</pubDate>
     </item>
     <item>
@@ -210,7 +250,7 @@
       <link>https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/</link>
       <guid isPermaLink="false">ev-c754e4bdf5</guid>
       <category>Inference &amp; Systems</category>
-      <description>Firm has been linked to illegal supply of Nvidia GPUs to China (Source: Data Center Dynamics | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Firm has been linked to illegal supply of Nvidia GPUs to China (Source: Data Center Dynamics | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 10:51:00 +0000</pubDate>
     </item>
     <item>
@@ -218,7 +258,7 @@
       <link>https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/</link>
       <guid isPermaLink="false">ev-54e4a238e0</guid>
       <category>LLM Knowledge</category>
-      <description>Japanese memory chip firm sets out to protect satellites from irradiation, a barely-understood problem no one wants to talk about (Source: Data Center Dynamics | Hub: Tokyo / Chitose | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Japanese memory chip firm sets out to protect satellites from irradiation, a barely-understood problem no one wants to talk about (Source: Data Center Dynamics | Hub: Tokyo / Chitose | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 10:47:00 +0000</pubDate>
     </item>
     <item>
@@ -226,23 +266,15 @@
       <link>https://www.datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand/</link>
       <guid isPermaLink="false">ev-8b80aab346</guid>
       <category>Inference &amp; Systems</category>
-      <description>139 percent higher than the 6.8GW deficit that it recorded in its previous auction in July (Source: Data Center Dynamics | Hub: US East / PJM | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>139 percent higher than the 6.8GW deficit that it recorded in its previous auction in July (Source: Data Center Dynamics | Hub: US East / PJM | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Thu, 24 Dec 2026 09:23:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>[TRENDING_USE_CASES · USA] Datasette Edit (Datasette Advent Day 23)</title>
-      <link>https://simonwillison.net/2026/Dec/23/datasette-edit/</link>
-      <guid isPermaLink="false">ev-0b7551ed4b</guid>
-      <category>Essays &amp; Notes</category>
-      <description>Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite… (Source: Simon Willison | Hub: Half Moon Bay, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 23:55:15 +0000</pubDate>
     </item>
     <item>
       <title>[TRENDING_USE_CASES · USA] Finding tiny lung tumors is just the beginning for Intuitive’s Ion robot</title>
       <link>https://www.therobotreport.com/finding-tiny-lung-tumors-just-the-beginning-for-intuitives-ion-robot/</link>
       <guid isPermaLink="false">ev-c05da9b255</guid>
       <category>Robotics</category>
-      <description>Ion uses fiber-optic shape-sensing technology to navigate the lung’s intricate airways, helping physicians biopsy and pinpoint tiny tumors. The post Finding tiny lung tumors… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Ion uses fiber-optic shape-sensing technology to navigate the lung’s intricate airways, helping physicians biopsy and pinpoint tiny tumors. The post Finding tiny lung tumors… (Source: The Robot Report | Hub: Boston, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 20:26:49 +0000</pubDate>
     </item>
     <item>
@@ -250,7 +282,7 @@
       <link>https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/</link>
       <guid isPermaLink="false">ev-9ee8902f62</guid>
       <category>Inference &amp; Systems</category>
-      <description>It’s a key “speed to power” lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive. (Source: Utility Dive | Hub: US Grid &amp; Utilities | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>It’s a key “speed to power” lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive. (Source: Utility Dive | Hub: US Grid &amp; Utilities | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 16:01:45 +0000</pubDate>
     </item>
     <item>
@@ -258,7 +290,7 @@
       <link>https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/</link>
       <guid isPermaLink="false">ev-5f110d9f5e</guid>
       <category>Inference &amp; Systems</category>
-      <description>The announcement follows Texas regulators’ approval earlier this month of a net metering arrangement allowing Vistra to supply Amazon with 1.2 GW of power from its 2.4-GW… (Source: Utility Dive | Hub: Texas (ERCOT) | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>The announcement follows Texas regulators’ approval earlier this month of a net metering arrangement allowing Vistra to supply Amazon with 1.2 GW of power from its 2.4-GW… (Source: Utility Dive | Hub: Texas (ERCOT) | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:34:13 +0000</pubDate>
     </item>
     <item>
@@ -266,7 +298,7 @@
       <link>https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/</link>
       <guid isPermaLink="false">ev-4d731a5699</guid>
       <category>Major Releases &amp; Labs</category>
-      <description>Platform built using technology provided by Google Cloud (Source: Data Center Dynamics | Hub: Berlin, Germany | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>Platform built using technology provided by Google Cloud (Source: Data Center Dynamics | Hub: Berlin, Germany | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:16:40 +0000</pubDate>
     </item>
     <item>
@@ -274,7 +306,7 @@
       <link>https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/</link>
       <guid isPermaLink="false">ev-dc54b92ccf</guid>
       <category>Inference &amp; Systems</category>
-      <description>CEO says AI complex as big as a third of Manhattan may open in Q1 2027 (Source: Data Center Dynamics | Hub: Riyadh, Saudi Arabia | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>CEO says AI complex as big as a third of Manhattan may open in Q1 2027 (Source: Data Center Dynamics | Hub: Riyadh, Saudi Arabia | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:06:54 +0000</pubDate>
     </item>
     <item>
@@ -282,7 +314,7 @@
       <link>https://spectrum.ieee.org/top-robots-stories-2026</link>
       <guid isPermaLink="false">ev-0f88c66a8b</guid>
       <category>Essays &amp; Notes</category>
-      <description>For better or worse (pretty sure it’s better, actually), 2026 was a somewhat less absolutely bonkers year for robotics compared to recent years. Don’t get me wrong—there’s… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>For better or worse (pretty sure it’s better, actually), 2026 was a somewhat less absolutely bonkers year for robotics compared to recent years. Don’t get me wrong—there’s… (Source: IEEE Spectrum Robotics | Hub: New York, US | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:00:02 +0000</pubDate>
     </item>
     <item>
@@ -290,40 +322,8 @@
       <link>https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/</link>
       <guid isPermaLink="false">ev-6fae35f2c2</guid>
       <category>Inference &amp; Systems</category>
-      <description>The grid operator had signaled that it expected to miss its targets, but the size of the gap was a surprise to some. Total supply cleared was about 7 GW lower than the… (Source: Utility Dive | Hub: US East / PJM | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
+      <description>The grid operator had signaled that it expected to miss its targets, but the size of the gap was a surprise to some. Total supply cleared was about 7 GW lower than the… (Source: Utility Dive | Hub: US East / PJM | Logged PIT: 2026-12-30T13:25:01.482649+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 12:50:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>[STRATEGIC_POLICY · AUS] Sovereign Green plots potential 1.2GW data center in Western Australia</title>
-      <link>https://www.datacenterdynamics.com/en/news/sovereign-green-plots-potential-12gw-data-center-in-western-australia/</link>
-      <guid isPermaLink="false">ev-f8eddcbedc</guid>
-      <category>Inference &amp; Systems</category>
-      <description>First phase of the project will have a capacity of 135MW (Source: Data Center Dynamics | Hub: Sydney, Australia | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 12:22:49 +0000</pubDate>
-    </item>
-    <item>
-      <title>[ENERGY_GRID · CHN] Work on first Hualong One 2.0 demonstration unit progresses</title>
-      <link>https://www.world-nuclear-news.org/articles/work-on-first-hualong-one-20-demonstration-unit-progresses</link>
-      <guid isPermaLink="false">ev-caeb3af820</guid>
-      <category>Inference &amp; Systems</category>
-      <description>Excavation work for the nuclear island of unit 3 at the Jinqimen nuclear power plant - the first Hualong One 2.0 demonstration project - has begun, China National Nuclear… (Source: World Nuclear News | Hub: Beijing / Hangzhou | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 11:46:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>[ENERGY_GRID · USA] BWXT to 'nearly quadruple' TRISO capacity at Virginia plant</title>
-      <link>https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant</link>
-      <guid isPermaLink="false">ev-46a0b912bd</guid>
-      <category>Essays &amp; Notes</category>
-      <description>BWX Technologies said it is investing in expanding its TRISO fuel manufacturing capabilities in Lynchburg, Virginia, to support growing customer demand. (Source: World Nuclear News | Hub: US East / PJM | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 11:31:33 +0000</pubDate>
-    </item>
-    <item>
-      <title>[TRENDING_USE_CASES · BRA] How grassroots workers are taking back AI power</title>
-      <link>https://restofworld.org/2026/workers-cooperatives-ai-alternatives/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=feeds</link>
-      <guid isPermaLink="false">ev-24ef680869</guid>
-      <category>Inference &amp; Systems</category>
-      <description>Workers from Brazil to Kenya are building ethical, cooperatively owned AI infrastructure to challenge Big Tech dominance, one local model at a time. (Source: Rest of World | Hub: São Paulo, Brazil | Logged PIT: 2026-12-30T04:10:02.349162+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 11:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
