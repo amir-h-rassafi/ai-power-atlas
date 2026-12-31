@@ -4,7 +4,23 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 23:06:13 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 04:20:49 +0000</lastBuildDate>
+    <item>
+      <title>[COMPUTE_INFRA · CHN] China’s tech giants are turning Ulanqab into an AI computing hub</title>
+      <link>https://kr-asia.com/chinas-tech-giants-are-turning-ulanqab-into-an-ai-computing-hub</link>
+      <guid isPermaLink="false">ev-59bb0bc486</guid>
+      <category>Inference &amp; Systems</category>
+      <description>ByteDance and Alibaba are among the companies driving demand for ever larger data centers in the Inner Mongolian city. (Source: KrASIA | Hub: Beijing / Hangzhou | First seen: 2026-12-31T04:20:47.800813+00:00)</description>
+      <pubDate>Thu, 31 Dec 2026 02:00:14 +0000</pubDate>
+    </item>
+    <item>
+      <title>[STRATEGIC_POLICY · CHN] Chinese chip players seek Japan expansion despite risks on both sides</title>
+      <link>https://kr-asia.com/chinese-chip-players-seek-japan-expansion-despite-risks-on-both-sides</link>
+      <guid isPermaLink="false">ev-533a388810</guid>
+      <category>Evals &amp; Safety</category>
+      <description>Companies are navigating Beijing's export controls and a wary Japanese market. (Source: KrASIA | Hub: Beijing / Hangzhou | First seen: 2026-12-31T04:20:47.800813+00:00)</description>
+      <pubDate>Thu, 31 Dec 2026 00:30:53 +0000</pubDate>
+    </item>
     <item>
       <title>[TRENDING_USE_CASES · Global] Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI</title>
       <link>https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/</link>
@@ -308,22 +324,6 @@
       <category>Inference &amp; Systems</category>
       <description>Remote sites, compressed schedules, and ever-larger prefab assemblies are testing how contractors plan, coordinate, and track the work (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 15:30:47 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · SAU] Humain signs deals for AI data center power infrastructure</title>
-      <link>https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/</link>
-      <guid isPermaLink="false">ev-dc54b92ccf</guid>
-      <category>Inference &amp; Systems</category>
-      <description>CEO says AI complex as big as a third of Manhattan may open in Q1 2027 (Source: Data Center Dynamics | Hub: Riyadh, Saudi Arabia | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 15:06:54 +0000</pubDate>
-    </item>
-    <item>
-      <title>[TRENDING_USE_CASES · Global] The Top 5 Robotics Stories of 2026</title>
-      <link>https://spectrum.ieee.org/top-robots-stories-2026</link>
-      <guid isPermaLink="false">ev-0f88c66a8b</guid>
-      <category>Essays &amp; Notes</category>
-      <description>For better or worse (pretty sure it’s better, actually), 2026 was a somewhat less absolutely bonkers year for robotics compared to recent years. Don’t get me wrong—there’s… (Source: IEEE Spectrum Robotics | Hub: Global | First seen: 2026-12-28T21:49:23.420606+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 15:00:02 +0000</pubDate>
     </item>
   </channel>
 </rss>
