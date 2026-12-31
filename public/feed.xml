@@ -4,7 +4,23 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 13:40:36 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:57:20 +0000</lastBuildDate>
+    <item>
+      <title>[TRENDING_USE_CASES · Global] Is your organization ready for robots?</title>
+      <link>https://www.therobotreport.com/is-your-organization-ready-for-robots/</link>
+      <guid isPermaLink="false">ev-33a8040afc</guid>
+      <category>Robotics</category>
+      <description>John Healy from Intel joins us this week to highlight the results from Intel's recent Robotics Readiness Gap report. The post Is your organization ready for robots? appeared… (Source: The Robot Report | Hub: Global | First seen: 2026-12-31T22:57:18.921226+00:00)</description>
+      <pubDate>Thu, 31 Dec 2026 21:14:21 +0000</pubDate>
+    </item>
+    <item>
+      <title>[COMPUTE_INFRA · Global] Xcel Energy enters into 20-year, 4.4GW hyperscale data center energy deal</title>
+      <link>https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/</link>
+      <guid isPermaLink="false">ev-5545c4d762</guid>
+      <category>Inference &amp; Systems</category>
+      <description>Requires $8bn in additional capital spending (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-31T22:57:18.921226+00:00)</description>
+      <pubDate>Thu, 31 Dec 2026 17:03:00 +0000</pubDate>
+    </item>
     <item>
       <title>[STRATEGIC_POLICY · CHN] Chip Industry Two Weeks In Review</title>
       <link>https://semiengineering.com/chip-industry-two-weeks-in-review/</link>
@@ -84,6 +100,14 @@
       <category>Self-Improvement &amp; RL</category>
       <description>In Lee’s view, productivity gains count for little unless management rethinks how work is organized and rewarded. (Source: KrASIA | Hub: Global | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
       <pubDate>Wed, 30 Dec 2026 01:00:50 +0000</pubDate>
+    </item>
+    <item>
+      <title>[TRENDING_USE_CASES · Global] Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data</title>
+      <link>https://huggingface.co/blog/agentic-resource-discovery</link>
+      <guid isPermaLink="false">ev-51f1285079</guid>
+      <category>Agent Harnesses</category>
+      <description> (Source: Hugging Face | Hub: Global | First seen: 2026-12-31T22:57:18.921226+00:00)</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>[TRENDING_USE_CASES · Global] 10 robotics funding deals worth more than $1B in 2026</title>
@@ -300,30 +324,6 @@
       <category>Robotics</category>
       <description>Ion uses fiber-optic shape-sensing technology to navigate the lung’s intricate airways, helping physicians biopsy and pinpoint tiny tumors. The post Finding tiny lung tumors… (Source: The Robot Report | Hub: Global | First seen: 2026-12-28T21:49:23.420606+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 20:26:49 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · Global] The 100-hour threshold</title>
-      <link>https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/</link>
-      <guid isPermaLink="false">ev-d926c92e54</guid>
-      <category>Inference &amp; Systems</category>
-      <description>With data centers pushing grids to their limits, a 100-hour battery could hold the solution (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 16:42:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>[ENERGY_GRID · USA] PPL, Camus Energy partner on flexible interconnection for data centers</title>
-      <link>https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/</link>
-      <guid isPermaLink="false">ev-9ee8902f62</guid>
-      <category>Inference &amp; Systems</category>
-      <description>It’s a key “speed to power” lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive. (Source: Utility Dive | Hub: US Grid &amp; Utilities | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 16:01:45 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · Global] Data center contractors aren’t short on work, they’re short on visibility</title>
-      <link>https://www.datacenterdynamics.com/en/opinions/data-center-contractors-arent-short-on-work-theyre-short-on-visibility/</link>
-      <guid isPermaLink="false">ev-02ff7c947c</guid>
-      <category>Inference &amp; Systems</category>
-      <description>Remote sites, compressed schedules, and ever-larger prefab assemblies are testing how contractors plan, coordinate, and track the work (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 15:30:47 +0000</pubDate>
     </item>
   </channel>
 </rss>
