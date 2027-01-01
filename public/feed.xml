@@ -4,7 +4,7 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 14:11:06 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:59:52 +0000</lastBuildDate>
     <item>
       <title>[TRENDING_USE_CASES · Global] Is your organization ready for robots?</title>
       <link>https://www.therobotreport.com/is-your-organization-ready-for-robots/</link>
@@ -44,6 +44,14 @@
       <category>Evals &amp; Safety</category>
       <description>Companies are navigating Beijing's export controls and a wary Japanese market. (Source: KrASIA | Hub: Beijing / Hangzhou | First seen: 2026-12-31T04:20:47.800813+00:00)</description>
       <pubDate>Thu, 31 Dec 2026 00:30:53 +0000</pubDate>
+    </item>
+    <item>
+      <title>[TRENDING_USE_CASES · Global] Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data</title>
+      <link>https://huggingface.co/blog/agentic-resource-discovery</link>
+      <guid isPermaLink="false">ev-51f1285079</guid>
+      <category>Agent Harnesses</category>
+      <description> (Source: Hugging Face | Hub: Global | First seen: 2026-12-31T22:57:18.921226+00:00)</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>[TRENDING_USE_CASES · Global] Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI</title>
@@ -100,14 +108,6 @@
       <category>Self-Improvement &amp; RL</category>
       <description>In Lee’s view, productivity gains count for little unless management rethinks how work is organized and rewarded. (Source: KrASIA | Hub: Global | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
       <pubDate>Wed, 30 Dec 2026 01:00:50 +0000</pubDate>
-    </item>
-    <item>
-      <title>[TRENDING_USE_CASES · Global] Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data</title>
-      <link>https://huggingface.co/blog/agentic-resource-discovery</link>
-      <guid isPermaLink="false">ev-51f1285079</guid>
-      <category>Agent Harnesses</category>
-      <description> (Source: Hugging Face | Hub: Global | First seen: 2026-12-31T22:57:18.921226+00:00)</description>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>[TRENDING_USE_CASES · Global] 10 robotics funding deals worth more than $1B in 2026</title>
