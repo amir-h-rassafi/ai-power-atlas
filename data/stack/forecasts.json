@@ -319,9 +319,17 @@
 988.0,
 "04af63c4e0"
 ],
+"OpenAI Stargate Milam|2027-12-31": [
+154.0,
+"c61b489947"
+],
+"OpenAI Stargate Milam|2028-06-30": [
+308.0,
+"28b32b7443"
+],
 "OpenAI Stargate Milam|2028-12-31": [
-857.0,
-"d29ff875b5"
+753.0,
+"5717a0ce22"
 ],
 "OpenAI Stargate New Mexico|2028-12-31": [
 1750.0,
@@ -367,13 +375,37 @@
 1400.0,
 "e9dfa53530"
 ],
-"OpenAI Stargate UAE|2028-01-01": [
+"OpenAI Stargate UAE|2027-03-08": [
+200.0,
+"caf3d6edbb"
+],
+"OpenAI Stargate UAE|2028-12-31": [
 1000.0,
-"e2a4c1defe"
+"d4263b9cb3"
 ],
 "OpenAI Stargate Wisconsin|2028-12-31": [
 902.0,
 "1c598786a5"
+],
+"PORTS-Pike Technology Campus|2028-12-31": [
+642.0,
+"aa5bdff552"
+],
+"PORTS-Pike Technology Campus|2029-12-31": [
+2360.0,
+"2144c31d4a"
+],
+"PORTS-Pike Technology Campus|2030-12-31": [
+4248.0,
+"5162dbf3d3"
+],
+"PORTS-Pike Technology Campus|2031-12-31": [
+6136.0,
+"3b46634e9a"
+],
+"PORTS-Pike Technology Campus|2032-12-31": [
+8024.0,
+"127d51af0c"
 ],
 "QTS Cedar Rapids|2026-12-31": [
 448.0,
@@ -417,7 +449,7 @@
 ],
 "VNET Bayin Ulanqab|2027-09-01": [
 700.0,
-"bcfa0671b0"
+"a5d4718d0f"
 ],
 "Vantage TX1|2027-08-31": [
 128.0,
