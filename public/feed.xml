@@ -4,7 +4,7 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 22:57:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 04:38:38 +0000</lastBuildDate>
     <item>
       <title>[TRENDING_USE_CASES · Global] Is your organization ready for robots?</title>
       <link>https://www.therobotreport.com/is-your-organization-ready-for-robots/</link>
@@ -156,14 +156,6 @@
       <category>Robotics</category>
       <description>A newly opened flagship store will serve as a testbed for automating drink preparation and customer service. (Source: KrASIA | Hub: Global | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
       <pubDate>Tue, 29 Dec 2026 10:05:53 +0000</pubDate>
-    </item>
-    <item>
-      <title>[TRENDING_USE_CASES · Global] Kuka and Heyi unveil mobile robotic workstation for finishing metal castings</title>
-      <link>https://kr-asia.com/kuka-and-heyi-unveil-mobile-robotic-workstation-for-finishing-metal-castings</link>
-      <guid isPermaLink="false">ev-8e3b028836</guid>
-      <category>Robotics</category>
-      <description>The system scans castings and generates toolpaths, eliminating the need to manually program robots for each new part. (Source: KrASIA | Hub: Global | First seen: 2026-12-30T11:46:31.408630+00:00)</description>
-      <pubDate>Tue, 29 Dec 2026 10:00:00 +0000</pubDate>
     </item>
     <item>
       <title>[COMPUTE_INFRA · Global] Cybastion inks MoU with Endeavor Energy on power and data center projects in Africa</title>
@@ -324,6 +316,14 @@
       <category>Robotics</category>
       <description>Ion uses fiber-optic shape-sensing technology to navigate the lung’s intricate airways, helping physicians biopsy and pinpoint tiny tumors. The post Finding tiny lung tumors… (Source: The Robot Report | Hub: Global | First seen: 2026-12-28T21:49:23.420606+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 20:26:49 +0000</pubDate>
+    </item>
+    <item>
+      <title>[COMPUTE_INFRA · Global] The 100-hour threshold</title>
+      <link>https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/</link>
+      <guid isPermaLink="false">ev-d926c92e54</guid>
+      <category>Inference &amp; Systems</category>
+      <description>With data centers pushing grids to their limits, a 100-hour battery could hold the solution (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
+      <pubDate>Wed, 23 Dec 2026 16:42:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
