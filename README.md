@@ -59,7 +59,14 @@ See [`scripts/README.md`](scripts/README.md) to run live scrapers locally (`--of
 | [`.github/workflows/`](.github/workflows/) | [6-hour news, daily stack, weekly baseline syncs, and GitHub Pages deploy](.github/workflows/README.md) |
 | [`data/`](data/) | [Last-good caches, `curated.json`, `forecasts.json`, and daily PIT snapshots](data/README.md) |
 | [`public/`](public/) | Published datasets (`stack.json`, `atlas.json`, GeoJSONs), [`feed.xml`](public/feed.xml), and [`llms.txt`](public/llms.txt) |
-| [`src/`](src/) | TypeScript UI, engraved world map engine (`src/map.ts`), and shared design kit |
-| [`tests/`](tests/) | Automated pipeline, forecast-clock, math, and kit tests (`python3 -m unittest discover tests`) |
+| [`src/`](src/) | TypeScript UI, engraved world map engine (`src/map.ts`), analytics (`src/analytics.ts`), and shared design kit |
+| [`tests/`](tests/) | [Automated pipeline, forecast-clock, math, guard, and kit tests (`67` tests)](tests/README.md) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Pull request workflow, source additions, and primary-source curation rules |
+| [`CHANGELOG.md`](CHANGELOG.md) | Milestone history for continuous GitHub Pages releases |
 | [`DESIGN.md`](DESIGN.md) | Visual tokens, engraved map conventions, and WCAG 2.2 AA quality bar |
 | [`AGENTS.md`](AGENTS.md) | Metric definitions, source blind spots, and pre-release claim checks |
+
+## License
+
+- **Code:** [MIT License](LICENSE).
+- **Aggregated Data:** Each upstream dataset in `public/data/` and `data/` retains its original license and attribution terms (see [Data Sources & Licensing Attribution](docs/ARCHITECTURE.md#data-sources--licensing-attribution)).

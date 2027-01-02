@@ -1,6 +1,6 @@
 # Data Layout
 
-Working state, last-good caches, curated facts, forecast ledger, and immutable daily snapshots read by `scripts/`. Published site outputs live in [`../public/`](../public/).
+Working state, last-good caches, curated facts, forecast ledger, and immutable daily snapshots read by `scripts/`. Together `cache/` (Microsoft AI Diffusion) and `stack/cache/` (the 22 `SOURCES` in `scripts/stack_sources.py`) hold the 23 structured open sources backing `public/data/stack.json`. Published site outputs live in [`../public/`](../public/); see [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) for schema stability (`schema: 1`) and per-source redistribution licensing.
 
 | Path | What it holds | Updated by |
 | :--- | :--- | :--- |

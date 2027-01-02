@@ -8,6 +8,8 @@ It is completely separate from [`frontier-rss-reader`](https://github.com/amir-h
 
 There is no backend database and no external hosting secrets. GitHub Actions fetches data on a schedule and commits daily snapshots to `main`; every commit to `main` or finished data job builds `dist/` and deploys it to GitHub Pages (`https://amir-h-rassafi.github.io/ai-power-atlas/`) as the single source of truth.
 
+In total, **23 structured open sources** appear in `public/data/stack.json` and `#how`: **22** fetched directly by `scripts/build_stack.py` (`SOURCES` in `scripts/stack_sources.py`) plus **1** (`microsoft`, Microsoft AI Economy Institute AI Diffusion) fetched by `scripts/run_pipeline.py` and merged into the stack bundle. Separately, `scripts/run_pipeline.py` ingests **19 curated RSS/Atom feeds**, the **US Federal Register API**, and **Natural Earth 110m** country polygons, while `data/stack/curated.json` holds hand-reviewed facts with no open feed.
+
 ```mermaid
 flowchart LR
     subgraph Sources
@@ -57,15 +59,16 @@ flowchart LR
 | `src/`, `*.html` | The site; shared design kit in `src/kit.css` and `src/kit.ts` | people |
 | `tests/` | Pipeline checks, run before each data commit and each deploy | people |
 
-### When a source breaks
+### When a source breaks & Exact Guard Thresholds
 
-- **Down, or its format changed:** that source falls back to its last good copy and the run logs a warning. The others still update.
-- **Short outage:** downloads are tried three times. If a weekly baseline still fails, the next 6-hourly run fetches it again instead of waiting a week.
-- **Suspicious data:** a table that loses more than 20% of its rows is refused and the last good copy is kept. The stack build publishes nothing if a watched figure (`watched` in `scripts/build_stack.py`) leaves its believable range. After checking a genuine change, run the workflow with `force`.
-- **Old data:** a copy older than 14 days gives a warning on the run. It never stops the site.
+- **Down, or its format changed:** that source falls back to its last good copy (`data/cache/`, `data/stack/cache/`) and the run logs a warning. The others still update.
+- **Short outage (`scripts/net.py`):** downloads try up to 3 times (`PAUSES = (3, 15)` seconds) on `5xx` errors or `OSError` when `timeout <= 120s`. `4xx` responses (except rate-limited paced calls via `get_paced`) and very large downloads (`timeout > 120s`, such as CAIDA PeeringDB at `600s`) do not retry. If a weekly baseline fails, the next 6-hourly daily run retries it instead of waiting a week.
+- **Row-loss / shrinkage guards:** `shrunk(..., keep=0.8)` rejects any table losing more than **20%** of its rows compared to the cached copy; Epoch campus runs refuse counts below `max(50, int(0.8 * previous))`.
+- **Plausibility bounds (`watched` in `scripts/build_stack.py`):** publishes nothing if an unsigned layer headline moves outside `0.8×–1.6×`, US/China regional shares move more than `±15` percentage points (`SHARE_POINTS = 15`), lab revenues move outside `0.5×–4×`, or developer installs move outside `0.3×–4×` in one build. After verifying a genuine jump, run `scrape-stack.yml` with `force: true`.
+- **Staleness warnings:** `concerns()` warns without failing the build when any source's last good copy is older than `14` days (`MAX_AGE_DAYS = 14`).
 - **New campus in an unknown town:** it is drawn at the middle of its state or country, with that `precision`, and the run asks for an entry in `EPOCH_PLACE_OVERRIDES`.
-- **A new quarter of AI use:** it is found and shown without a code change. An older survey never replaces a newer one.
-- **Most news feeds fail:** the stories already published stay.
+- **A new quarter of AI use:** it is found and shown without a code change (`scripts/periods.py`). An older survey never replaces a newer one.
+- **Most news feeds fail:** if fewer than `10` events (`MIN_EVENTS = 10`) return, previously published stories stay.
 - **A test fails:** nothing is committed or deployed, and GitHub marks the run as failed.
 
 ### Adding a source
@@ -89,22 +92,43 @@ Each day has one snapshot, `data/history/YYYY-MM-DD.json`. Later runs on the sam
 | :--- | :--- | :--- | :--- |
 | `.github/workflows/scrape-daily.yml` | Every 6 hours (`0 */6 * * *`) | `python3 scripts/run_pipeline.py --mode daily` | Curated AI/Infra/Energy RSS feeds, Federal Register policy docs, `public/data/atlas.json`, `public/feed.xml`, `data/history/YYYY-MM-DD.json` |
 | `.github/workflows/scrape-weekly.yml` | Sundays `03:00 UTC` (`0 3 * * 0`) | `python3 scripts/run_pipeline.py --mode full` | Full re-sync of Microsoft AI Diffusion CSV, Epoch AI `data_centers.zip`, baseline assets, GeoJSON join, and events |
-| `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | The 22 stack sources, `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
+| `.github/workflows/scrape-stack.yml` | Daily `04:30 UTC` (`30 4 * * *`) | `python3 scripts/build_stack.py` | 22 stack sources (`SOURCES`) + joined `microsoft` adoption summary → `public/data/stack.json`, `data/stack/cache/`, `data/stack/history/YYYY-MM-DD.json` |
 | `.github/workflows/deploy-pages.yml` | On push to `main` & after scrape workflows | `npm ci && npm run build` | Builds `dist/` via TypeScript + Vite and publishes to GitHub Pages |
+
+## Public Data Contract & Schema Stability
+
+- **`package.json` is intentionally `"private": true`:** AI Power Atlas is a static web application and open-data repository deployed continuously from `main`, not a versioned npm library.
+- **`public/data/stack.json`:** Carries integer `"schema": 1`. Additive fields may appear without bumping `"schema"`; breaking renames or removals increment `"schema"`.
+- **`public/data/atlas.json`, `countries.geojson`, `assets.geojson`, `feed.xml`, `llms.txt`:** Best-effort static data snapshots for downstream readers (additive-friendly, no formal SLA; inspect `generatedAt` / `as_of_ts` and treat optional keys defensively).
 
 ## Data Sources & Licensing Attribution
 
+### Code vs. Aggregated Data Redistribution
+
+- **Source code (`src/`, `scripts/`, `tests/`, HTML/CSS):** Licensed under the [MIT License](../LICENSE).
+- **Aggregated data (`public/data/*`, `data/*`, CSV exports):** Upstream datasets are **not** relicensed under MIT. Each series retains its original license or terms below; downstream redistributors of the combined bundles or CSVs must preserve upstream attribution and comply with all applicable upstream terms (for example, `CC BY 4.0` attribution for Epoch AI, OWID, Anthropic, and Microsoft AI Economy Institute, plus non-commercial/API AUP terms where specified).
+
+### All 23 Structured Open Sources & Supplementary Feeds
+
 | Dataset / Source | License / Terms | Usage in Atlas |
 | :--- | :--- | :--- |
-| **Microsoft AI Economy Institute (`ai-diffusion-report`)** | CC BY 4.0 / Research Open Data | Working-age population GenAI adoption (`%`) across 147 economies, from H1 2025. The newest file and its quarters are found by name |
-| **Epoch AI — Frontier Data Centers** | CC BY 4.0 | About 100 of the largest AI campuses, MW/GW power, H100 equivalents, capex & construction timelines |
-| **Federal Register API** | US Public Domain | Federal AI, semiconductor, energy, and export-control notices |
-| **Curated AI, DC & Energy RSS Feeds** | Public RSS / Atom | Cited recent shifts (`MODEL_RESEARCH`, `COMPUTE_INFRA`, `ENERGY_GRID`, `TRENDING_USE_CASES`) |
-| **Natural Earth (`ne_110m_admin_0_countries`)** | Public Domain | 110m simplified country geometries rendered via pure inline MapLibre style + projected DOM hub callouts (zero external tile API keys) |
+| **Epoch AI (11 datasets: Data Centers, Chip Sales, ML Hardware, AI Models, Benchmarking Hub incl. METR/ARC Prize, AI Companies, Chip Owners, Chip Users, Chip Components, Chip Imports, GPU Clusters)** | `CC BY 4.0` | Campuses, compute/memory growth, top models, frontier companies, chip flows & ownership, cluster geography (`stack.json`, `assets.geojson`) |
+| **Microsoft AI Economy Institute (`ai-diffusion-report`)** | `CC BY 4.0 / Research Open Data` | Working-age GenAI adoption (`%`) across 147 economies (`H1 2025` onward; fetched via `run_pipeline.py` and joined into `stack.json`) |
+| **Anthropic Economic Index (`aei`)** | `CC BY` | Frontier model task usage breakdown (`#use`, Claude only) |
+| **Our World in Data (3 datasets: Private AI Investment / Quid, World Energy / Ember-IRENA-EI, Historical Storage Cost / McCallum)** | `CC BY 4.0` | Global AI investment, national electricity output, long-run storage cost (`$/TB`) |
+| **US Bureau of Labor Statistics (`bls_ppi`)** | `US Public Domain` | US Producer Price Index for storage prices (`#blockers`, `#storage`) |
+| **PeeringDB archived by CAIDA (`peeringdb`)** | `CAIDA Public Data / PeeringDB AUP` | Public internet exchange capacity (`#network`) |
+| **Hugging Face Hub (`hf_open`, `hf_robots`)** | `Hugging Face Public API` | Open-weight model downloads & LeRobot dataset/model counts (`#build`, `#robots`) |
+| **npm & PyPI Stats (`npm`, `pypi`)** | `npm open data` / `PyPI public data` | Developer SDK & tool install counts (`#build`) |
+| **Y Combinator Directory via `yc-oss` (`yc`)** | `See source` | Y Combinator startup domain breakdown (`#build`) |
+| **Federal Register API** | `US Public Domain` | US AI, semiconductor, energy, and export-control notices (`#news`, `atlas.json`) |
+| **19 Curated AI, DC & Energy RSS/Atom Feeds** | `Public RSS / Atom` | Cited headlines & excerpts linked back to original publishers (`atlas.json`, `feed.xml`) |
+| **Natural Earth (`ne_110m_admin_0_countries`)** | `Public Domain` | Simplified 110m country borders for the engraved map and explorer |
+| **Hand-Reviewed Entries (`data/stack/curated.json`)** | `Cited per entry (source + URL)` | Supplier concentration shares (ASML, TrendForce, Counterpoint, Dell'Oro), Menlo Ventures / Crunchbase market series, IFR robotics, and uncounted in-house chip designs |
 
 ## The Stack Page
 
-`scripts/build_stack.py` turns 22 open sources into `public/data/stack.json`, which `index.html` renders.
+`scripts/build_stack.py` combines 22 fetched sources from `scripts/stack_sources.py` with the `microsoft` adoption summary from `scripts/run_pipeline.py` (23 sources total) into `public/data/stack.json`, which `index.html` renders.
 
 1. **Fetch** (`scripts/stack_sources.py`). Each source is independent and reduced to the columns used. A good response is saved to `data/stack/cache/`. If a source fails or renames a column, the last good copy is used and the page marks it "Last good copy".
 2. **Derive**. Every layer's figures and headline are computed here, so the text cannot drift from the data. Growth is the average annual multiple since 31 March 2024, the first quarter in which chip estimates cover every tracked designer.
