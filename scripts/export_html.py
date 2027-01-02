@@ -38,6 +38,7 @@ def main() -> None:
         code = inline_chunks(code)
         safe = lambda s: s.replace("</script", "<\\/script")  # noqa: E731
         html = html.replace(src[0], "")
+        html = re.sub(r'\s*<script>[^<]*GTM-NG694RJW.*?</script>', "", html, flags=re.S)
         html = re.sub(r'\s*<link rel="(?:modulepreload|preload)"[^>]*>', "", html)
         html = re.sub(r'<link rel="stylesheet"[^>]*href="\./([^"]+)">',
                       lambda m: "<style>" + (DIST / m[1]).read_text(encoding="utf-8") + "</style>", html)

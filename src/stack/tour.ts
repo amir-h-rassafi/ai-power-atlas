@@ -1,5 +1,6 @@
 /** The first-visit guide: a one-minute flight around the map, then a choice of where to go next. */
 import { el } from './chart';
+import { trackEvent } from '../analytics';
 import type { Scene, Sight } from '../map';
 
 export interface Stop { place: string; big: string; tone: string; title: string; text: string; source?: { name: string; url: string }; sight: Sight; scene: Scene;
@@ -27,8 +28,11 @@ export function createTour(stops: Stop[], show: (s: Stop) => void, home: (bare: 
     if (was >= 0) home(false);
   }
   function go(i: number): void {
+    const was = at;
     at = i;
+    if (i === 0 && was < 0) trackEvent('tour_start');
     if (i >= stops.length) {
+      trackEvent('tour_complete');
       home(true);
       fill(el('p', { class: 'tour-place' }, 'Now it is your turn'), el('h2', {}, 'What brings you here?'),
         el('div', { class: 'tour-paths' }, ...PATHS.map(([href, name, note]) => el('a', { href }, el('b', {}, name), ' ', el('span', {}, note)))),

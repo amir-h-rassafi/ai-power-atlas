@@ -1,6 +1,7 @@
 import '../kit.css';
 import './style.css';
 import { markTab, setupShell } from '../kit';
+import { trackEvent, trackSection } from '../analytics';
 import { drawBars, drawChart, el, fmt, month, shareBar, svg, withUnit, part } from './chart';
 import { renderAbout } from './about';
 import { renderRobots } from './robots';
@@ -130,6 +131,7 @@ function showPanel(id: string): void {
   stage?.show(id);
   const name = document.querySelector(`#side a[data-tab="${id}"]`)?.textContent;
   document.title = id === 'overview' || !name ? TITLE : `${name} | ${TITLE}`;
+  trackSection(id, document.title);
 }
 
 /** The address decides the page. '#chips' opens a page; '#compute' opens the page that holds that layer and scrolls to it. */
@@ -144,6 +146,7 @@ function route(): void {
 }
 
 function saveCsv(name: string, rows: (string | number | null)[][]): void {
+  trackEvent('csv_download', { file: name });
   const cell = (v: string | number | null): string => (v === null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   const link = el('a', { href: URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\n')], { type: 'text/csv' })), download: name });
   link.click();
@@ -267,7 +270,15 @@ function renderSimulator(sim: Simulator): void {
     }
     $('sim-levers').replaceChildren(table);
   };
-  $('sim-form').addEventListener('input', update);
+  let slid = false;
+  select.addEventListener('change', () => trackEvent('simulator_interact', { chip: select.value }));
+  $('sim-form').addEventListener('input', (e) => {
+    if (!slid && e.target instanceof HTMLInputElement) {
+      slid = true;
+      trackEvent('simulator_interact', { chip: select.value });
+    }
+    update();
+  });
   $('sim-form').addEventListener('submit', (e) => e.preventDefault());
   update();
 }
