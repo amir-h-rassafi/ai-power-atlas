@@ -4,7 +4,15 @@
     <title>AI Power Atlas — Global Shifts &amp; Infra Feed</title>
     <link>https://github.com/amir-h-rassafi/ai-power-atlas</link>
     <description>Cited global AI shifts across population adoption, hyperscale compute, nuclear/energy grids, model research, and sovereign policy.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 22:59:52 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 04:03:38 +0000</lastBuildDate>
+    <item>
+      <title>[TRENDING_USE_CASES · Global] 2026 in LLMs: The year of tools in a loop</title>
+      <link>https://simonwillison.net/2027/Jan/1/2026-in-llms/</link>
+      <guid isPermaLink="false">ev-20a19a1c8d</guid>
+      <category>Agent Harnesses</category>
+      <description>2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The… (Source: Simon Willison | Hub: Global | First seen: 2027-01-02T04:03:37.267527+00:00)</description>
+      <pubDate>Fri, 01 Jan 2027 23:58:18 +0000</pubDate>
+    </item>
     <item>
       <title>[TRENDING_USE_CASES · Global] Is your organization ready for robots?</title>
       <link>https://www.therobotreport.com/is-your-organization-ready-for-robots/</link>
@@ -316,14 +324,6 @@
       <category>Robotics</category>
       <description>Ion uses fiber-optic shape-sensing technology to navigate the lung’s intricate airways, helping physicians biopsy and pinpoint tiny tumors. The post Finding tiny lung tumors… (Source: The Robot Report | Hub: Global | First seen: 2026-12-28T21:49:23.420606+00:00)</description>
       <pubDate>Wed, 23 Dec 2026 20:26:49 +0000</pubDate>
-    </item>
-    <item>
-      <title>[COMPUTE_INFRA · Global] The 100-hour threshold</title>
-      <link>https://www.datacenterdynamics.com/en/analysis/the-100-hour-threshold/</link>
-      <guid isPermaLink="false">ev-d926c92e54</guid>
-      <category>Inference &amp; Systems</category>
-      <description>With data centers pushing grids to their limits, a 100-hour battery could hold the solution (Source: Data Center Dynamics | Hub: Global | First seen: 2026-12-27T17:02:12.745940+00:00)</description>
-      <pubDate>Wed, 23 Dec 2026 16:42:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
